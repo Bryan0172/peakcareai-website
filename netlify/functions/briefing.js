@@ -2,7 +2,9 @@
 // (SEO/GEO 11.11.2026, Vorgang A853-PCAI / V-PCAI-NEWSLETTER; Bauweise wie BC-Briefing banskoconcierge.com, live seit 06.10.).
 // Ablauf, zustandslos:
 //   1) POST {action:'subscribe'} -> Turnstile + Einwilligung pruefen, Bestaetigungsmail mit signiertem Link senden.
-//      Es wird NICHTS gespeichert und KEINE Mail an Andreas gesendet.
+//      Kein Brevo-Listeneintrag und KEINE Mail an Andreas. Verarbeitet wird trotzdem: Versand der Bestaetigungsmail
+//      ueber Brevo (Versandprotokoll mit Empfaengeradresse), Turnstile-Pruefung bei Cloudflare, Server-/Funktionslogs
+//      bei Netlify; der signierte Link traegt E-Mail, ggf. Hotel, Quelle, Sprache, Zeitpunkt (signiert, nicht verschluesselt).
 //   2) Link /briefing-anmeldung?c=TOKEN (DE) bzw. /briefing-signup?c=TOKEN (EN) -> Seite zeigt Knopf "Bestaetigen"
 //      (Mail-Scanner koennen so nicht still bestaetigen).
 //   3) POST {action:'confirm'} -> Token pruefen (HMAC, 7 Tage) -> Kontakt in Brevo-Liste #12
@@ -131,8 +133,7 @@ exports.handler = async (event) => {
   const email = String(data.email || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) return json(400, { ok: false, error: 'email' });
   if (data.consent !== true) return json(400, { ok: false, error: 'consent' });
-  const hotel = String(data.hotel || '').trim().slice(0, 120);
-  if (!hotel) return json(400, { ok: false, error: 'hotel' });
+  const hotel = String(data.hotel || '').trim().slice(0, 120); // freiwillig (dot-Review 11.11.)
 
   const ip = (event.headers && (event.headers['cf-connecting-ip'] || event.headers['x-forwarded-for'])) || '';
   const verdict = await verifyTurnstile(data.token, ip);
@@ -140,7 +141,7 @@ exports.handler = async (event) => {
 
   const lg = data.lang === 'de' ? 'de' : 'en';
   const q = QUELLEN.includes(data.quelle) ? data.quelle : 'firmenseite';
-  const url = BASE[lg] + '?c=' + sign({ e: email, h: hotel, q, l: lg, t: Date.now() });
+  const url = BASE[lg] + '?c=' + sign(Object.assign({ e: email, q, l: lg, t: Date.now() }, hotel ? { h: hotel } : {}));
 
   try {
     const res = await brevo('/smtp/email', 'POST', {

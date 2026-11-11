@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 // Hinweis am Ende der Branchenbrief-Artikel auf die Anmeldung zur einmaligen Testausgabe (SEO/GEO 11.11.2026, A853-PCAI).
 // Nur DE/EN (Zielhäuser DE/AT/CH); BG-Fassungen zeigen nichts. ?q=firmenseite = Pflichtattribut QUELLE.
 const TXT = {
-  de: { h: 'Testausgabe des Branchenbriefings', p: 'Höchstens drei Punkte für Inhaber und Betriebsleitung, je Punkt mit Quelle und Prüffrage. Eine einmalige Ausgabe, Anmeldung mit Bestätigung per Mail.', btn: 'Testausgabe anfordern', to: '/briefing-anmeldung?q=firmenseite' },
-  en: { h: 'Industry Briefing test issue', p: 'No more than three points for owners and general managers, each with its source and a question to check. A single issue, sign-up confirmed by email.', btn: 'Get the test issue', to: '/briefing-signup?q=firmenseite' },
+  de: { h: 'Testausgabe des Branchenbriefings', p: 'Höchstens drei Punkte für Inhaber und Betriebsleitung, je Punkt mit Quelle und Prüffrage. Freiwillig und einmalig, Anmeldung mit Bestätigung per Mail.', btn: 'Testausgabe anfordern', to: '/briefing-anmeldung?q=firmenseite' },
+  en: { h: 'Industry Briefing test issue', p: 'No more than three points for owners and general managers, each with its source and a question to check. Optional and one-off, sign-up confirmed by email.', btn: 'Get the test issue', to: '/briefing-signup?q=firmenseite' },
 }
 
 export default function BriefingSignupBox({ lang }) {

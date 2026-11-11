@@ -4,6 +4,7 @@ import SEO from '../components/SEO'
 
 // PCAI Branchenbriefing · einmalige Testausgabe · Anmeldung mit Double-Opt-In (SEO/GEO 11.11.2026, A853-PCAI).
 // Text: Umsetzungsblatt 06.11., Fassung 07.11. nach dot-ANPASSEN, von MARKETING 11.11. unverändert freigegeben.
+// 11.11. nachmittags nach dot-Fachreview: Häkchen-Wortlaut von dot (DE/EN), Feld Hotel freiwillig, Bestätigungs-Ereignis ohne generate_lead.
 // Kein Preis, kein Laufversprechen. Feste Sprache je Route (DE /briefing-anmeldung, EN /briefing-signup).
 // Bestätigungslink aus der Mail führt mit ?c=TOKEN auf dieselbe Seite und zeigt einen Knopf
 // (kein stilles Bestätigen durch Mail-Scanner).
@@ -19,8 +20,8 @@ const T = {
     label: 'Peak Care AI Branchenbriefing · Testausgabe',
     h1: 'Eine einmalige Ausgabe für unabhängige Hotels.',
     p: 'Höchstens drei Punkte für Inhaber und Betriebsleitung: was sich geändert hat, woher die Angabe stammt, welche Frage Sie in Ihrem Haus prüfen sollten und wer dafür zuständig ist. Ob weitere Ausgaben folgen, entscheiden wir nach diesem Test.',
-    email: 'E-Mail', hotel: 'Hotel',
-    consent: 'Ich möchte die Testausgabe per E-Mail erhalten und bin mit der Verarbeitung meiner Angaben zu diesem Zweck einverstanden.',
+    email: 'E-Mail', hotel: 'Hotel (freiwillig)',
+    consent: 'Ich möchte die einmalige Testausgabe des Peak Care AI Branchenbriefings per E-Mail erhalten. Ich kann meine Einwilligung jederzeit mit Wirkung für die Zukunft widerrufen. Hinweise zur Verarbeitung meiner Daten stehen in der Datenschutzerklärung.',
     button: 'Testausgabe erhalten', sending: 'Wird gesendet …',
     below: 'Sie erhalten eine Mail zur Bestätigung. Erst danach sind Sie eingetragen. Abmeldung jederzeit über den Link in der Mail.',
     privacy: 'Datenschutz',
@@ -42,8 +43,8 @@ const T = {
     label: 'Peak Care AI Industry Briefing · Test issue',
     h1: 'A single issue for independent hotels.',
     p: 'No more than three points for owners and general managers: what changed, where the information comes from, which question to check in your property and who is responsible for it. Whether further issues follow will be decided after this test.',
-    email: 'Email', hotel: 'Hotel',
-    consent: 'I would like to receive the test issue by email and agree to my details being processed for this purpose.',
+    email: 'Email', hotel: 'Hotel (optional)',
+    consent: 'I would like to receive the one-off test issue of the Peak Care AI industry briefing by email. I can withdraw my consent at any time with effect for the future. Information about how my data is processed is available in the privacy notice.',
     button: 'Get the test issue', sending: 'Sending …',
     below: 'We will send you an email to confirm. You are only added after that. Unsubscribe at any time using the link in the email.',
     privacy: 'Privacy',
@@ -118,7 +119,6 @@ export default function BriefingSignup({ lang = 'de' }) {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
-    if (!hotel.trim()) return setError(t.err.hotel)
     if (!consent) return setError(t.err.consent)
     if (TURNSTILE_SITE_KEY && !turnstileToken) return setError(t.err.captcha)
     setSending(true)
@@ -158,7 +158,8 @@ export default function BriefingSignup({ lang = 'de' }) {
       if (!res.ok || !j.ok) throw new Error('confirm')
       setConfState('ok')
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', { form_name: 'pcai_briefing_doi_confirmed' })
+        // Bewusst KEIN generate_lead: ein DOI-Abonnent ist kein qualifizierter Kaeuferkontakt (dot-Review 11.11.).
+        window.gtag('event', 'pcai_briefing_doi_confirmed', { method: 'doi' })
       }
     } catch (err) {
       setConfState('error')
@@ -231,7 +232,7 @@ export default function BriefingSignup({ lang = 'de' }) {
                 onChange={(e) => setEmail(e.target.value)} className={inputCls + ' mb-4'} />
 
               <label className="block text-sm font-semibold text-navy-900 mb-1" htmlFor="pb-hotel">{t.hotel}</label>
-              <input id="pb-hotel" type="text" required autoComplete="organization" maxLength={120} value={hotel}
+              <input id="pb-hotel" type="text" autoComplete="organization" maxLength={120} value={hotel}
                 onChange={(e) => setHotel(e.target.value)} className={inputCls + ' mb-4'} />
 
               {/* Honeypot, für Menschen unsichtbar */}
