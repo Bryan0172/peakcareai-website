@@ -1,0 +1,155 @@
+// netlify/functions/briefing.js — PCAI Branchenbriefing, einmalige Testausgabe: Anmeldung mit eigenem Double-Opt-In
+// (SEO/GEO 11.11.2026, Vorgang A853-PCAI / V-PCAI-NEWSLETTER; Bauweise wie BC-Briefing banskoconcierge.com, live seit 06.10.).
+// Ablauf, zustandslos:
+//   1) POST {action:'subscribe'} -> Turnstile + Einwilligung pruefen, Bestaetigungsmail mit signiertem Link senden.
+//      Es wird NICHTS gespeichert und KEINE Mail an Andreas gesendet.
+//   2) Link /briefing-anmeldung?c=TOKEN (DE) bzw. /briefing-signup?c=TOKEN (EN) -> Seite zeigt Knopf "Bestaetigen"
+//      (Mail-Scanner koennen so nicht still bestaetigen).
+//   3) POST {action:'confirm'} -> Token pruefen (HMAC, 7 Tage) -> Kontakt in Brevo-Liste #12
+//      "PCAI Branchenbriefing Test 2026-12" (MARKETING 11.11.), Attribute SPRACHE, HOTEL, QUELLE,
+//      DOI_ANGEFORDERT, DOI_BESTAETIGT (Nachweis). Gezaehlt fuer die Schwelle 27.11. wird NUR DOI_BESTAETIGT.
+// Env: BREVO_API_KEY, CLOUDFLARE_TURNSTILE_SECRET (beide schon in den PCAI-Site-Settings, genutzt von lead.js).
+// Signaturschluessel wird aus BREVO_API_KEY abgeleitet; kein zusaetzliches Secret.
+const crypto = require('crypto');
+
+const LIST_ID = 12;
+const SENDER = { email: 'peakcare@peak-care.com', name: 'Peak Care AI' }; // in Brevo verifiziert (wie lead.js)
+const REPLY_TO = { email: 'kontakt.ki.hotel@gmail.com', name: 'Peak Care AI' }; // PCAI-Absenderadresse laut Hausregel
+const BASE = { de: 'https://peakcareai.com/briefing-anmeldung', en: 'https://peakcareai.com/briefing-signup' };
+const MAX_AGE_MS = 7 * 24 * 3600 * 1000;
+const QUELLEN = ['gespraech', 'linkedin', 'firmenseite', 'empfehlung'];
+
+const json = (statusCode, obj) => ({
+  statusCode,
+  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
+  body: JSON.stringify(obj),
+});
+
+const key = () => crypto.createHash('sha256').update('pcai-briefing-doi|' + (process.env.BREVO_API_KEY || '')).digest();
+const b64 = (s) => Buffer.from(s).toString('base64url');
+function sign(payload) {
+  const p = b64(JSON.stringify(payload));
+  return p + '.' + crypto.createHmac('sha256', key()).update(p).digest('base64url');
+}
+function verify(token) {
+  const parts = String(token || '').split('.');
+  if (parts.length !== 2) return null;
+  const good = crypto.createHmac('sha256', key()).update(parts[0]).digest('base64url');
+  const a = Buffer.from(parts[1]), b = Buffer.from(good);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+  try {
+    const p = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
+    if (!p.e || !p.t || Date.now() - p.t > MAX_AGE_MS) return null;
+    return p;
+  } catch (e) { return null; }
+}
+
+async function verifyTurnstile(token, ip) {
+  if (!token) return 'fail';
+  try {
+    const body = new URLSearchParams();
+    body.append('secret', process.env.CLOUDFLARE_TURNSTILE_SECRET || '');
+    body.append('response', token);
+    if (ip) body.append('remoteip', ip);
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+    if (!res.ok) return 'error';
+    const j = JSON.parse(await res.text());
+    return j.success === true ? 'pass' : 'fail';
+  } catch (e) {
+    return 'error';
+  }
+}
+
+function parseBody(event) {
+  let raw = event.body || '';
+  if (event.isBase64Encoded) raw = Buffer.from(raw, 'base64').toString('utf8');
+  try { return JSON.parse(raw); } catch (e) { return {}; }
+}
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const FOOT = {
+  de: 'Peak Care AI &middot; PEAK CARE EDPK, Bansko, Bulgarien &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Datenschutz</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Impressum</a>',
+  en: 'Peak Care AI &middot; PEAK CARE EDPK, Bansko, Bulgaria &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Privacy</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Imprint</a>',
+};
+const MAIL = {
+  de: ['Bitte bestätigen Sie Ihre Anmeldung - Peak Care AI Branchenbriefing (Testausgabe)', 'Bitte bestätigen Sie Ihre Anmeldung',
+    'Vielen Dank für Ihr Interesse an der Testausgabe des Peak Care AI Branchenbriefings: höchstens drei Punkte für Inhaber und Betriebsleitung unabhängiger Hotels, je Punkt mit Quelle und Prüffrage.',
+    'Anmeldung bestätigen',
+    'Falls Sie diese Anmeldung nicht veranlasst haben, ignorieren Sie diese Nachricht einfach. Ohne Ihre Bestätigung erfolgt keine Anmeldung. Sie können sich jederzeit abmelden.'],
+  en: ['Please confirm your subscription - Peak Care AI Industry Briefing (test issue)', 'Please confirm your subscription',
+    'Thank you for your interest in the test issue of the Peak Care AI Industry Briefing: no more than three points for owners and general managers of independent hotels, each with its source and a question to check.',
+    'Confirm subscription',
+    'If you did not request this, simply ignore this message. No subscription is made until you confirm. You can unsubscribe at any time.'],
+};
+function mailHtml(lg, url) {
+  const [, h, p, btn, small] = MAIL[lg];
+  return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#F5F7FA;font-family:Arial,sans-serif;color:#0B1F33">' +
+    '<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">' +
+    '<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-top:4px solid #C9A84C"><tr><td style="padding:32px 36px">' +
+    '<p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;color:#C9A84C">PEAK CARE AI</p>' +
+    '<h1 style="margin:0 0 18px;font-size:22px;font-weight:bold">' + h + '</h1>' +
+    '<p style="margin:0 0 24px;font-size:16px;line-height:1.55">' + p + '</p>' +
+    '<p style="margin:0 0 28px"><a href="' + url + '" style="background:#0B1F33;color:#ffffff;text-decoration:none;padding:14px 28px;font-size:15px;display:inline-block">' + btn + '</a></p>' +
+    '<p style="margin:0;font-size:13px;line-height:1.5;color:#555">' + small + '</p>' +
+    '</td></tr><tr><td style="padding:16px 36px;background:#0B1F33;font-size:11px;line-height:1.5;color:#d9d3c3">' + FOOT[lg] + '</td></tr></table></td></tr></table></body></html>';
+}
+
+const brevo = (path, method, body) => fetch('https://api.brevo.com/v3' + path, {
+  method,
+  headers: { 'api-key': process.env.BREVO_API_KEY || '', 'content-type': 'application/json', accept: 'application/json' },
+  body: JSON.stringify(body),
+});
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'method' });
+  const data = parseBody(event);
+
+  // ---- Schritt 3: Bestaetigung ----
+  if (data.action === 'confirm') {
+    const p = verify(data.token);
+    if (!p) return json(400, { ok: false, error: 'token' });
+    const lg = p.l === 'de' ? 'de' : 'en';
+    const attributes = {
+      SPRACHE: lg,
+      QUELLE: QUELLEN.includes(p.q) ? p.q : 'firmenseite',
+      DOI_ANGEFORDERT: new Date(p.t).toISOString(),
+      DOI_BESTAETIGT: new Date().toISOString(),
+    };
+    if (p.h) attributes.HOTEL = String(p.h).slice(0, 120);
+    try {
+      const res = await brevo('/contacts', 'POST', { email: p.e, listIds: [LIST_ID], updateEnabled: true, attributes });
+      if (res.ok || res.status === 204) return json(200, { ok: true, lang: lg });
+      console.error('pcai briefing confirm rejected', res.status, (await res.text()).slice(0, 300));
+    } catch (e) { console.error('pcai briefing confirm threw', (e && e.message) || String(e)); }
+    return json(502, { ok: false, error: 'send' });
+  }
+
+  // ---- Schritt 1: Anmeldung anfordern ----
+  if (data.website) return json(200, { ok: true }); // Honeypot: stiller Erfolg, nichts senden
+
+  const email = String(data.email || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 200) return json(400, { ok: false, error: 'email' });
+  if (data.consent !== true) return json(400, { ok: false, error: 'consent' });
+  const hotel = String(data.hotel || '').trim().slice(0, 120);
+  if (!hotel) return json(400, { ok: false, error: 'hotel' });
+
+  const ip = (event.headers && (event.headers['cf-connecting-ip'] || event.headers['x-forwarded-for'])) || '';
+  const verdict = await verifyTurnstile(data.token, ip);
+  if (verdict !== 'pass') return json(400, { ok: false, error: verdict === 'error' ? 'captcha-unavailable' : 'captcha' });
+
+  const lg = data.lang === 'de' ? 'de' : 'en';
+  const q = QUELLEN.includes(data.quelle) ? data.quelle : 'firmenseite';
+  const url = BASE[lg] + '?c=' + sign({ e: email, h: hotel, q, l: lg, t: Date.now() });
+
+  try {
+    const res = await brevo('/smtp/email', 'POST', {
+      sender: SENDER, replyTo: REPLY_TO, to: [{ email }],
+      subject: MAIL[lg][0], htmlContent: mailHtml(lg, esc(url)),
+      tags: ['pcai-briefing-doi'],
+    });
+    if (res.ok) return json(200, { ok: true });
+    console.error('pcai briefing DOI mail rejected', res.status, (await res.text()).slice(0, 300));
+  } catch (e) { console.error('pcai briefing DOI mail threw', (e && e.message) || String(e)); }
+  return json(502, { ok: false, error: 'send' });
+};

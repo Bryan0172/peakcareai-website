@@ -20,6 +20,8 @@ export function Privacy() {
             <p>{l.privacy_p1}</p>
             <h2 className="text-base font-bold text-navy-900 mt-6">{l.privacy_data_h}</h2>
             <p>{l.privacy_data_p}</p>
+            <h2 className="text-base font-bold text-navy-900 mt-6">{l.privacy_newsletter_h}</h2>
+            <p>{l.privacy_newsletter_p}</p>
             <h2 className="text-base font-bold text-navy-900 mt-6">{l.privacy_legal_h}</h2>
             <p>{l.privacy_legal_p}</p>
             <h2 className="text-base font-bold text-navy-900 mt-6">{l.privacy_processors_h}</h2>

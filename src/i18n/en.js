@@ -505,6 +505,8 @@ const en = {
     privacy_p1: 'This website is operated by Peak Care AI Consulting (a brand of "PEAK CARE" EDPK, Bulgaria). The company named in the Imprint is the controller under the General Data Protection Regulation (GDPR).',
     privacy_data_h: 'Data collected and purpose',
     privacy_data_p: 'When you use our contact form, we collect your name, company, email address, and the content of your message. This data is used exclusively to process and respond to your enquiry and is not used for any other purpose.',
+    privacy_newsletter_h: 'Sign-up for the Industry Briefing test issue',
+    privacy_newsletter_p: 'If you sign up for the test issue of our Industry Briefing, we process your email address, the name of your hotel, the selected language and the time of sign-up and confirmation (double opt-in). The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time via the unsubscribe link in every email or by writing to kontakt.ki.hotel@gmail.com. You are only added after clicking the confirmation link. The confirmation email and the recipient list are handled by Brevo (Sendinblue SAS, France). The data is used only to send the briefing and is deleted after you unsubscribe.',
     privacy_legal_h: 'Legal basis',
     privacy_legal_p: 'Processing is based on Art. 6(1)(b) GDPR (handling an enquiry in the context of a prospective contract) and, where applicable, Art. 6(1)(f) GDPR (legitimate interest in responding to incoming enquiries).',
     privacy_processors_h: 'Recipients, processors and embedded services',

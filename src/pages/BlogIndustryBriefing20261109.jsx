@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import BriefingSignupBox from '../components/BriefingSignupBox'
 import SEO from '../components/SEO'
 
 // Branchenbriefing 09.11.2026 in drei festen Sprachfassungen (DE/EN/BG), je eigene Route.
@@ -193,6 +194,8 @@ export default function BlogIndustryBriefing20261109({ lang }) {
           </article>
         </div>
       </section>
+
+      <BriefingSignupBox lang={lang} />
 
       <section className="bg-navy-900 py-16">
         <div className="container-main text-center max-w-2xl mx-auto">
