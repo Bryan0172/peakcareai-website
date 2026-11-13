@@ -4,14 +4,22 @@
 //   1) POST {action:'subscribe'} -> Turnstile + Einwilligung pruefen, Bestaetigungsmail mit signiertem Link senden.
 //      Kein Brevo-Listeneintrag und KEINE Mail an Andreas. Verarbeitet wird trotzdem: Versand der Bestaetigungsmail
 //      ueber Brevo (Versandprotokoll mit Empfaengeradresse), Turnstile-Pruefung bei Cloudflare, Server-/Funktionslogs
-//      bei Netlify; der signierte Link traegt E-Mail, ggf. Hotel, Quelle, Sprache, Zeitpunkt (signiert, nicht verschluesselt).
-//   2) Link /briefing-anmeldung?c=TOKEN (DE) bzw. /briefing-signup?c=TOKEN (EN) -> Seite zeigt Knopf "Bestaetigen"
+//      bei Netlify. Der Link traegt E-Mail, ggf. Hotel, Quelle, Sprache, Zeitpunkt, Einwilligungsversion
+//      VERSCHLUESSELT (AES-256-GCM, dot-Restpunkt 1, 13.11.): ohne Schluessel nicht lesbar, Manipulation faellt auf.
+//   2) Link /briefing-anmeldung#c=TOKEN (DE) bzw. /briefing-signup#c=TOKEN (EN). Das Token steht im FRAGMENT (#):
+//      Browser senden es nie an Netlify (kein Server-Log), nie im Referer; index.html entfernt es vor dem
+//      GA4-Seitenaufruf aus der Adresszeile (kein Token in page_location). Seite zeigt Knopf "Bestaetigen"
 //      (Mail-Scanner koennen so nicht still bestaetigen).
 //   3) POST {action:'confirm'} -> Token pruefen (HMAC, 7 Tage) -> Kontakt in Brevo-Liste #12
 //      "PCAI Branchenbriefing Test 2026-12" (MARKETING 11.11.), Attribute SPRACHE, HOTEL, QUELLE,
-//      DOI_ANGEFORDERT, DOI_BESTAETIGT (Nachweis). Gezaehlt fuer die Schwelle 27.11. wird NUR DOI_BESTAETIGT.
+//      DOI_ANGEFORDERT, DOI_BESTAETIGT, EINWILLIGUNG_VERSION (Nachweis). Gezaehlt fuer die Schwelle 27.11. wird NUR DOI_BESTAETIGT.
+//      Widerrufssperre (dot-Restpunkt 4): vorher GET /contacts/{email}; ist die Adresse bei Brevo gesperrt
+//      (emailBlacklisted) oder war sie schon bestaetigt und ist nicht mehr in Liste 12 (= abgemeldet/entfernt),
+//      wird NICHT erneut eingetragen (409 withdrawn) - auch nicht mit einem noch gueltigen alten Link.
+//   Protokolle: console.error schreibt nur Statuscodes, nie E-Mail, Hotel oder Brevo-Antworttext (dot-Restpunkt 1).
 // Env: BREVO_API_KEY, CLOUDFLARE_TURNSTILE_SECRET (beide schon in den PCAI-Site-Settings, genutzt von lead.js).
-// Signaturschluessel wird aus BREVO_API_KEY abgeleitet; kein zusaetzliches Secret.
+// Schluessel wird aus BREVO_API_KEY abgeleitet; kein zusaetzliches Secret.
+// VORAUSSETZUNG vor Deploy: Brevo-Kontaktattribut EINWILLIGUNG_VERSION (Text) anlegen, sonst lehnt Brevo den Eintrag ab (502).
 const crypto = require('crypto');
 
 const LIST_ID = 12;
@@ -27,21 +35,23 @@ const json = (statusCode, obj) => ({
   body: JSON.stringify(obj),
 });
 
-const key = () => crypto.createHash('sha256').update('pcai-briefing-doi|' + (process.env.BREVO_API_KEY || '')).digest();
-const b64 = (s) => Buffer.from(s).toString('base64url');
-function sign(payload) {
-  const p = b64(JSON.stringify(payload));
-  return p + '.' + crypto.createHmac('sha256', key()).update(p).digest('base64url');
+// Einwilligungsversion = Wortlaut Haekchen + Datenschutzabschnitt; Zuordnung Version -> Wortlaut im Fachblatt A919 und in git.
+const CONSENT_VERSION = 'pcai-briefing-test-v3-2026-11-13';
+const key = () => crypto.createHash('sha256').update('pcai-briefing-doi-enc|' + (process.env.BREVO_API_KEY || '')).digest();
+function seal(payload) {
+  const iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv('aes-256-gcm', key(), iv);
+  const ct = Buffer.concat([c.update(JSON.stringify(payload), 'utf8'), c.final()]);
+  return Buffer.concat([iv, c.getAuthTag(), ct]).toString('base64url');
 }
-function verify(token) {
-  const parts = String(token || '').split('.');
-  if (parts.length !== 2) return null;
-  const good = crypto.createHmac('sha256', key()).update(parts[0]).digest('base64url');
-  const a = Buffer.from(parts[1]), b = Buffer.from(good);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
+function open(token) {
   try {
-    const p = JSON.parse(Buffer.from(parts[0], 'base64url').toString('utf8'));
-    if (!p.e || !p.t || Date.now() - p.t > MAX_AGE_MS) return null;
+    const buf = Buffer.from(String(token || ''), 'base64url');
+    if (buf.length < 29 || buf.length > 2000) return null;
+    const d = crypto.createDecipheriv('aes-256-gcm', key(), buf.subarray(0, 12));
+    d.setAuthTag(buf.subarray(12, 28));
+    const p = JSON.parse(Buffer.concat([d.update(buf.subarray(28)), d.final()]).toString('utf8'));
+    if (!p.e || !p.t || Date.now() - p.t > MAX_AGE_MS || p.t > Date.now() + 60000) return null;
     return p;
   } catch (e) { return null; }
 }
@@ -109,21 +119,38 @@ exports.handler = async (event) => {
 
   // ---- Schritt 3: Bestaetigung ----
   if (data.action === 'confirm') {
-    const p = verify(data.token);
+    const p = open(data.token);
     if (!p) return json(400, { ok: false, error: 'token' });
     const lg = p.l === 'de' ? 'de' : 'en';
+    try {
+      // Widerrufssperre: alter, noch gueltiger Link darf eine Abmeldung nicht aufheben.
+      const g = await fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(p.e), {
+        headers: { 'api-key': process.env.BREVO_API_KEY || '', accept: 'application/json' },
+      });
+      if (g.status === 200) {
+        const c = JSON.parse(await g.text());
+        const inList = Array.isArray(c.listIds) && c.listIds.includes(LIST_ID);
+        const wasConfirmed = !!(c.attributes && c.attributes.DOI_BESTAETIGT);
+        if (c.emailBlacklisted === true || (wasConfirmed && !inList)) return json(409, { ok: false, error: 'withdrawn' });
+        if (wasConfirmed && inList) return json(200, { ok: true, lang: lg, already: true }); // wiederholter Klick, Nachweis bleibt
+      } else if (g.status !== 404) {
+        console.error('pcai briefing confirm lookup status', g.status);
+        return json(502, { ok: false, error: 'send' });
+      }
+    } catch (e) { console.error('pcai briefing confirm lookup threw'); return json(502, { ok: false, error: 'send' }); }
     const attributes = {
       SPRACHE: lg,
       QUELLE: QUELLEN.includes(p.q) ? p.q : 'firmenseite',
       DOI_ANGEFORDERT: new Date(p.t).toISOString(),
       DOI_BESTAETIGT: new Date().toISOString(),
+      EINWILLIGUNG_VERSION: p.v || CONSENT_VERSION,
     };
     if (p.h) attributes.HOTEL = String(p.h).slice(0, 120);
     try {
       const res = await brevo('/contacts', 'POST', { email: p.e, listIds: [LIST_ID], updateEnabled: true, attributes });
       if (res.ok || res.status === 204) return json(200, { ok: true, lang: lg });
-      console.error('pcai briefing confirm rejected', res.status, (await res.text()).slice(0, 300));
-    } catch (e) { console.error('pcai briefing confirm threw', (e && e.message) || String(e)); }
+      console.error('pcai briefing confirm rejected status', res.status);
+    } catch (e) { console.error('pcai briefing confirm threw'); }
     return json(502, { ok: false, error: 'send' });
   }
 
@@ -141,7 +168,7 @@ exports.handler = async (event) => {
 
   const lg = data.lang === 'de' ? 'de' : 'en';
   const q = QUELLEN.includes(data.quelle) ? data.quelle : 'firmenseite';
-  const url = BASE[lg] + '?c=' + sign(Object.assign({ e: email, q, l: lg, t: Date.now() }, hotel ? { h: hotel } : {}));
+  const url = BASE[lg] + '#c=' + seal(Object.assign({ e: email, q, l: lg, t: Date.now(), v: CONSENT_VERSION }, hotel ? { h: hotel } : {}));
 
   try {
     const res = await brevo('/smtp/email', 'POST', {
@@ -150,7 +177,7 @@ exports.handler = async (event) => {
       tags: ['pcai-briefing-doi'],
     });
     if (res.ok) return json(200, { ok: true });
-    console.error('pcai briefing DOI mail rejected', res.status, (await res.text()).slice(0, 300));
-  } catch (e) { console.error('pcai briefing DOI mail threw', (e && e.message) || String(e)); }
+    console.error('pcai briefing DOI mail rejected status', res.status);
+  } catch (e) { console.error('pcai briefing DOI mail threw'); }
   return json(502, { ok: false, error: 'send' });
 };

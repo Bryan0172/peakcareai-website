@@ -19,6 +19,14 @@
     <meta property="og:site_name" content="Peak Care AI Consulting" />
     <!-- Google Analytics + Consent Mode v2 (GDPR) -->
     <script>
+      // A919 (13.11.): Bestaetigungs-Token der Briefing-Anmeldung (#c=...) vor jedem Analytics-Aufruf aus der Adresszeile
+      // nehmen und nur im Speicher der Seite halten -> nie in page_location, Verlauf, Referer oder Server-Log.
+      try {
+        if (/^\/briefing-(anmeldung|signup)\/?$/.test(location.pathname) && /^#c=/.test(location.hash)) {
+          window.__pcaiDoiC = decodeURIComponent(location.hash.slice(3));
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      } catch (e) {}
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       // EEA-Default = all denied until explicit consent

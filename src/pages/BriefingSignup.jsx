@@ -6,7 +6,7 @@ import SEO from '../components/SEO'
 // Text: Umsetzungsblatt 06.11., Fassung 07.11. nach dot-ANPASSEN, von MARKETING 11.11. unverändert freigegeben.
 // 11.11. nachmittags nach dot-Fachreview: Häkchen-Wortlaut von dot (DE/EN), Feld Hotel freiwillig, Bestätigungs-Ereignis ohne generate_lead.
 // Kein Preis, kein Laufversprechen. Feste Sprache je Route (DE /briefing-anmeldung, EN /briefing-signup).
-// Bestätigungslink aus der Mail führt mit ?c=TOKEN auf dieselbe Seite und zeigt einen Knopf
+// Bestätigungslink aus der Mail führt mit #c=TOKEN (Fragment, verschlüsselt; A919 13.11.) auf dieselbe Seite und zeigt einen Knopf
 // (kein stilles Bestätigen durch Mail-Scanner).
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
@@ -35,6 +35,7 @@ const T = {
     confOkH: 'Vielen Dank, Sie sind eingetragen.',
     confOkP: 'Sie erhalten die Testausgabe per E-Mail. Abmeldung jederzeit über den Link in der Mail.',
     confErr: 'Der Bestätigungslink ist ungültig oder abgelaufen (7 Tage). Bitte melden Sie sich erneut an.',
+    confWithdrawn: 'Diese Adresse ist abgemeldet. Wir tragen sie nicht erneut ein. Möchten Sie die Testausgabe doch erhalten, schreiben Sie uns an kontakt.ki.hotel@gmail.com.',
     back: 'Zu den Branchenbriefings',
   },
   en: {
@@ -58,6 +59,7 @@ const T = {
     confOkH: 'Thank you, you are subscribed.',
     confOkP: 'You will receive the test issue by email. Unsubscribe at any time using the link in the email.',
     confErr: 'This confirmation link is invalid or has expired (7 days). Please sign up again.',
+    confWithdrawn: 'This address has unsubscribed, so we will not add it again. If you would like the test issue after all, write to kontakt.ki.hotel@gmail.com.',
     back: 'Industry briefings',
   },
 }
@@ -66,7 +68,13 @@ export default function BriefingSignup({ lang = 'de' }) {
   const t = T[lang] || T.en
   const location = useLocation()
   const params = new URLSearchParams(location.search)
-  const confirmToken = params.get('c') || ''
+  // Token kommt aus dem Fragment (#c=), das index.html vor GA4 entfernt und in window.__pcaiDoiC ablegt (A919, 13.11.).
+  const [confirmToken] = useState(() => {
+    if (typeof window === 'undefined') return ''
+    if (window.__pcaiDoiC) return window.__pcaiDoiC
+    const h = window.location.hash || ''
+    return h.startsWith('#c=') ? decodeURIComponent(h.slice(3)) : ''
+  })
   const qParam = params.get('q') || params.get('utm_source') || ''
   const quelle = QUELLEN.includes(qParam) ? qParam : 'firmenseite'
 
@@ -76,7 +84,7 @@ export default function BriefingSignup({ lang = 'de' }) {
   const [sending, setSending] = useState(false)
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
-  const [confState, setConfState] = useState('idle') // idle | sending | ok | error
+  const [confState, setConfState] = useState('idle') // idle | sending | ok | error | withdrawn
 
   const [turnstileToken, setTurnstileToken] = useState('')
   const turnstileRef = useRef(null)
@@ -155,7 +163,9 @@ export default function BriefingSignup({ lang = 'de' }) {
         body: JSON.stringify({ action: 'confirm', token: confirmToken }),
       })
       const j = await res.json().catch(() => ({}))
+      if (j.error === 'withdrawn') { setConfState('withdrawn'); return }
       if (!res.ok || !j.ok) throw new Error('confirm')
+      try { window.__pcaiDoiC = '' } catch (e) { /* noop */ }
       setConfState('ok')
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
         // Bewusst KEIN generate_lead: ein DOI-Abonnent ist kein qualifizierter Kaeuferkontakt (dot-Review 11.11.).
@@ -207,10 +217,13 @@ export default function BriefingSignup({ lang = 'de' }) {
                 <>
                   <h2 className="text-2xl font-bold text-navy-900 mb-3">{t.confH}</h2>
                   <p className="text-slate-600 mb-6">{t.confP}</p>
-                  <button type="button" onClick={handleConfirm} disabled={confState === 'sending'}
+                  <button type="button" onClick={handleConfirm} disabled={confState === 'sending' || confState === 'withdrawn'}
                     className="bg-gold-400 hover:bg-gold-500 disabled:opacity-60 text-navy-900 font-bold px-8 py-4 rounded-xl transition-colors">
                     {confState === 'sending' ? t.sending : t.confBtn}
                   </button>
+                  {confState === 'withdrawn' && (
+                    <p className="mt-4 text-slate-700" role="status">{t.confWithdrawn}</p>
+                  )}
                   {confState === 'error' && (
                     <p className="mt-4 text-red-700" role="alert">
                       {t.confErr}{' '}
