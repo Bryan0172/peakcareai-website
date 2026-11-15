@@ -10,21 +10,35 @@
 //      Browser senden es nie an Netlify (kein Server-Log), nie im Referer; index.html entfernt es vor dem
 //      GA4-Seitenaufruf aus der Adresszeile (kein Token in page_location). Seite zeigt Knopf "Bestaetigen"
 //      (Mail-Scanner koennen so nicht still bestaetigen).
-//   3) POST {action:'confirm'} -> Token pruefen (HMAC, 7 Tage) -> Kontakt in Brevo-Liste #12
-//      "PCAI Branchenbriefing Test 2026-12" (MARKETING 11.11.), Attribute SPRACHE, HOTEL, QUELLE,
-//      DOI_ANGEFORDERT, DOI_BESTAETIGT, EINWILLIGUNG_VERSION (Nachweis). Gezaehlt fuer die Schwelle 27.11. wird NUR DOI_BESTAETIGT.
-//      Widerrufssperre (dot-Restpunkt 4): vorher GET /contacts/{email}; ist die Adresse bei Brevo gesperrt
-//      (emailBlacklisted) oder war sie schon bestaetigt und ist nicht mehr in Liste 12 (= abgemeldet/entfernt),
-//      wird NICHT erneut eingetragen (409 withdrawn) - auch nicht mit einem noch gueltigen alten Link.
-//   Protokolle: console.error schreibt nur Statuscodes, nie E-Mail, Hotel oder Brevo-Antworttext (dot-Restpunkt 1).
+//   3) POST {action:'confirm'} -> Token pruefen (AES-GCM, 7 Tage) -> Kontakt in Brevo-Liste #12
+//      "PCAI Branchenbriefing Test 2026-12" (MARKETING 11.11.).
+//      V4 (A919, dot-Restfehler 13.11. Punkt 4, 15.11.): Nachweis-Attribute sind LISTENSPEZIFISCH (Praefix PCAI_),
+//      weil das BC Briefing im selben Brevo-Konto die globalen DOI_ANGEFORDERT/DOI_BESTAETIGT/SPRACHE fuehrt:
+//      ein BC-Nachweis darf hier weder als Widerruf zaehlen noch von hier ueberschrieben werden.
+//      Attribute: PCAI_SPRACHE, PCAI_QUELLE, PCAI_DOI_ANGEFORDERT, PCAI_DOI_BESTAETIGT, PCAI_EINWILLIGUNG, HOTEL.
+//      Gezaehlt fuer die Schwelle 27.11. wird NUR PCAI_DOI_BESTAETIGT.
+//      Widerrufssperre (V4, dot-Restfehler Punkt 2): Regel "ein Link, der vor dem letzten Zustandswechsel
+//      ausgestellt wurde, aendert nichts mehr". Vor dem Eintrag GET /contacts/{email}:
+//        - emailBlacklisted (globale Abmeldung bei Brevo)                       -> 409 withdrawn
+//        - PCAI_GESPERRT gesetzt und Link aelter als die Sperre                  -> 409 withdrawn
+//        - schon bestaetigt, nicht mehr in Liste 12, Link aelter als Bestaetigung -> 409 withdrawn
+//        - schon bestaetigt und in Liste 12                                      -> 200 already (Nachweis bleibt)
+//      Ein NACH der Sperre neu angeforderter Link (neue Einwilligung) darf wieder eintragen.
+//      Loeschpfad: scripts/briefing-sperre.cjs (Liste 12 austragen, PCAI-Angaben leeren, PCAI_GESPERRT setzen;
+//      endgueltige Loeschung des Restkontakts erst, wenn die Sperre aelter als die Link-Gueltigkeit von 7 Tagen ist,
+//      dann ist jeder vor der Sperre ausgestellte Link abgelaufen).
+//   Protokolle: console.error schreibt nur Statuscodes, nie E-Mail, Hotel oder Brevo-Antworttext.
 // Env: BREVO_API_KEY, CLOUDFLARE_TURNSTILE_SECRET (beide schon in den PCAI-Site-Settings, genutzt von lead.js).
-// Schluessel wird aus BREVO_API_KEY abgeleitet; kein zusaetzliches Secret.
-// VORAUSSETZUNG vor Deploy: Brevo-Kontaktattribut EINWILLIGUNG_VERSION (Text) anlegen, sonst lehnt Brevo den Eintrag ab (502).
+// Schluessel wird aus BREVO_API_KEY abgeleitet; kein zusaetzliches Secret. FEHLT BREVO_API_KEY, antwortet die
+// Funktion 503 und tut nichts (fail-closed, V4 Punkt 5) - es gibt keinen Ersatzschluessel.
+// VORAUSSETZUNG vor Deploy (MARKETING, Brevo-Oberflaeche): Kontaktattribute PCAI_SPRACHE, PCAI_QUELLE (Text),
+// PCAI_DOI_ANGEFORDERT, PCAI_DOI_BESTAETIGT, PCAI_GESPERRT, PCAI_EINWILLIGUNG (alle als Text, ISO-Zeit) anlegen,
+// sonst lehnt Brevo den Eintrag ab (502, kein falsches OK).
 const crypto = require('crypto');
 
 const LIST_ID = 12;
-const SENDER = { email: 'peakcare@peak-care.com', name: 'Peak Care AI' }; // in Brevo verifiziert (wie lead.js)
-const REPLY_TO = { email: 'kontakt.ki.hotel@gmail.com', name: 'Peak Care AI' }; // PCAI-Absenderadresse laut Hausregel
+const SENDER = { email: 'peakcare@peak-care.com', name: 'Peak Care AI Consulting' }; // in Brevo verifiziert (wie lead.js)
+const REPLY_TO = { email: 'kontakt.ki.hotel@gmail.com', name: 'Peak Care AI Consulting' }; // PCAI-Absenderadresse laut Hausregel
 const BASE = { de: 'https://peakcareai.com/briefing-anmeldung', en: 'https://peakcareai.com/briefing-signup' };
 const MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 const QUELLEN = ['gespraech', 'linkedin', 'firmenseite', 'empfehlung'];
@@ -36,8 +50,14 @@ const json = (statusCode, obj) => ({
 });
 
 // Einwilligungsversion = Wortlaut Haekchen + Datenschutzabschnitt; Zuordnung Version -> Wortlaut im Fachblatt A919 und in git.
-const CONSENT_VERSION = 'pcai-briefing-test-v3-2026-11-13';
-const key = () => crypto.createHash('sha256').update('pcai-briefing-doi-enc|' + (process.env.BREVO_API_KEY || '')).digest();
+const CONSENT_VERSION = 'pcai-briefing-test-v4-2026-11-15';
+// Fail-closed (V4 Punkt 5): ohne BREVO_API_KEY kein Schluessel, kein Ersatzwert; der Handler prueft das vor allem anderen.
+const hasKey = () => typeof process.env.BREVO_API_KEY === 'string' && process.env.BREVO_API_KEY.length >= 16;
+const key = () => {
+  if (!hasKey()) throw new Error('config');
+  return crypto.createHash('sha256').update('pcai-briefing-doi-enc|' + process.env.BREVO_API_KEY).digest();
+};
+const ms = (v) => { const n = Date.parse(v || ''); return Number.isFinite(n) ? n : 0; };
 function seal(payload) {
   const iv = crypto.randomBytes(12);
   const c = crypto.createCipheriv('aes-256-gcm', key(), iv);
@@ -81,16 +101,16 @@ function parseBody(event) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const FOOT = {
-  de: 'Peak Care AI &middot; PEAK CARE EDPK, Bansko, Bulgarien &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Datenschutz</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Impressum</a>',
-  en: 'Peak Care AI &middot; PEAK CARE EDPK, Bansko, Bulgaria &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Privacy</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Imprint</a>',
+  de: 'Peak Care AI Consulting &middot; PEAK CARE EDPK, Bansko, Bulgarien &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Datenschutz</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Impressum</a>',
+  en: 'Peak Care AI Consulting &middot; PEAK CARE EDPK, Bansko, Bulgaria &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Privacy</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Imprint</a>',
 };
 const MAIL = {
-  de: ['Bitte bestätigen Sie Ihre Anmeldung - Peak Care AI Branchenbriefing (Testausgabe)', 'Bitte bestätigen Sie Ihre Anmeldung',
-    'Vielen Dank für Ihr Interesse an der Testausgabe des Peak Care AI Branchenbriefings: höchstens drei Punkte für Inhaber und Betriebsleitung unabhängiger Hotels, je Punkt mit Quelle und Prüffrage.',
+  de: ['Bitte bestätigen Sie Ihre Anmeldung - Peak Care AI Consulting Branchenbriefing (Testausgabe)', 'Bitte bestätigen Sie Ihre Anmeldung',
+    'Vielen Dank für Ihr Interesse an der Testausgabe des Peak Care AI Consulting Branchenbriefings: höchstens drei Punkte für Inhaber und Betriebsleitung unabhängiger Hotels, je Punkt mit Quelle und Prüffrage.',
     'Anmeldung bestätigen',
     'Falls Sie diese Anmeldung nicht veranlasst haben, ignorieren Sie diese Nachricht einfach. Ohne Ihre Bestätigung erfolgt keine Anmeldung. Sie können sich jederzeit abmelden.'],
-  en: ['Please confirm your subscription - Peak Care AI Industry Briefing (test issue)', 'Please confirm your subscription',
-    'Thank you for your interest in the test issue of the Peak Care AI Industry Briefing: no more than three points for owners and general managers of independent hotels, each with its source and a question to check.',
+  en: ['Please confirm your subscription - Peak Care AI Consulting Industry Briefing (test issue)', 'Please confirm your subscription',
+    'Thank you for your interest in the test issue of the Peak Care AI Consulting Industry Briefing: no more than three points for owners and general managers of independent hotels, each with its source and a question to check.',
     'Confirm subscription',
     'If you did not request this, simply ignore this message. No subscription is made until you confirm. You can unsubscribe at any time.'],
 };
@@ -99,7 +119,7 @@ function mailHtml(lg, url) {
   return '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;background:#F5F7FA;font-family:Arial,sans-serif;color:#0B1F33">' +
     '<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px">' +
     '<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-top:4px solid #C9A84C"><tr><td style="padding:32px 36px">' +
-    '<p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;color:#C9A84C">PEAK CARE AI</p>' +
+    '<p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;color:#C9A84C">PEAK CARE AI CONSULTING</p>' +
     '<h1 style="margin:0 0 18px;font-size:22px;font-weight:bold">' + h + '</h1>' +
     '<p style="margin:0 0 24px;font-size:16px;line-height:1.55">' + p + '</p>' +
     '<p style="margin:0 0 28px"><a href="' + url + '" style="background:#0B1F33;color:#ffffff;text-decoration:none;padding:14px 28px;font-size:15px;display:inline-block">' + btn + '</a></p>' +
@@ -109,12 +129,13 @@ function mailHtml(lg, url) {
 
 const brevo = (path, method, body) => fetch('https://api.brevo.com/v3' + path, {
   method,
-  headers: { 'api-key': process.env.BREVO_API_KEY || '', 'content-type': 'application/json', accept: 'application/json' },
+  headers: { 'api-key': process.env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
   body: JSON.stringify(body),
 });
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { ok: false, error: 'method' });
+  if (!hasKey()) { console.error('pcai briefing config missing'); return json(503, { ok: false, error: 'config' }); }
   const data = parseBody(event);
 
   // ---- Schritt 3: Bestaetigung ----
@@ -122,30 +143,36 @@ exports.handler = async (event) => {
     const p = open(data.token);
     if (!p) return json(400, { ok: false, error: 'token' });
     const lg = p.l === 'de' ? 'de' : 'en';
+    let blockedAt = 0;
     try {
       // Widerrufssperre: alter, noch gueltiger Link darf eine Abmeldung nicht aufheben.
       const g = await fetch('https://api.brevo.com/v3/contacts/' + encodeURIComponent(p.e), {
-        headers: { 'api-key': process.env.BREVO_API_KEY || '', accept: 'application/json' },
+        headers: { 'api-key': process.env.BREVO_API_KEY, accept: 'application/json' },
       });
       if (g.status === 200) {
         const c = JSON.parse(await g.text());
+        const a = c.attributes || {};
         const inList = Array.isArray(c.listIds) && c.listIds.includes(LIST_ID);
-        const wasConfirmed = !!(c.attributes && c.attributes.DOI_BESTAETIGT);
-        if (c.emailBlacklisted === true || (wasConfirmed && !inList)) return json(409, { ok: false, error: 'withdrawn' });
-        if (wasConfirmed && inList) return json(200, { ok: true, lang: lg, already: true }); // wiederholter Klick, Nachweis bleibt
+        const confirmedAt = ms(a.PCAI_DOI_BESTAETIGT); // nur der PCAI-Nachweis zaehlt, nie DOI_BESTAETIGT einer anderen Liste
+        blockedAt = ms(a.PCAI_GESPERRT);
+        if (c.emailBlacklisted === true) return json(409, { ok: false, error: 'withdrawn' });
+        if (blockedAt && p.t <= blockedAt) return json(409, { ok: false, error: 'withdrawn' });
+        if (confirmedAt && inList && !blockedAt) return json(200, { ok: true, lang: lg, already: true }); // wiederholter Klick, Nachweis bleibt
+        if (confirmedAt && !inList && p.t <= confirmedAt) return json(409, { ok: false, error: 'withdrawn' });
       } else if (g.status !== 404) {
         console.error('pcai briefing confirm lookup status', g.status);
         return json(502, { ok: false, error: 'send' });
       }
     } catch (e) { console.error('pcai briefing confirm lookup threw'); return json(502, { ok: false, error: 'send' }); }
     const attributes = {
-      SPRACHE: lg,
-      QUELLE: QUELLEN.includes(p.q) ? p.q : 'firmenseite',
-      DOI_ANGEFORDERT: new Date(p.t).toISOString(),
-      DOI_BESTAETIGT: new Date().toISOString(),
-      EINWILLIGUNG_VERSION: p.v || CONSENT_VERSION,
+      PCAI_SPRACHE: lg,
+      PCAI_QUELLE: QUELLEN.includes(p.q) ? p.q : 'firmenseite',
+      PCAI_DOI_ANGEFORDERT: new Date(p.t).toISOString(),
+      PCAI_DOI_BESTAETIGT: new Date().toISOString(),
+      PCAI_EINWILLIGUNG: p.v || CONSENT_VERSION,
     };
     if (p.h) attributes.HOTEL = String(p.h).slice(0, 120);
+    if (blockedAt) attributes.PCAI_GESPERRT = ''; // neue Einwilligung nach frueherer Sperre (Link juenger als die Sperre, oben geprueft)
     try {
       const res = await brevo('/contacts', 'POST', { email: p.e, listIds: [LIST_ID], updateEnabled: true, attributes });
       if (res.ok || res.status === 204) return json(200, { ok: true, lang: lg });
