@@ -55,7 +55,7 @@ function getRoutes() {
   // Router-Routen, die evtl. nicht in der Sitemap stehen
   ;['/services', '/hospitality', '/corporate-ai', '/about', '/contact', '/webinar',
     '/assessment', '/hotel-ai-readiness-check',
-    '/ai-offer-assistant-hotels', '/ki-telefonassistent-hotel', '/privacy', '/imprint',
+    '/ai-offer-assistant-hotels', '/ki-telefonassistent-hotel', '/ai-phone-assistant-hotels', '/ai-telefonen-asistent-hoteli', '/privacy', '/imprint',
     '/blog', '/blog/eu-ai-act-hotels-2026', '/blog/shadow-ai-hotels',
     '/blog/eu-ai-act-hotel-checklist-2026', '/blog/hotel-ai-vendor-questions',
     '/blog/branchenbriefing-2026-10-19', '/blog/industry-briefing-2026-10-19', '/blog/branshov-obzor-2026-10-19',
