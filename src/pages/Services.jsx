@@ -3,7 +3,7 @@ import SEO from '../components/SEO'
 import { useLang } from '../context/LanguageContext'
 
 export default function Services() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const s = t.services
 
   const serviceSchema = {
@@ -76,6 +76,20 @@ export default function Services() {
               </div>
             </div>
           ))}
+          {/* Telefonassistent-Pilot (30.11.2026): eigener Einstieg, Zielseite nur DE */}
+          <div id="ki-telefonassistent" className="border-l-4 border-gold-400 bg-slate-50 rounded-2xl p-7 max-w-3xl">
+            <h2 className="text-2xl font-bold text-navy-900 mb-2">
+              {lang === 'de' ? 'KI-Telefonassistent für Hotels (Pilot)' : 'AI phone assistant for hotels (pilot)'}
+            </h2>
+            <p className="text-slate-600 leading-relaxed mb-4">
+              {lang === 'de'
+                ? 'Für Anrufe bei besetzter Leitung und außerhalb der Rezeptionszeiten: freigegebene Standardfragen beantworten, Reservierungswünsche und Rückrufdaten erfassen, den Rest nach Ihren Regeln an das Team übergeben.'
+                : 'For calls when the line is busy or the front desk is closed: answers approved standard questions, records reservation requests and callback details, and hands everything else to your team according to your rules.'}
+            </p>
+            <Link to="/ki-telefonassistent-hotel" className="inline-block text-sm font-semibold text-gold-600 hover:text-gold-500 underline underline-offset-2">
+              {lang === 'de' ? 'Mehr zum Pilot' : 'More about the pilot (in German)'}
+            </Link>
+          </div>
         </div>
       </section>
 

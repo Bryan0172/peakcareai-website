@@ -3,7 +3,7 @@ import SEO from '../components/SEO'
 import { useLang } from '../context/LanguageContext'
 
 export default function Home() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const h = t.home
 
   return (
@@ -161,6 +161,28 @@ export default function Home() {
                 <p className="text-slate-500 text-sm leading-relaxed">{c.text}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── VERPASSTE ANRUFE (Telefonassistent-Pilot, 30.11.2026; Zielseite nur DE) ─── */}
+      <section className="bg-navy-900">
+        <div className="container-main py-12 md:py-16">
+          <div className="max-w-3xl">
+            <p className="text-gold-400 font-semibold text-xs uppercase tracking-[0.18em] mb-4">
+              {lang === 'de' ? 'Verpasste Anrufe' : 'Missed calls'}
+            </p>
+            <h2 className="text-2xl md:text-3xl font-bold text-white leading-tight mb-4">
+              {lang === 'de' ? 'Wenn Ihre Rezeption nicht abheben kann.' : 'When your front desk cannot pick up.'}
+            </h2>
+            <p className="text-white/70 text-base md:text-lg leading-relaxed mb-6">
+              {lang === 'de'
+                ? 'Ein KI-Telefonassistent für unabhängige Hotels nimmt Anrufe bei besetzter Leitung und außerhalb der Rezeptionszeiten entgegen und übergibt Reservierungswünsche und Rückrufbitten geordnet an Ihr Team. Als Pilot für Ihr Hotel.'
+                : 'An AI phone assistant for independent hotels takes calls when the line is busy or the front desk is closed, and passes reservation requests and callback requests to your team. Available as a pilot for your hotel.'}
+            </p>
+            <Link to="/ki-telefonassistent-hotel" className="btn-primary">
+              {lang === 'de' ? 'Zum Telefonassistenten-Pilot' : 'See the phone assistant pilot (in German)'}
+            </Link>
           </div>
         </div>
       </section>
