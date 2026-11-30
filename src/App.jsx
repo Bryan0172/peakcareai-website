@@ -24,6 +24,7 @@ import BlogIndustryBriefing20261026 from './pages/BlogIndustryBriefing20261026'
 import BlogIndustryBriefing20261102 from './pages/BlogIndustryBriefing20261102'
 import BlogIndustryBriefing20261109 from './pages/BlogIndustryBriefing20261109'
 import BriefingSignup from './pages/BriefingSignup'
+import KiTelefonassistentHotel from './pages/KiTelefonassistentHotel'
 
 // Sprachhinweis (PKAI-04, 01.11.2026): diese Seiten gibt es nur auf Englisch; im deutschen Besuchspfad vor dem Lesen kenntlich machen.
 const EN_ONLY_ROUTES = ['/webinar', '/hotel-ai-readiness-check', '/assessment', '/ai-offer-assistant-hotels']
@@ -39,6 +40,20 @@ function EnglishOnlyNotice() {
   )
 }
 
+// Telefonassistent-Pilot (30.11.2026): Seite gibt es nur auf Deutsch; im englischen Besuchspfad kenntlich machen.
+const DE_ONLY_ROUTES = ['/ki-telefonassistent-hotel']
+function GermanOnlyNotice() {
+  const { lang } = useLang() || {}
+  const { pathname } = useLocation()
+  const p = pathname.replace(/\/+$/, '') || '/'
+  if (lang !== 'en' || !DE_ONLY_ROUTES.includes(p)) return null
+  return (
+    <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm text-center px-4 py-2">
+      This page is currently available in German only.
+    </div>
+  )
+}
+
 
 export default function App() {
   return (
@@ -48,6 +63,7 @@ export default function App() {
           <Header />
           <main className="flex-1">
             <EnglishOnlyNotice />
+            <GermanOnlyNotice />
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/services" element={<Services />} />
@@ -79,6 +95,7 @@ export default function App() {
               <Route path="/briefing-signup" element={<BriefingSignup lang="en" />} />
               <Route path="/hotel-ai-readiness-check" element={<HotelAIReadinessCheck />} />
               <Route path="/ai-offer-assistant-hotels" element={<AiOfferAssistant />} />
+              <Route path="/ki-telefonassistent-hotel" element={<KiTelefonassistentHotel />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/imprint" element={<Imprint />} />
             </Routes>
