@@ -76,7 +76,7 @@ export default function Services() {
               </div>
             </div>
           ))}
-          {/* Telefonassistent-Pilot (30.11.2026): eigener Einstieg, Zielseite nur DE */}
+          {/* Telefonassistent-Pilot (30.11.2026): eigener Einstieg, Zielseite EN/BG/DE */}
           <div id="ki-telefonassistent" className="border-l-4 border-gold-400 bg-slate-50 rounded-2xl p-7 max-w-3xl">
             <h2 className="text-2xl font-bold text-navy-900 mb-2">
               {lang === 'de' ? 'KI-Telefonassistent für Hotels (Pilot)' : 'AI phone assistant for hotels (pilot)'}
@@ -86,8 +86,8 @@ export default function Services() {
                 ? 'Für Anrufe bei besetzter Leitung und außerhalb der Rezeptionszeiten: freigegebene Standardfragen beantworten, Reservierungswünsche und Rückrufdaten erfassen, den Rest nach Ihren Regeln an das Team übergeben.'
                 : 'For calls when the line is busy or the front desk is closed: answers approved standard questions, records reservation requests and callback details, and hands everything else to your team according to your rules.'}
             </p>
-            <Link to="/ki-telefonassistent-hotel" className="inline-block text-sm font-semibold text-gold-600 hover:text-gold-500 underline underline-offset-2">
-              {lang === 'de' ? 'Mehr zum Pilot' : 'More about the pilot (in German)'}
+            <Link to={lang === 'de' ? '/ki-telefonassistent-hotel' : '/ai-phone-assistant-hotels'} className="inline-block text-sm font-semibold text-gold-600 hover:text-gold-500 underline underline-offset-2">
+              {lang === 'de' ? 'Mehr zum Pilot' : 'More about the pilot'}
             </Link>
           </div>
         </div>

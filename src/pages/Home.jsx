@@ -165,7 +165,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── VERPASSTE ANRUFE (Telefonassistent-Pilot, 30.11.2026; Zielseite nur DE) ─── */}
+      {/* ─── VERPASSTE ANRUFE (Telefonassistent-Pilot, 30.11.2026; Zielseite EN/BG/DE) ─── */}
       <section className="bg-navy-900">
         <div className="container-main py-12 md:py-16">
           <div className="max-w-3xl">
@@ -180,8 +180,8 @@ export default function Home() {
                 ? 'Ein KI-Telefonassistent für unabhängige Hotels nimmt Anrufe bei besetzter Leitung und außerhalb der Rezeptionszeiten entgegen und übergibt Reservierungswünsche und Rückrufbitten geordnet an Ihr Team. Als Pilot für Ihr Hotel.'
                 : 'An AI phone assistant for independent hotels takes calls when the line is busy or the front desk is closed, and passes reservation requests and callback requests to your team. Available as a pilot for your hotel.'}
             </p>
-            <Link to="/ki-telefonassistent-hotel" className="btn-primary">
-              {lang === 'de' ? 'Zum Telefonassistenten-Pilot' : 'See the phone assistant pilot (in German)'}
+            <Link to={lang === 'de' ? '/ki-telefonassistent-hotel' : '/ai-phone-assistant-hotels'} className="btn-primary">
+              {lang === 'de' ? 'Zum Telefonassistenten-Pilot' : 'See the phone assistant pilot'}
             </Link>
           </div>
         </div>

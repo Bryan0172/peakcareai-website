@@ -5,11 +5,24 @@ import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { useLang } from '../context/LanguageContext'
 
+// Telefonassistent-Pilot (30.11.2026): Kontaktanlass aus ?anliegen=telefonpilot-<lang> vorbelegen,
+// damit die Anfrage im Postfach eindeutig als Hotel-Telefonpilot erkennbar ist. Klick ist kein Lead.
+const PHONE_PILOT_MESSAGES = {
+  en: 'Enquiry: AI phone assistant pilot for our hotel.\n\n',
+  bg: 'Запитване: пилотен проект за AI телефонен асистент за нашия хотел.\n\n',
+  de: 'Anliegen: Pilot KI-Telefonassistent für unser Hotel.\n\n',
+}
+function phonePilotLang() {
+  if (typeof window === 'undefined') return ''
+  const m = /^telefonpilot-(en|bg|de)$/.exec(new URLSearchParams(window.location.search).get('anliegen') || '')
+  return m ? m[1] : ''
+}
+
 export default function Contact() {
   const { t } = useLang()
   const c = t.contact
 
-  const [form, setForm] = useState({ name: '', company: '', email: '', role: '', message: '' })
+  const [form, setForm] = useState(() => ({ name: '', company: '', email: '', role: '', message: PHONE_PILOT_MESSAGES[phonePilotLang()] || '' }))
   const [submitted, setSubmitted] = useState(false)
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState(false)
@@ -104,7 +117,7 @@ export default function Contact() {
       setSubmitted(true)
       // GA4 Lead-Conversion-Event (Consent-Mode-aware: gtag respektiert die Einwilligung)
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', { form_name: 'contact' })
+        window.gtag('event', 'generate_lead', phonePilotLang() ? { form_name: 'contact', lead_topic: 'hotel_phone_pilot', lead_lang: phonePilotLang() } : { form_name: 'contact' })
       }
     } catch (err) {
       console.error(err)
