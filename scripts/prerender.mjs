@@ -79,9 +79,16 @@ console.log(`Prerender: ${routes.length} Routen, Server auf :${PORT}`)
 let ok = 0, fail = 0, generic = 0
 let browser
 try {
-  browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox'] })
+  // Prerender-Sprache fest de-DE: LanguageContext waehlt nach navigator.language. Ohne das rendert
+  // Netlifys Build-Browser (en-US) die Standardseiten englisch. Feste EN/BG-Routen (lang-Prop) bleiben unberuehrt.
+  browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox', '--lang=de-DE'] })
 for (const route of routes) {
   const page = await browser.newPage()
+  await page.setExtraHTTPHeaders({ 'Accept-Language': 'de-DE,de;q=0.9' })
+  await page.evaluateOnNewDocument(() => {
+    Object.defineProperty(navigator, 'language', { get: () => 'de-DE' })
+    Object.defineProperty(navigator, 'languages', { get: () => ['de-DE', 'de'] })
+  })
   try {
     await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'domcontentloaded', timeout: 15000 })
     // auf echten, per-Route-Inhalt warten (Titel != generisch ODER H1 vorhanden)
