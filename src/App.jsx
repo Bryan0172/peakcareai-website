@@ -23,6 +23,7 @@ import BlogIndustryBriefing20261019 from './pages/BlogIndustryBriefing20261019'
 import BlogIndustryBriefing20261026 from './pages/BlogIndustryBriefing20261026'
 import BlogIndustryBriefing20261102 from './pages/BlogIndustryBriefing20261102'
 import BlogIndustryBriefing20261109 from './pages/BlogIndustryBriefing20261109'
+import BlogIndustryBriefing20261130 from './pages/BlogIndustryBriefing20261130'
 import BriefingSignup from './pages/BriefingSignup'
 
 // Sprachhinweis (PKAI-04, 01.11.2026): diese Seiten gibt es nur auf Englisch; im deutschen Besuchspfad vor dem Lesen kenntlich machen.
@@ -75,6 +76,9 @@ export default function App() {
               <Route path="/blog/branchenbriefing-2026-11-09" element={<BlogIndustryBriefing20261109 lang="de" />} />
               <Route path="/blog/industry-briefing-2026-11-09" element={<BlogIndustryBriefing20261109 lang="en" />} />
               <Route path="/blog/branshov-obzor-2026-11-09" element={<BlogIndustryBriefing20261109 lang="bg" />} />
+              <Route path="/blog/branchenbriefing-2026-11-30" element={<BlogIndustryBriefing20261130 lang="de" />} />
+              <Route path="/blog/industry-briefing-2026-11-30" element={<BlogIndustryBriefing20261130 lang="en" />} />
+              <Route path="/blog/branshov-obzor-2026-11-30" element={<BlogIndustryBriefing20261130 lang="bg" />} />
               <Route path="/briefing-anmeldung" element={<BriefingSignup lang="de" />} />
               <Route path="/briefing-signup" element={<BriefingSignup lang="en" />} />
               <Route path="/hotel-ai-readiness-check" element={<HotelAIReadinessCheck />} />
