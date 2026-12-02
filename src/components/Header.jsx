@@ -45,7 +45,7 @@ export default function Header() {
           </div>
           <div className="flex flex-col leading-none">
             <span className="text-white font-bold text-sm tracking-wide">Peak Care AI Consulting</span>
-            <span className="text-gold-400 text-xs font-medium tracking-[0.1em] uppercase mt-0.5">AI Strategy & Automation</span>
+            <span className="text-gold-400 text-xs font-medium tracking-[0.1em] uppercase mt-0.5">{lang === 'bg' ? 'ИИ стратегия и автоматизация' : 'AI Strategy & Automation'}</span>
           </div>
         </Link>
 
@@ -125,7 +125,7 @@ export default function Header() {
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="p-2 rounded-md text-white/70 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Menu"
+            aria-label={lang === 'bg' ? 'Меню' : lang === 'de' ? 'Menü' : 'Menu'}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {menuOpen

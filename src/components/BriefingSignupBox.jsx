@@ -8,7 +8,7 @@ import { Link } from 'react-router-dom'
 const TXT = {
   de: { h: 'Testausgabe des Branchenbriefings', p: 'Höchstens drei Punkte für Inhaber und Betriebsleitung, je Punkt mit Quelle und Prüffrage. Freiwillig und einmalig, Anmeldung mit Bestätigung per Mail.', btn: 'Testausgabe anfordern', to: '/briefing-anmeldung?q=firmenseite' },
   en: { h: 'Industry Briefing test issue', p: 'No more than three points for owners and general managers, each with its source and a question to check. Optional and one-off, sign-up confirmed by email.', btn: 'Get the test issue', to: '/briefing-signup?q=firmenseite' },
-  bg: { h: 'Тестов брой на браншовия обзор', p: 'Най-много три точки за собственици и управители, всяка с източник и въпрос за проверка. Доброволно и еднократно, записване с потвърждение по имейл.', btn: 'Заявете тестовия брой (на английски)', to: '/briefing-signup?q=firmenseite' },
+  bg: { h: 'Тестов брой на браншовия обзор', p: 'Най-много три точки за собственици и управители, всяка с източник и въпрос за проверка. Доброволно и еднократно, записване с потвърждение по имейл.', btn: 'Заявете тестовия брой', to: '/briefing-zapisvane?q=firmenseite' },
 }
 
 export default function BriefingSignupBox({ lang }) {
