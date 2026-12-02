@@ -32,10 +32,12 @@ function EnglishOnlyNotice() {
   const { lang } = useLang() || {}
   const { pathname } = useLocation()
   const p = pathname.replace(/\/+$/, '') || '/'
-  if (lang !== 'de' || !EN_ONLY_ROUTES.includes(p)) return null
+  // 02.12.2026 (BG-Umbau Stufe 1): Hinweis auch im bulgarischen Besuchspfad; Werkzeugseiten bleiben bis Stufe 2 EN.
+  const NOTICE = { de: 'Diese Seite ist derzeit nur auf Englisch verfügbar.', bg: 'Тази страница засега е достъпна само на английски.' }
+  if (!NOTICE[lang] || !EN_ONLY_ROUTES.includes(p)) return null
   return (
     <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm text-center px-4 py-2">
-      Diese Seite ist derzeit nur auf Englisch verfügbar.
+      {NOTICE[lang]}
     </div>
   )
 }
