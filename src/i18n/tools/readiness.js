@@ -267,6 +267,276 @@ const en = {
   },
 }
 
+// DE: Lieferung PCAI 02.12.2026 (tools_readiness.de.js). PRUEFEN-Hinweise siehe dort.
+const de = {
+  seo: {
+    title: 'Hotel Operations & AI Assessment für unabhängige Hotels | Peak Care AI Consulting',
+    description: 'Peak Care AI Consulting erfasst für unabhängige Hotels und kleine Gruppen operative Engpässe, bestehende Tools, Risiken durch Shadow-KI und das realistische KI-Potenzial. Mit 90-Tage-Plan.',
+    ogTitle: 'Hotel Operations & AI Assessment für unabhängige Hotels | Peak Care AI Consulting',
+    ogDescription: 'Strukturierter KI-Check für unabhängige Hotels und kleine Hotelgruppen: Tool-Inventar, Compliance-Risiko nach EU AI Act, operative Effizienz, 90-Tage-Fahrplan.',
+  },
+
+  jsonLd: {
+    serviceName: 'Hotel Operations & AI Assessment',
+    serviceDescription: 'Strukturierte Analyse von Betrieb und KI für unabhängige Hotels und kleine Hotelgruppen. Mit KI-Tool-Inventar, Compliance-Risiko-Score nach EU AI Act, Score für operative Effizienz, Bewertung des Automatisierungspotenzials und 90-Tage-Umsetzungsfahrplan.',
+    audienceType: 'Hoteleigentümer, General Manager, Operations Manager',
+    faq: [
+      {
+        q: 'Was ist ein KI-Check für Hotels?',
+        a: 'Ein KI-Check für Hotels (Hotel AI Readiness Check) ist eine strukturierte Bewertung der aktuellen KI- und Technologienutzung eines Hotels, seiner betrieblichen Abläufe und seines Compliance-Stands nach dem EU AI Act. Das Ergebnis: ein vollständiges KI-Tool-Inventar, ein Compliance-Risiko-Score (DSGVO und EU AI Act), ein Score für operative Effizienz, eine Bewertung des Automatisierungspotenzials und ein 90-Tage-Umsetzungsfahrplan. Er ist für unabhängige Hotels und kleine Hotelgruppen ohne eigenes IT- oder Compliance-Team gedacht.',
+      },
+      {
+        q: 'Ist der KI-Check für Hotels eine Rechts- oder Datenschutzberatung?',
+        a: 'Nein. Der Check ersetzt keine Rechts- oder Datenschutzberatung. Er hilft Hotelbetreibern, KI-Nutzung, betriebliche Lücken und Compliance-Risiken systematisch zu erkennen. Und er bereitet konkrete nächste Schritte für die Umsetzung vor. Stellt ein Hotel eine KI-Nutzung mit hohem Risiko fest oder erhält es eine Anfrage einer Aufsichtsbehörde, empfehlen wir eine rechtliche Prüfung als eigenen Schritt.',
+      },
+      {
+        q: 'Muss ein Hotel bereits KI nutzen, um vom KI-Check zu profitieren?',
+        a: 'Nein. Der Check eignet sich für Hotels, die schon KI-Tools nutzen, ebenso wie für Hotels, die ihre ersten Schritte planen. Hotels ohne KI stellen meist fest, dass Mitarbeitende bereits informell Tools nutzen (Shadow-KI) und dass erhebliches Automatisierungspotenzial im Betrieb noch ungenutzt ist. Beide Ausgangslagen profitieren von der strukturierten Bewertung.',
+      },
+      {
+        q: 'Braucht ein Hotel eine IT-Abteilung für den KI-Check?',
+        a: 'Nein. Der Check ist eigens für Hotels ohne eigenes KI-, IT- oder Compliance-Team gedacht: unabhängige Häuser, Boutique-Hotels und kleine Gruppen, in denen General Manager oder Operations Manager über Technik entscheiden. Grundlage sind Gespräche, Fragebögen, Tool-Listen und Prozessunterlagen, kein technischer Zugriff.',
+      },
+      {
+        q: 'Sind PMS-Anbindungen für den KI-Check für Hotels nötig?',
+        a: 'Für einen ersten Check nicht. Die Analyse stützt sich auf einen Fragebogen, strukturierte Interviews, Tool-Listen, Prozessinformationen und vorhandene Unterlagen. Eine technische Anbindung an Ihr PMS oder andere Systeme ist nicht nötig.',
+      },
+      {
+        q: 'Was passiert nach dem KI-Check für Hotels?',
+        a: 'Der Check endet mit einem schriftlichen Managementbericht mit Scores, priorisierten Maßnahmen und einem 90-Tage-Fahrplan. Auf Wunsch unterstützt Peak Care AI Consulting bei der Umsetzung priorisierter Maßnahmen: Tool-Auswahl, Dokumentation nach EU AI Act, Schulung der Mitarbeitenden und Erarbeitung interner KI-Richtlinien. Der 90-Tage-Fahrplan ist so angelegt, dass er ohne laufende externe Begleitung umsetzbar ist.',
+      },
+      {
+        q: 'Was kostet ein KI-Check für Hotels?',
+        a: 'Das Hotel Operations & AI Assessment wird für jedes Hotel einzeln zugeschnitten und als individuelles Angebot auf Anfrage erstellt. Es umfasst ein 30-minütiges Erstgespräch, einen digitalen Fragebogen, 3–5 Tage Analyse durch Peak Care AI Consulting, einen schriftlichen Managementbericht mit sechs bewerteten Bausteinen und eine 60-minütige Ergebnispräsentation. Buchen Sie ein kostenloses 30-minütiges Erstgespräch. Darin klären wir, ob der Check zur aktuellen Lage Ihres Hotels passt.',
+      },
+    ],
+  },
+
+  hero: {
+    eyebrow: 'Hotel Operations & AI Assessment',
+    titleLine1: 'Beginnen Sie mit Ihrem Betrieb.',
+    titleHighlight: 'Die KI folgt daraus.',
+    intro: 'Das Hotel Operations & AI Assessment zeigt, wo in Ihrem Betrieb der Druck liegt, welche KI bereits im Einsatz ist und wo KI realistisch helfen kann. Für unabhängige Hotels und kleine Gruppen, mit einem klaren 90-Tage-Plan für den Start.',
+    tags: [
+      'Unabhängige Hotels',
+      'Boutique- und Businesshotels',
+      'Ferienhotels',
+      'Kleine Hotelgruppen (2–10 Häuser)',
+      'DACH, Bulgarien und Balkan',
+    ],
+    ctaPrimary: 'Vertrauliches Gespräch anfragen',
+    ctaSecondary: 'Leistungsumfang ansehen',
+  },
+
+  problem: {
+    eyebrow: 'Die Ausgangslage',
+    title: 'Die meisten Hotels nutzen bereits KI. Kaum eines steuert sie.',
+    intro: 'Mitarbeitende testen ChatGPT. PMS und Revenue-Systeme erhalten KI-Funktionen. Die Gästekommunikation wird automatisiert. Bewertungen werden mit KI-Unterstützung ausgewertet. Doch in den meisten unabhängigen Hotels fehlen klare Regeln, Zuständigkeiten, Dokumentation und ein realistischer Überblick über Risiken und Nutzen.',
+    items: [
+      { icon: '⚠️', text: 'KI-Nutzung ohne interne Richtlinien oder Vorgaben' },
+      { icon: '🔒', text: 'Unsicherheit bei den Pflichten aus DSGVO und EU AI Act (KI-Verordnung)' },
+      { icon: '🗂️', text: 'Zersplitterte Tools: PMS, Channel Manager, Revenue, Bewertungen und Kommunikation' },
+      { icon: '📉', text: 'Operative Engpässe durch Personalmangel und Lücken in den Abläufen' },
+      { icon: '🔍', text: 'Kein klares Bild vom tatsächlichen Automatisierungspotenzial' },
+      { icon: '❓', text: 'Keine strukturierte Priorisierung von Technikinvestitionen' },
+    ],
+  },
+
+  solution: {
+    eyebrow: 'Der Check',
+    title: 'Struktur für Ihre KI-Einführung. Kein weiterer abstrakter Bericht.',
+    p1: 'Peak Care AI Consulting analysiert Ihre aktuelle Systemlandschaft, Ihre KI-Nutzung, die zentralen Hotelprozesse und mögliche Compliance-Risiken. Das Ergebnis ist keine theoretische Bewertung, sondern ein konkreter Managementbericht: Scores, schnelle Erfolge und ein 90-Tage-Maßnahmenplan.',
+    p2: 'Gedacht für Hotelbetreiber ohne eigene KI-, IT- oder Compliance-Abteilung, die praktische Orientierung brauchen statt allgemeiner Beratung.',
+    scores: [
+      { label: 'KI-Compliance-Risiko-Score', color: 'border-amber-400 bg-amber-50', text: 'DSGVO · EU AI Act · Transparenz' },
+      { label: 'Score für operative Effizienz', color: 'border-blue-400 bg-blue-50', text: 'Housekeeping · Front Office · Technik' },
+      { label: 'Score für Automatisierungspotenzial', color: 'border-emerald-400 bg-emerald-50', text: 'Schnelle Erfolge · Realistische Prioritäten' },
+      { label: '90-Tage-Fahrplan', color: 'border-gold-400 bg-gold-400/10', text: 'Schritte · Zuständige · Zeitplan' },
+    ],
+  },
+
+  deliverables: {
+    eyebrow: 'Umfang des Checks',
+    title: 'Was Sie erhalten.',
+    subtitle: 'Sechs strukturierte Ergebnisbausteine. Jeder ist für unabhängige Hotels ohne eigene Fachleute im Haus angelegt.',
+    // Reihenfolge muss zu DELIVERABLE_ICONS in der Seite passen.
+    items: [
+      {
+        number: '01',
+        title: 'KI- und Tool-Inventar',
+        text: 'Strukturierter Überblick über alle eingesetzten Systeme, KI-Funktionen und relevanten Datenflüsse in Ihrem Hotelbetrieb.',
+      },
+      {
+        number: '02',
+        title: 'KI-Compliance-Risiko-Score',
+        text: 'Bewertung der Risiken bei DSGVO, EU AI Act und Transparenz auf Basis Ihrer aktuellen KI-Nutzung und Ihres Umgangs mit Daten.',
+      },
+      {
+        number: '03',
+        title: 'Score für operative Effizienz',
+        text: 'Bewertung typischer Prozesslücken in Housekeeping, Technik, Front Office, Gästekommunikation und Einarbeitung neuer Mitarbeitender.',
+      },
+      {
+        number: '04',
+        title: 'Score für Automatisierungspotenzial',
+        text: 'Priorisierte Bewertung realistischer Möglichkeiten für KI und Automatisierung, geordnet nach Wirkung, Machbarkeit und Umsetzungsaufwand.',
+      },
+      {
+        number: '05',
+        title: 'Dokumenten- und Maßnahmenpaket',
+        text: 'Empfehlungen für interne KI-Richtlinien, Schulung der Mitarbeitenden, Freigabe von Tools und Transparenzhinweise für Gäste und Mitarbeitende.',
+      },
+      {
+        number: '06',
+        title: '90-Tage-Fahrplan',
+        text: 'Konkreter Umsetzungsplan mit Prioritäten, Zuständigkeiten und schnellen Erfolgen. Angelegt für Hotels ohne eigene IT- oder Compliance-Abteilung.',
+      },
+    ],
+  },
+
+  process: {
+    eyebrow: 'Ablauf',
+    title: 'So läuft der Check ab.',
+    subtitle: 'Fünf klare Schritte: vom Erstgespräch bis zur Ergebnispräsentation.',
+    steps: [
+      {
+        step: '01',
+        title: 'Erstgespräch',
+        duration: '30 Min.',
+        text: 'Wir lernen Ihren Hoteltyp, Ihre Systemlandschaft und Ihre aktuellen Herausforderungen kennen. Keine Vorbereitung nötig.',
+      },
+      {
+        step: '02',
+        title: 'Digitaler Fragebogen',
+        duration: 'Eigenständig',
+        text: 'Strukturierte Erfassung von Tools, Abläufen, KI-Nutzung und möglichen Risikobereichen.',
+      },
+      {
+        step: '03',
+        title: 'Analyse durch Peak Care AI Consulting',
+        duration: '3–5 Tage',
+        text: 'Wir bewerten Potenziale, Compliance-Risiken und operative Engpässe anhand Ihrer konkreten Situation.',
+      },
+      {
+        step: '04',
+        title: 'Managementbericht',
+        duration: 'Schriftlich',
+        text: 'Scores, priorisierte Maßnahmen und der 90-Tage-Fahrplan, aufbereitet für Entscheidungen der Geschäftsführung.',
+      },
+      {
+        step: '05',
+        title: 'Ergebnispräsentation',
+        duration: '60 Min.',
+        text: 'Wir gehen die Ergebnisse gemeinsam durch, erläutern die Empfehlungen und legen konkrete nächste Schritte fest.',
+      },
+    ],
+    cta: 'Vertrauliches Gespräch anfragen',
+  },
+
+  target: {
+    eyebrow: 'Für welche Hotels',
+    title: 'Der Check ist für Hotels ohne eigenes Fachteam gemacht.',
+    intro: 'Das Hotel Operations & AI Assessment eignet sich besonders für Hotels, die KI einführen oder besser nutzen möchten, aber keine eigene KI-, IT- oder Compliance-Funktion im Haus haben.',
+    fitLabel: 'Gut geeignet für:',
+    fitItems: [
+      'Einzelhäuser mit 30–150 Zimmern',
+      'Boutique-Hotels',
+      'Businesshotels',
+      'Ferienhotels',
+      'Familiengeführte Hotels',
+      'Kleine Hotelgruppen mit 2–10 Häusern',
+    ],
+    lessLabel: 'Weniger geeignet für:',
+    lessItems: [
+      'Sehr kleine Pensionen ohne digitale Systeme',
+      'Große Hotelketten mit eigener IT- und Rechtsabteilung',
+      'Betriebe ohne aktuellen Digitalisierungsbedarf',
+    ],
+    unsureLabel: 'Unsicher, ob das auf Sie zutrifft?',
+    unsureText: 'Ein erstes 30-minütiges Gespräch genügt, um zu klären, ob der Check der richtige Einstieg für Ihr Hotel ist.',
+    unsureCta: 'Vertrauliches Gespräch anfragen →',
+  },
+
+  whyNow: {
+    eyebrow: 'Warum jetzt',
+    title: 'KI ist schon in Ihrem Hotel. Die Frage ist, ob Sie sie steuern.',
+    p1: 'KI hält Einzug in PMS, Revenue Management, Gästekommunikation, Marketing, Bewertungsanalyse und interne Abläufe. Zugleich entstehen neue Anforderungen: Datenschutz, Pflichten aus dem EU AI Act, Schulungsbedarf der Mitarbeitenden und die Steuerung der eingesetzten Tools.',
+    p2: 'Hotels, die jetzt Struktur schaffen, arbeiten nicht im Blindflug, senken Compliance-Risiken und setzen KI gezielter ein. Wer abwartet, trägt die Folgen einer ungesteuerten KI-Einführung, ohne es zu wissen.',
+    literacyTitle: 'KI-Kompetenz: Artikel 4 EU AI Act',
+    literacyText: 'Artikel 4 verpflichtet Anbieter und Betreiber von KI-Systemen, Maßnahmen zu ergreifen, die die KI-Kompetenz ihres Personals und anderer Personen fördern, die in ihrem Auftrag KI-Systeme nutzen. Dabei sind deren Erfahrung und der Einsatzkontext zu berücksichtigen. Es empfiehlt sich, diese Maßnahmen zu dokumentieren.',
+    gdprTitle: 'DSGVO-Risiko schon heute',
+    gdprText: 'Wer Daten von Gästen oder Mitarbeitenden ohne dokumentierte Rechtsgrundlage mit externen KI-Tools verarbeitet, kann gegen die DSGVO verstoßen.',
+    efficiencyTitle: 'Operative Effizienz',
+    efficiencyText: 'Personalmangel, Prozesslücken und steigende Gästeerwartungen machen strukturierte KI-Nutzung zum Wettbewerbsvorteil. Sie ist kein Luxus.',
+  },
+
+  results: {
+    eyebrow: 'Ihr Nutzen',
+    title: 'Nach dem Check wissen Sie genau, was zu tun ist.',
+    items: [
+      'Welche KI-Anwendungen für Ihr Hotel wirklich sinnvoll sind',
+      'Welche Compliance-Risiken kurzfristig Aufmerksamkeit brauchen',
+      'Welche Abläufe sich zuerst für Automatisierung anbieten',
+      'Welche Tools Ihr Betrieb tatsächlich braucht',
+      'Welche internen Regeln Ihr Team benötigt',
+      'Welche Maßnahmen in den nächsten 90 Tagen Vorrang haben',
+    ],
+    reportLabel: 'Managementbericht',
+    reportTitleLine1: 'Klare Antworten.',
+    reportTitleLine2: 'Konkrete Maßnahmen.',
+    reportText: 'Keine Foliensammlung voller Empfehlungen. Ein strukturierter Bericht mit Scores, Prioritäten und 90-Tage-Plan, gemacht für die Hotelleitung, nicht für KI-Fachleute.',
+  },
+
+  pilot: {
+    badge: 'Pilotangebot',
+    titleLine1: 'Hotel Operations & AI Assessment',
+    titleHighlight: 'für ausgewählte Pilothotels.',
+    intro: 'In der ersten Validierungsphase bietet Peak Care AI Consulting das Hotel Operations & AI Assessment einer begrenzten Zahl unabhängiger Hotels zu einem reduzierten Pilotpreis an.',
+    pricingLabel: 'Pilotpreis',
+    pricingValue: 'Auf Anfrage',
+    scopeNote: 'Der genaue Umfang hängt von Hotelgröße, Zahl der Häuser und Komplexität der Systemlandschaft ab. Wir klären ihn im Erstgespräch.',
+    ctaPrimary: 'Pilotplatz anfragen',
+    ctaSecondary: 'Frage stellen →',
+  },
+
+  faq: {
+    eyebrow: 'FAQ',
+    title: 'Häufige Fragen.',
+    items: [
+      {
+        q: 'Ist der Check eine Rechts- oder Datenschutzberatung?',
+        a: 'Nein. Der Check ersetzt keine Rechts- oder Datenschutzberatung. Er hilft Hotelbetreibern, KI-Nutzung, Abläufe und Risiken systematisch zu erkennen. Und er bereitet konkrete nächste Schritte für die Umsetzung vor.',
+      },
+      {
+        q: 'Müssen wir bereits KI nutzen?',
+        a: 'Nein. Der Check eignet sich für Hotels, die schon KI-Tools nutzen, ebenso wie für Hotels, die ihre ersten Schritte planen. Beide Ausgangslagen haben ihren Wert.',
+      },
+      {
+        q: 'Brauchen wir eine IT-Abteilung?',
+        a: 'Nein. Der Check ist eigens für Hotels ohne eigenes KI-, IT- oder Compliance-Team gedacht. Genau für diese Situation ist er gemacht.',
+      },
+      {
+        q: 'Sind PMS-Anbindungen für den Check nötig?',
+        a: 'Für einen ersten Check nicht. Die Analyse stützt sich auf einen Fragebogen, Interviews, Tool-Listen, Prozessinformationen und vorhandene Unterlagen.',
+      },
+      {
+        q: 'Was passiert nach dem Check?',
+        a: 'Auf Wunsch unterstützt Peak Care AI Consulting bei der Umsetzung priorisierter Maßnahmen, bei der Tool-Auswahl, bei der Schulung der Mitarbeitenden und bei der Erarbeitung interner KI-Richtlinien.',
+      },
+    ],
+  },
+
+  finalCta: {
+    eyebrow: 'Jetzt starten',
+    titleLine1: 'Machen Sie Ihr Hotel bereit für KI —',
+    titleHighlight: 'mit Struktur statt Rätselraten.',
+    text: 'Ein vertrauliches Gespräch genügt, um zu klären, ob das Hotel Operations & AI Assessment der richtige Einstieg für Ihr Haus ist.',
+    ctaPrimary: 'Vertrauliches Gespräch anfragen',
+    ctaSecondary: 'Zur 5-Minuten-Selbsteinschätzung →',
+  },
+}
+
+// BG: Lieferung PCAI 02.12.2026 (tools_readiness.bg.js). Vor Livegang muttersprachliche Pruefung.
 const bg = {
   seo: {
     title: 'Анализ на хотелските операции и ИИ за независими хотели | Peak Care AI Consulting',
@@ -278,7 +548,7 @@ const bg = {
   jsonLd: {
     serviceName: 'Анализ на хотелските операции и ИИ',
     serviceDescription: 'Структуриран анализ на операциите и ИИ за независими хотели и малки хотелски групи. Включва опис на ИИ инструментите, оценка на риска за съответствие с Регламента за ИИ на ЕС, оценка на оперативната ефективност, оценка на потенциала за автоматизация и 90-дневна пътна карта за внедряване.',
-    audienceType: 'Hotel owners, General Managers, Operations Managers', // FEHLT-BG
+    audienceType: 'Собственици на хотели, генерални мениджъри, оперативни мениджъри',
     faq: [
       {
         q: 'Какво представлява ИИ анализът за хотели?',
@@ -535,4 +805,4 @@ const bg = {
   },
 }
 
-export default { en, bg }
+export default { en, de, bg }

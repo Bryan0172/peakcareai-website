@@ -123,6 +123,132 @@ const en = {
   },
 }
 
+// DE: Lieferung PCAI 02.12.2026 (tools_webinar.de.js). PRUEFEN-Hinweise siehe dort.
+const de = {
+  seo: {
+    title: 'Executive Briefing: Shadow-KI & KI-Kompetenz für Hotels | Peak Care AI Consulting',
+    description: 'Ein fokussiertes Gespräch für Hotelbetreiber: wo KI bereits in Ihrem Betrieb steckt, wie Sie die Tool-Nutzung Ihrer Mitarbeitenden unter die Kontrolle des Managements bringen und wie praxistaugliche KI-Governance aussieht.',
+    ogTitle: 'Executive Briefing: Shadow-KI & KI-Kompetenz für Hotels | Peak Care AI Consulting',
+    ogDescription: 'Verstehen Sie, wo Ihr Hotel steht, bevor KI unkontrolliert genutzt wird. Persönliches KI-Readiness-Gespräch für Hoteleigentümer, General Manager und Betriebsverantwortliche.',
+  },
+  topicBar: 'Executive Briefing · Shadow-KI & KI-Kompetenz für Hotels · Für Hotelbetreiber und Hospitality-Unternehmen',
+  hero: {
+    badge: 'Executive Briefing für Hotelbetreiber',
+    h1: 'Shadow-KI & KI-Kompetenz für Hotels',
+    subtitle: 'Verstehen Sie, wo Ihr Hotel steht, bevor KI unkontrolliert genutzt wird',
+    intro: 'Ein fokussiertes 30-minütiges Gespräch für Hotelbetreiber und Hospitality-Unternehmen. Wir besprechen, wo KI bereits operativen Druck reduziert, wie Sie die Tool-Nutzung Ihrer Mitarbeitenden unter die Kontrolle des Managements bringen und wie Governance Gästedaten, Servicestandards und die Integrität Ihres Betriebs schützt.',
+    duration: '30 Minuten',
+    format: 'Online · Persönlich (1:1)',
+    audience: 'Für Hoteleigentümer, General Manager und Betriebsverantwortliche',
+    ctaPrimary: 'KI-Readiness-Gespräch buchen →',
+    ctaSecondary: 'Shadow-KI in Ihrem Hotel besprechen',
+  },
+  card: {
+    title: 'KI-Readiness-Gespräch buchen',
+    meta: '30 Minuten · Persönlich (1:1) · Ihr Betrieb, Ihre Fragen',
+    questions: [
+      'Wo steckt KI bereits in Ihrem Hotel, sichtbar und unsichtbar?',
+      'Welche Tools nutzen Ihre Mitarbeitenden ohne Aufsicht durch das Management?',
+      'Wie sieht praxistaugliche KI-Governance für Ihren Betrieb aus?',
+      'Was ist Ihr realistischer erster Schritt, noch in diesem Monat?',
+    ],
+    cta: 'KI-Readiness-Gespräch buchen →',
+    note: 'Keine Verkaufspräsentation. Keine Standardfolien. Ihr Betrieb, Ihre Fragen.',
+  },
+  topics: {
+    eyebrow: 'Themen des Briefings',
+    title: 'Was wir besprechen',
+    items: [
+      'Erfassen, wo KI Ihren Hotelbetrieb bereits prägt, vom Revenue Management bis zu den Abläufen im Front Office',
+      'Verstehen, was Shadow-KI in der Praxis bedeutet und wie Sie sie unter die Kontrolle des Managements bringen',
+      'Erkennen, wo KI echten operativen Nutzen schafft: in der Gästekommunikation, in internen Prozessen und in den Abläufen Ihres Teams',
+      'Sehen, wie eine Governance-Ebene in einem Hotel aussieht: praxisnah, verhältnismäßig und umsetzbar',
+      'Mit einer klaren Vorstellung gehen, wo Ihr Betrieb ansetzen sollte und was in den ersten 30 Tagen zu tun ist',
+    ],
+  },
+  whyNow: {
+    eyebrow: 'Kontext',
+    title: 'Warum das jetzt wichtig ist',
+    items: [
+      'Mitarbeitende nutzen KI-Tools möglicherweise bereits eigenständig, ohne Sichtbarkeit für das Management und ohne freigegebenen Rahmen',
+      'Gästekommunikation, Revenue Management, interne Abläufe und Schulung berühren im gesamten Hotelbetrieb zunehmend KI',
+      'Hotels, die ihren Umgang mit KI jetzt festlegen, gewinnen Effizienz und Steuerungsfähigkeit, nicht nur Sicherheit in Compliance-Fragen',
+      'Eine strukturierte KI-Einführung schafft sichtbare operative Verbesserungen innerhalb von Wochen, nicht Monaten',
+    ],
+  },
+  audience: {
+    eyebrow: 'Zielgruppe',
+    title: 'Für wen das Gespräch gedacht ist',
+    items: [
+      { icon: '🏨', label: 'Hoteleigentümer' },
+      { icon: '👔', label: 'General Manager' },
+      { icon: '⚙️', label: 'Betriebsdirektoren' },
+      { icon: '🏢', label: 'Hotelgruppen' },
+      { icon: '🛎️', label: 'Boutique-Hotels' },
+      { icon: '🏠', label: 'Aparthotels & Serviced Apartments' },
+      { icon: '🤝', label: 'Hotellerie-Berater' },
+      { icon: '🌊', label: 'Resort-Betreiber' },
+    ],
+  },
+  host: {
+    role: 'Gründer, Peak Care AI Consulting',
+    credentials: [
+      '25 Jahre internationale Hotel- und Bauprojekte',
+      'Hotelprojektentwicklung & Bau',
+      'Spezialist für KI-Implementierung',
+      'Berater für Compliance nach dem EU AI Act (KI-Verordnung)',
+    ],
+    title: 'Was dieses Gespräch anders macht',
+    paragraphs: [
+      'Die meisten KI-Gespräche für Hotels führen Technologieberater. Dieses führt jemand aus dem Betrieb. Ausgangspunkt ist Ihr Betrieb, also der Druck im Front Office, die Gästekommunikation und die Abläufe Ihrer Mitarbeitenden, nicht ein Compliance-Vortrag oder eine Tool-Demo.',
+      'Aus 25 Jahren internationaler Hotel- und Bauprojekte weiß ich, was Revenue-Management-Systeme leisten, wie Gästekommunikation im Alltag abläuft und wo KI unbemerkt in den Hotelbetrieb gelangt, ob das Management davon weiß oder nicht.',
+      'Es ist ein praxisnahes Gespräch, an dessen Ende Sie klar sehen, wo Sie ansetzen. Der Kontext des EU AI Act ist als Vertrauensebene enthalten, nicht als Hauptthema.',
+    ],
+    outcomeTitle: 'Nach diesem Gespräch wissen Sie:',
+    outcomeText: 'Wo KI Ihren Betrieb bereits berührt, was Sie schon nächste Woche tun können und wo Governance Sie in den nächsten 12 Monaten schützt.',
+  },
+  secondCta: {
+    title: 'KI-Readiness-Gespräch buchen',
+    text: 'Erst der Betrieb. Dann die Governance. Kein Hype, keine technische Überfrachtung. Ihr Hotel, Ihre Fragen.',
+    ctaPrimary: 'KI-Readiness-Gespräch buchen →',
+    ctaSecondary: 'Shadow-KI in Ihrem Hotel besprechen',
+  },
+  nextStep: {
+    eyebrow: 'Ihr nächster Schritt',
+    title: 'Ein persönliches Gespräch über Ihren Betrieb',
+    text: 'Ein vertrauliches 30-minütiges Gespräch über Ihren konkreten Betrieb: wo der Druck liegt, welche KI bereits im Einsatz ist und wie ein sinnvoller erster Schritt für Ihr Haus aussehen würde. Keine Verkaufspräsentation. Keine Folien.',
+    cta: 'Vertrauliches Gespräch anfragen →',
+    disclaimer: 'Dieses Gespräch bietet allgemeine betriebswirtschaftliche und operative Orientierung und stellt keine Rechtsberatung dar.',
+  },
+  faq: {
+    title: 'Häufige Fragen',
+    items: [
+      {
+        q: 'Ist das Gespräch für unabhängige Hotels geeignet?',
+        a: 'Ja. Das Briefing richtet sich gezielt an Hotelbetreiber und Hospitality-Unternehmen: unabhängige Hotels, Boutique-Häuser, kleine Gruppen und inhabergeführte Häuser. Nicht an große Ketten mit eigenen IT- oder Compliance-Teams.',
+      },
+      {
+        q: 'Ich weiß nicht, ob mein Hotel KI nutzt. Ist das trotzdem relevant?',
+        a: 'Gerade dann. Die meisten Hotels stellen schon in den ersten 10 Minuten eines strukturierten Gesprächs fest, dass sie bereits mehrere KI-gestützte Systeme nutzen: Revenue Management, Chatbots, Bewertungstools, Software für die Dienstplanung. Das Gespräch hilft Ihnen zu sehen, was bereits vorhanden ist.',
+      },
+      {
+        q: 'Wie lange dauert das Gespräch?',
+        a: '30 Minuten. Fokussiert, praxisnah und auf Ihren Betrieb bezogen. Keine Standardpräsentation, kein Verkaufsdruck.',
+      },
+      {
+        q: 'Ist das Gespräch eine Rechtsberatung?',
+        a: 'Nein. Dieses Gespräch bietet allgemeine betriebswirtschaftliche und operative Orientierung für Hotelverantwortliche. Der Kontext des EU AI Act ist als operative Vertrauensebene enthalten, nicht als Rechtsberatung. Bei rechtlichen Fragen zu Ihrem Unternehmen wenden Sie sich bitte an eine qualifizierte Rechtsberatung.',
+      },
+      {
+        q: 'Was sollte ich vorbereiten?',
+        a: 'Nichts ist erforderlich. Eine kurze Liste der Software, die Ihr Hotel täglich nutzt, ist hilfreich, aber nicht nötig. Wir gehen das im Gespräch gemeinsam durch.',
+      },
+    ],
+    questions: 'Fragen?',
+  },
+}
+
+// BG: Lieferung PCAI 02.12.2026 (tools_webinar.bg.js). Vor Livegang muttersprachliche Pruefung.
 const bg = {
   seo: {
     title: 'Брифинг за ръководители: Shadow AI и ИИ грамотност за хотели | Peak Care AI Consulting',
@@ -247,4 +373,4 @@ const bg = {
   },
 }
 
-export default { en, bg }
+export default { en, de, bg }

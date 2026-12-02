@@ -103,6 +103,112 @@ const en = {
   },
 }
 
+// DE: Lieferung PCAI 02.12.2026 (tools_assessment.de.js). PRUEFEN-Hinweise siehe dort.
+const de = {
+  seo: {
+    title: 'EU AI Act Selbsttest für Hotels — 5 Minuten | peakcareai.com',
+    description: 'Finden Sie in 5 Minuten heraus, ob der EU AI Act Ihr Hotel betrifft. Kostenloser Selbsttest für Hoteldirektoren und Betriebsleiter.',
+  },
+  hero: {
+    badge: 'Kostenlos · 5 Minuten · Sofortiges Ergebnis',
+    titleLine1: 'EU AI Act für Hotels:',
+    titleHighlight: 'Selbsttest',
+    intro: '5 Fragen. Finden Sie in 5 Minuten heraus, welche Pflichten aus dem EU AI Act (KI-Verordnung) heute für Ihr Hotel gelten — KI-Kompetenz (Art. 4) und, wo Gäste mit einem KI-Assistenten sprechen, Transparenz (Art. 50) — und welche Schritte Vorrang haben.',
+  },
+  progress: {
+    question: 'Frage {n} von {total}',
+    complete: '{pct} % abgeschlossen',
+  },
+  nextQuestion: 'Nächste Frage →',
+  seeResult: 'Zu meinem Ergebnis →',
+  questions: [
+    {
+      id: 'rms',
+      text: 'Nutzt Ihr Hotel ein Revenue-Management-System (RMS)?',
+      sub: 'Beispiele: IDeaS, Duetto, Atomize, Cloudbeds oder ähnliche Tools, die Zimmerpreise automatisch festlegen oder vorschlagen.',
+      options: [
+        { label: 'Ja, mit automatisierter Preisgestaltung', value: 2 },
+        { label: 'Ja, aber vollständig manuell', value: 1 },
+        { label: 'Nein', value: 0 },
+      ],
+    },
+    {
+      id: 'chatbot',
+      text: 'Nutzen Sie automatisierte Gästekommunikation oder einen Chatbot?',
+      sub: 'Beispiele: Asksuite, Quicktext, HiJiffy, automatisierte E-Mails vor der Anreise, KI-gestützte Antworten auf Gästebewertungen.',
+      options: [
+        { label: 'Ja, KI-gestützt', value: 2 },
+        { label: 'Ja, nur regelbasiert', value: 1 },
+        { label: 'Nein', value: 0 },
+      ],
+    },
+    {
+      id: 'informal',
+      text: 'Nutzt Ihr Team KI-Tools informell — auch ohne offizielle Freigabe?',
+      sub: 'Beispiele: ChatGPT zum Verfassen von E-Mails, Canva AI für Bilder, Google Translate für die Gästekommunikation.',
+      options: [
+        { label: 'Ja, regelmäßig', value: 2 },
+        { label: 'Möglicherweise, ich bin nicht sicher', value: 1 },
+        { label: 'Nein / wir haben eine Regelung dagegen', value: 0 },
+      ],
+    },
+    {
+      id: 'docs',
+      text: 'Haben Sie dokumentiert, welche KI-Systeme Ihr Hotel einsetzt?',
+      sub: 'Eine Liste der KI-gestützten Tools, welche Daten sie verarbeiten und welche Entscheidungen sie beeinflussen.',
+      options: [
+        { label: 'Es gibt keine Dokumentation', value: 2 },
+        { label: 'Teilweise dokumentiert', value: 1 },
+        { label: 'Ja, vollständig dokumentiert', value: 0 },
+      ],
+    },
+    {
+      id: 'awareness',
+      text: 'Wie gut kennen Sie die Anforderungen des EU AI Act an Betriebe der Hotellerie?',
+      sub: 'Ab dem 2. August 2026 gelten die Transparenzpflichten nach Art. 50 des EU AI Act für KI-Systeme mit Gästekontakt, die in der EU eingesetzt werden.',
+      options: [
+        { label: 'Überhaupt nicht', value: 2 },
+        { label: 'Davon gehört, aber noch nicht geprüft', value: 1 },
+        { label: 'Wir haben unsere Position bereits geprüft', value: 0 },
+      ],
+    },
+  ],
+  results: {
+    high: {
+      level: 'Hohe Priorität',
+      headline: 'Ihr Hotel ist konkret betroffen — eine strukturierte Prüfung ist überfällig.',
+      body: 'Nach Ihren Antworten setzt Ihr Haus mehrere KI-Systeme ein, ohne die dafür nötige Governance-Ebene. Gästedaten, Mitarbeiter-Workflows und Servicestandards sind gleichermaßen betroffen. Ein strukturiertes Assessment zeigt auf, wo Sie betroffen sind, und gibt Ihnen einen klaren, praktischen Ausgangspunkt.',
+      cta: 'Vertrauliches Gespräch anfragen',
+      ctaSub: 'Hotel Operations & AI Assessment · 90-Tage-Plan',
+      badge: '🔴 Hohe Betroffenheit — strukturierte Prüfung empfohlen',
+    },
+    medium: {
+      level: 'Handlungsbedarf',
+      headline: 'Sie sind teilweise betroffen — eine strukturierte Prüfung klärt Ihre Position.',
+      body: 'Ihr Hotel setzt KI-Systeme ein, aber das operative Bild ist noch nicht vollständig erfasst — insbesondere, wo KI die Gästekommunikation, Mitarbeiter-Workflows oder Daten berührt. Ein strukturiertes Assessment klärt, was Sie einsetzen und worauf Sie sich zuerst konzentrieren sollten.',
+      cta: 'Hotel Operations & AI Assessment ansehen',
+      ctaSub: 'Strukturiertes Assessment · Praktischer Ausgangspunkt · 90-Tage-Plan',
+      badge: '🟡 Teilweise Betroffenheit — Prüfung empfohlen',
+    },
+    low: {
+      level: 'Gute Ausgangslage',
+      headline: 'Sie stehen vergleichsweise gut da — ein Schritt zur Bestätigung bleibt.',
+      body: 'Ihr Hotel ist nur begrenzt von KI betroffen, und die Governance-Anforderungen sind Ihnen in Teilen bekannt. Der praktische nächste Schritt ist eine kurze Prüfung der Dokumentation, um Ihre Position zu bestätigen. Das geschieht in der Regel in einer einzigen strukturierten Sitzung.',
+      cta: 'Leitfaden zum EU AI Act für Hotels lesen',
+      ctaSub: 'Kostenlos · Praxisnah · 8 Minuten Lesezeit',
+      badge: '🟢 Geringere Betroffenheit — Position bestätigen',
+    },
+  },
+  recommendedNextStep: 'Empfohlener nächster Schritt',
+  startOver: 'Neu starten',
+  questionsContact: 'Fragen?',
+  bottomCta: {
+    notice: 'Die Transparenzpflichten nach Art. 50 gelten seit dem 2. August 2026. Für Anbieter bestimmter KI-Systeme, die synthetische Inhalte erzeugen und bereits vor dem 2. August 2026 auf dem Markt waren, ist die maschinenlesbare Kennzeichnung ab dem 2. Dezember 2026 Pflicht.',
+    link: 'KI-Readiness-Gespräch buchen →',
+  },
+}
+
+// BG: Lieferung PCAI 02.12.2026 (tools_assessment.bg.js). Vor Livegang muttersprachliche Pruefung.
 const bg = {
   seo: {
     title: 'Самооценка на хотела по Регламента за ИИ на ЕС — 5 минути | peakcareai.com',
@@ -207,4 +313,4 @@ const bg = {
   },
 }
 
-export default { en, bg }
+export default { en, de, bg }

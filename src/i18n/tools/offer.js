@@ -230,6 +230,239 @@ const en = {
   },
 }
 
+// DE: Lieferung PCAI 02.12.2026 (tools_offer.de.js). PRUEFEN-Hinweise siehe dort.
+const de = {
+  seo: {
+    title: 'KI-Angebotsassistent für Hotels – Gruppen-, Firmen- und Veranstaltungsanfragen | Peak Care AI Consulting',
+    description: 'Der KI-Angebotsassistent von Peak Care AI Consulting hilft Reservierung und Verkauf im Hotel, Gruppenbuchungen, Firmenanfragen und Veranstaltungsanfragen schneller und einheitlicher zu bearbeiten. 30-tägiger Pilot · Ihr Team behält die Kontrolle.',
+  },
+  schema: {
+    serviceName: 'KI-Angebotsassistent für Hotels',
+    serviceDescription: 'Ein strukturierter, KI-gestützter Ablauf, der Reservierung, Verkauf und Gästebetreuung im Hotel hilft, Gruppenanfragen, Firmenanfragen, Veranstaltungspakete und besondere Gästeangebote schneller und einheitlicher zu bearbeiten – während das Team die Kontrolle behält.',
+    audienceType: 'Hoteldirektoren, Hoteleigentümer, Reservierungsleiter, Verkaufsteams, Empfangsleiter',
+  },
+  cta: {
+    bookPilot: 'Pilotgespräch buchen',
+    requestReview: 'KI-Ablaufanalyse anfragen →',
+  },
+  hero: {
+    eyebrow: 'KI-Angebotsassistent · Peak Care AI Consulting',
+    titleLine1: 'Jede Anfrage beantwortet.',
+    titleHighlight: 'In Minuten, nicht in Stunden.',
+    intro: 'Hotels verlieren Zeit und Umsatz, wenn Gruppenanfragen, Firmenanfragen und Veranstaltungspakete von Hand, uneinheitlich und zu langsam bearbeitet werden. Der KI-Angebotsassistent strukturiert jede Anfrage, bereitet den ersten Entwurf vor und lässt die Kontrolle bei Ihrem Team – ohne zusätzliches Personal.',
+    tags: ['Der Hotelbetrieb kommt zuerst. KI folgt.', 'Das Team behält die Kontrolle', '30-tägiger Pilot', 'Kein Jahresvertrag'],
+  },
+  problem: {
+    eyebrow: 'Das Problem',
+    title: 'Manuelle Anfragebearbeitung kostet mehr als Zeit.',
+    intro: 'In den meisten unabhängigen Hotels wird jede Gruppenbuchung, Firmenanfrage oder Veranstaltungsanfrage anders bearbeitet – je nachdem, wer sie übernimmt, wann sie eintrifft und wie ausgelastet das Team an diesem Tag ist. Die Folge: langsame Antworten, uneinheitliche Angebote und Nachfassen, das nie stattfindet.',
+    items: [
+      { icon: '📩', text: 'Gruppen- und Firmenanfragen treffen ohne die Angaben ein, die für ein passendes Angebot nötig sind.' },
+      { icon: '⏱️', text: 'Reservierung und Verkauf verbringen unverhältnismäßig viel Zeit mit ersten Antwortentwürfen, die jedes Mal derselben Logik folgen.' },
+      { icon: '🔄', text: 'Angebote gehen in unterschiedlichem Format, Ton und Detailgrad hinaus – je nachdem, wer antwortet.' },
+      { icon: '📉', text: 'Das Nachfassen bleibt aus, wenn Anfragen nicht einheitlich verfolgt oder übergeben werden.' },
+      { icon: '❓', text: 'Fehlende Angaben fallen spät auf – wenn die erste Antwort schon verschickt ist.' },
+      { icon: '🕐', text: 'Anfragen außerhalb der Bürozeiten warten bis zum nächsten Morgen, ohne Zwischenbestätigung.' },
+    ],
+  },
+  whoFor: {
+    eyebrow: 'Für wen',
+    title: 'Für Hotels mit wiederkehrenden geschäftlichen Anfragen.',
+    intro: 'Der KI-Angebotsassistent eignet sich für Hotels, in denen regelmäßig Gruppen-, Firmen-, Veranstaltungs- und Einzelgastanfragen eintreffen – und in denen Qualität und Tempo der Antwort den Umsatz direkt beeinflussen.',
+    items: [
+      'Unabhängige Hotels mit aktivem Gruppen-, Firmen- oder Veranstaltungsgeschäft',
+      'Boutique-Hotels, die individuelle Serviceangebote für Gäste erstellen',
+      'Kleine Hotelgruppen, in denen Verkauf und Reservierung ein gemeinsames Postfach nutzen',
+      'Hoteleigentümer und Direktoren, die Angebote vor dem Versand prüfen',
+      'Empfang, Reservierung und Verkauf mit wiederkehrenden Anfragearten',
+      'Hotels, die schneller antworten wollen, ohne Personal aufzustocken',
+    ],
+    pilotCoversLabel: 'Was der Pilot umfasst',
+    pilotFacts: [
+      { label: 'Umfang', value: 'Ein Ablauf, bis zu 2 Anfragearten' },
+      { label: 'Dauer', value: '30 Tage' },
+      { label: 'Einrichtung', value: '1 strukturierter Termin' },
+      { label: 'Prüftermine', value: '2 (Mitte des Piloten + Abschluss)' },
+      { label: 'KPI-Bericht', value: 'Inklusive' },
+      { label: 'Vertrag erforderlich', value: 'Kein Jahresvertrag' },
+    ],
+  },
+  whatItDoes: {
+    eyebrow: 'So funktioniert es',
+    title: 'Was der KI-Angebotsassistent leistet.',
+    subtitle: 'Sechs Schritte – vom Eingang der Anfrage bis zur vom Team freigegebenen Antwort. Jeder Schritt unterstützt Ihr Team. Keiner ersetzt es.',
+    steps: [
+      {
+        number: '01',
+        title: 'Erfasst den Kontext der Anfrage',
+        text: 'Strukturiert die eingehende Anfrage: Art, Umfang, Termine, Hinweise zum Budget, besondere Wünsche – jedes Mal im selben Format.',
+      },
+      {
+        number: '02',
+        title: 'Erkennt fehlende Angaben',
+        text: 'Markiert, was fehlt, bevor ein Angebot erstellt werden kann – damit Ihr Team die richtigen Fragen schon in der ersten Antwort stellt, nicht erst in der zweiten.',
+      },
+      {
+        number: '03',
+        title: 'Bereitet strukturierte Antwortentwürfe vor',
+        text: 'Erstellt einen ersten Antwortentwurf in Ton und Format Ihres Hotels. Das Team prüft und gibt frei, bevor etwas hinausgeht.',
+      },
+      {
+        number: '04',
+        title: 'Ordnet Angebotslogik und interne Übergabe',
+        text: 'Bereitet den nötigen Kontext vor – Preislogik, Verfügbarkeit, Paketoptionen, Sonderkonditionen – für die Person im Team, die die Anfrage weiterbearbeitet.',
+      },
+      {
+        number: '05',
+        title: 'Strukturiert das Nachfassen',
+        text: 'Legt Hinweise und Erinnerungen zum Nachfassen an, damit offene Anfragen zwischen Schichten oder Mitarbeitenden nicht verloren gehen.',
+      },
+      {
+        number: '06',
+        title: 'Das Team behält die Kontrolle',
+        text: 'Kein Angebot wird automatisch versendet. Jeder Entwurf geht zur Prüfung und Freigabe an eine festgelegte Person im Team. Die KI bereitet vor. Das Team entscheidet.',
+      },
+    ],
+  },
+  workflows: {
+    eyebrow: 'Beispielabläufe',
+    title: 'Vier Anfragearten. Sehen Sie, was sich ändert.',
+    subtitle: 'Klicken Sie auf ein Szenario, um den Ablauf für Ihr Team vorher und nachher zu sehen.',
+    hide: 'Ablauf ausblenden',
+    show: 'Ablauf ansehen',
+    withoutLabel: 'Ohne den Assistenten',
+    withLabel: 'Mit dem Assistenten',
+    items: [
+      {
+        type: 'Anfrage für eine Gruppenbuchung',
+        scenario: '25 Zimmer · 3 Nächte · Reiseverantwortlicher eines Unternehmens · September',
+        before: 'Die Anfrage trifft um 20:47 Uhr ein. Die erste Antwort kommt am nächsten Morgen – mehr als 11 Stunden später. Es fehlen: Wünsche zur Verpflegung, Format der Zimmerliste, Angaben zur Rechnungsstellung.',
+        after: 'Strukturierte Erfassung um 20:48 Uhr. Der Entwurf mit korrektem Zimmerkontingent, Frühstücksoptionen, Verfügbarkeit der Tagungsräume und Anzahlungsbedingungen liegt um 08:00 Uhr zur Freigabe durch das Team bereit. Antwort bis 08:20 Uhr versendet.',
+        tags: ['Reservierung', 'Verkauf', 'Gruppen'],
+      },
+      {
+        type: 'Anfrage für einen Firmenkunden',
+        scenario: 'Vorzugsrate · 80+ Nächte/Jahr · Beratungsunternehmen aus Wien · flexible Stornierung erforderlich',
+        before: 'Der Verkaufsleiter bearbeitet die Anfrage neben anderen Aufgaben. Das Angebot geht drei Tage später hinaus. Kein Nachfassen, wenn der Kunde nicht antwortet.',
+        after: 'Die Anfrage wird schon bei der Erfassung als hochwertig eingestuft. Ein Entwurf für das Firmenratenangebot mit flexiblen Bedingungen, Frühstückskonditionen und Regelung zum Treueprogramm liegt innerhalb einer Stunde bereit. Eine Erinnerung zum Nachfassen ist für Tag 4 gesetzt.',
+        tags: ['Verkauf', 'Firmenkunden', 'Umsatz'],
+      },
+      {
+        type: 'Veranstaltungs- und Seminarpaket',
+        scenario: '60 Personen · 2-tägiges Seminar · Vollpension · Tagungstechnik · Oktober',
+        before: 'Der Veranstaltungskoordinator braucht 90 Minuten, um das Angebot von Grund auf zu erstellen. Paketpreise kommen aus dem Gedächtnis. Die Absprache zur Verpflegung kommt erst ganz zum Schluss dazu.',
+        after: 'Die Erfassung umfasst: Personenzahl, gewünschte Bestuhlung, Bedarf an Speisen und Getränken, Checkliste Tagungstechnik, Logistik für An- und Abreise. Der Entwurf enthält Raumvorschlag, Tagungspauschale pro Person, Verpflegungsoptionen und Zimmerkontingent. Der Koordinator prüft ihn in 10 Minuten.',
+        tags: ['Veranstaltungen', 'F&B', 'Verkauf'],
+      },
+      {
+        type: 'Langzeitaufenthalt und Wellnesspaket',
+        scenario: 'Einzelgast · 3 Wochen Aufenthalt · Spa-Zugang · Ernährungswünsche · besonderer Zimmerwunsch',
+        before: 'Der Empfang bearbeitet die Anfrage spontan. Keine einheitliche Struktur. Die Preisberechnung hängt davon ab, wer die Anfrage übernimmt. Das Spa wird separat informiert, manchmal zu spät.',
+        after: 'Die Erfassung umfasst alle relevanten Details. Der Entwurf enthält: Preisvorschlag, Optionen für Spa-Pakete, Hinweis auf Ernährungswünsche an F&B, Notiz zum Zimmerwunsch. Die Gästebetreuung erhält den vollständigen Kontext. Prüfen und Versenden mit einem Klick.',
+        tags: ['Empfang', 'Gästebetreuung', 'Spa'],
+      },
+    ],
+  },
+  deliverables: {
+    eyebrow: 'Was Sie erhalten',
+    title: 'Sechs strukturierte Ergebnisse.',
+    subtitle: 'Der Pilot liefert einen eingerichteten Ablauf – keinen Bericht. Alles, was Ihr Team braucht, um vom ersten Tag an mit dem KI-Angebotsassistenten zu arbeiten.',
+    items: [
+      { title: 'Ablaufanalyse', text: 'Übersicht Ihrer wiederkehrenden Anfragearten, Ihres heutigen Antwortprozesses und der Stellen, an denen Zeit und Einheitlichkeit verloren gehen.' },
+      { title: 'Struktur für Anfragen', text: 'Einheitliche Erfassungslogik für jede Anfrageart – welche Angaben erfasst werden und in welcher Reihenfolge.' },
+      { title: 'KI-Anweisungen (Prompts) und Assistentenlogik', text: 'Der KI-Ablauf, eingerichtet für Ihr Hotel: Ton, Markenstandards, passende Angebotskategorien und Entscheidungsregeln.' },
+      { title: 'Rahmen für Angebotsantworten', text: 'Entwurfsvorlagen für jede Anfrageart – in Ihrem Ton, mit den Standardkonditionen und der Angebotslogik Ihres Hotels.' },
+      { title: 'Struktur für das Nachfassen', text: 'Festgelegte Zeitpunkte zum Nachfassen, Erinnerungen und Übergabelogik, damit offene Anfragen bis zum Abschluss verfolgt werden.' },
+      { title: 'Umsetzungsplan für den Pilot', text: '30-tägiger Einführungsplan: Einrichtungswoche, laufender Betrieb, Zwischenprüfung zur Mitte des Piloten und KPI-Auswertung.' },
+    ],
+  },
+  pilot: {
+    badge: 'Pilotangebot',
+    titleLine1: 'KI-Angebotsassistent für Hotels.',
+    titleHighlight: '30-tägiger Pilot. Ein festgelegter Ablauf.',
+    intro: 'Der Pilot erprobt den KI-Angebotsassistenten in Ihrem Hotel – mit einem klar festgelegten Ablauf für bis zu zwei gemeinsam bestimmte Anfragearten. Messbare Ergebnisse sehen Sie in den ersten zwei Wochen. Wenn es funktioniert, bauen Sie aus. Wenn nicht, hören Sie auf. Keine Bindung.',
+    investmentLabel: 'Investition für den Pilot',
+    investmentValue: 'Auf Anfrage',
+    investmentNote: 'Auf Ihr Hotel zugeschnitten; wird angerechnet, wenn eine größere Umsetzung folgt.',
+    items: [
+      '30-tägiger strukturierter Pilot',
+      'Ein festgelegter Ablauf, bis zu zwei Anfragearten',
+      'Einrichtungstermin + 2 Prüfgespräche inklusive',
+      'KPI-Bericht zum Abschluss',
+      'Kein Jahresvertrag erforderlich',
+    ],
+  },
+  why: {
+    eyebrow: 'Warum Peak Care AI Consulting',
+    title: 'Aufgebaut auf Hotelbetrieb. Nicht auf allgemeiner Automatisierung.',
+    intro: 'Der Unterschied zwischen einem allgemeinen KI-Werkzeug für Abläufe und dem KI-Angebotsassistenten ist das Verständnis für den Betrieb. Wir wissen, wie Reservierung, Verkauf und Gästebetreuung in einem Hotel funktionieren – bevor wir irgendeine KI einrichten.',
+    items: [
+      {
+        title: 'Erfahrung im Hotelbetrieb – keine allgemeine Technologieberatung',
+        text: 'Wir verstehen, wie Reservierung, Verkauf und Gästebetreuung in einem Hotel tatsächlich arbeiten. Der KI-Angebotsassistent baut auf diesem Verständnis auf – nicht auf allgemeinen Automatisierungsvorlagen.',
+      },
+      {
+        title: 'Der Hotelbetrieb kommt zuerst. KI folgt.',
+        text: 'Wir erfassen Ihren Ablauf für Anfragen, bevor wir irgendeine KI einrichten. Der Assistent passt sich Ihrem Betrieb an – nicht umgekehrt.',
+      },
+      {
+        title: 'Shadow-KI von Anfang an mitgedacht',
+        text: 'Wir gestalten den Ablauf so, dass Ihr Team den Assistenten in einer klaren Struktur nutzt – keine parallele Einzelnutzung, keine unkontrollierten KI-Inhalte in der Gästekommunikation.',
+      },
+      {
+        title: 'EU AI Act und KI-Kompetenz',
+        text: 'Der KI-Angebotsassistent ist mit Blick auf die Anforderungen von Artikel 4 des EU AI Act (KI-Verordnung) gestaltet: Ihr Team versteht, was die KI tut und wo menschliches Urteil gefragt ist.',
+      },
+      {
+        title: 'Kein Agentur-Standardansatz',
+        text: 'Ein klarer Ablauf. Ein Hotel. Gezielt eingerichtet für Ihre Anfragearten, Ihren Ton und Ihr Team – nicht nach Standardvorlage ausgerollt.',
+      },
+    ],
+  },
+  faq: {
+    eyebrow: 'Fragen und Antworten',
+    title: 'Häufige Fragen.',
+    items: [
+      {
+        q: 'Erstellt der KI-Angebotsassistent fertige Hotelangebote automatisch?',
+        a: 'Nein. Der Assistent bereitet einen strukturierten Entwurf vor – mit Kontext, Angebotslogik und formatierter Antwort – und leitet ihn zur Prüfung und Freigabe an die zuständige Person im Team weiter. Nichts geht ohne menschliche Freigabe an den Gast.',
+      },
+      {
+        q: 'Unterstützt er Gruppenbuchungen und Firmenanfragen?',
+        a: 'Ja. Gruppenbuchungen, Anfragen von Firmenkunden, Veranstaltungs- und Seminarpakete, Anfragen für Langzeitaufenthalte und individuelle Serviceangebote für Gäste gehören dazu. Der Assistent wird für die Anfragearten eingerichtet, die Ihr Hotel am häufigsten erhält.',
+      },
+      {
+        q: 'Ersetzt er Hotelpersonal?',
+        a: 'Nein. Der Assistent übernimmt die Struktur der Erfassung, das Sammeln der Angaben und die Vorbereitung des ersten Entwurfs. Reservierungsleitung, Verkaufsteam oder Gästebetreuung prüfen, passen an und versenden jede Antwort. Das Team behält die Kontrolle über die gesamte Gästekommunikation.',
+      },
+      {
+        q: 'Können wir mit einem einzigen Ablauf beginnen?',
+        a: 'Ja – und genau das empfehlen wir. Der Pilot konzentriert sich auf eine Anfrageart (zum Beispiel Gruppenbuchungen), erprobt den Ablauf in Ihrem Betrieb und liefert messbare Ergebnisse, bevor weitere Kategorien folgen.',
+      },
+      {
+        q: 'Wie viel Aufwand hat unser Team während des Piloten?',
+        a: 'Etwa zwei bis drei Stunden in der Einrichtungswoche: ein strukturierter Erfassungstermin, die Prüfung der Entwurfsvorlagen und eine Einweisung für die Mitarbeitenden, die mit dem Ablauf arbeiten. Im laufenden Betrieb: eine zuständige Person zur Prüfung je Anfrageart. Eine Zwischenprüfung in Woche zwei. Ein 45-minütiger Abschlusstermin in Woche vier.',
+      },
+      {
+        q: 'Was passiert nach dem Pilot?',
+        a: 'Nach den 30 Tagen erhalten Sie einen KPI-Bericht: Verbesserung der Antwortzeit, Annahmequote der Entwürfe und eingesparte Zeit im Team. Auf dieser Grundlage entscheiden Sie, ob Sie auf weitere Anfragearten ausweiten, in den Regelbetrieb gehen oder aufhören. Kein automatischer Vertrag, keine Bindung.',
+      },
+      {
+        q: 'Lässt sich das mit unserem PMS oder CRM verbinden?',
+        a: 'Für den Pilot ist das nicht nötig. Der Ablauf läuft in Ihrer bestehenden E-Mail-Umgebung und in den gewohnten Abläufen Ihres Teams. Eine Anbindung an PMS oder CRM wird als nächster Schritt geprüft, wenn der Pilot den Nutzen bestätigt.',
+      },
+    ],
+  },
+  finalCta: {
+    eyebrow: 'Der Einstieg',
+    titleLine1: '30-tägiger Pilot.',
+    titleHighlight: 'Ein Ablauf. Messbare Ergebnisse.',
+    intro: 'Ein 30-minütiges Gespräch genügt, um zu klären, ob der KI-Angebotsassistent zu Ihrem Hotel passt und mit welcher Anfrageart Sie beginnen.',
+    note: 'Keine Verkaufspräsentation. Keine Verpflichtung. Ein praktisches Gespräch über Ihren Betrieb.',
+  },
+}
+
+// BG: Lieferung PCAI 02.12.2026 (tools_offer.bg.js). Vor Livegang muttersprachliche Pruefung.
 const bg = {
   seo: {
     title: 'ИИ асистент за оферти за хотели – групови, корпоративни и събитийни запитвания | Peak Care AI Consulting',
@@ -461,4 +694,4 @@ const bg = {
   },
 }
 
-export default { en, bg }
+export default { en, de, bg }
