@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { useLang } from '../context/LanguageContext'
+import { useLang, LANGS } from '../context/LanguageContext'
 
 export default function Header() {
   const { lang, switchLang, t } = useLang()
@@ -68,29 +68,25 @@ export default function Header() {
 
         {/* Right side: language switcher + CTA */}
         <div className="hidden lg:flex items-center gap-3">
-          {/* DE / EN switcher */}
+          {/* DE / EN / BG switcher */}
           <div className="flex items-center rounded-lg border border-white/15 overflow-hidden text-xs font-semibold">
-            <button
-              onClick={() => switchLang('de')}
-              className={`px-3 py-1.5 transition-colors ${
-                lang === 'de'
-                  ? 'bg-gold-400 text-navy-900'
-                  : 'text-white/50 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              DE
-            </button>
-            <div className="w-px h-4 bg-white/15" />
-            <button
-              onClick={() => switchLang('en')}
-              className={`px-3 py-1.5 transition-colors ${
-                lang === 'en'
-                  ? 'bg-gold-400 text-navy-900'
-                  : 'text-white/50 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              EN
-            </button>
+            {LANGS.map((l, i) => (
+              <span key={l} className="flex items-center">
+                {i > 0 && <span className="w-px h-4 bg-white/15" />}
+                <button
+                  onClick={() => switchLang(l)}
+                  aria-pressed={lang === l}
+                  lang={l}
+                  className={`px-3 py-1.5 transition-colors ${
+                    lang === l
+                      ? 'bg-gold-400 text-navy-900'
+                      : 'text-white/50 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {l.toUpperCase()}
+                </button>
+              </span>
+            ))}
           </div>
 
           <Link
@@ -107,23 +103,21 @@ export default function Header() {
         {/* Mobile: lang switcher + hamburger */}
         <div className="lg:hidden flex items-center gap-2">
           <div className="flex items-center rounded-md border border-white/15 overflow-hidden text-xs font-semibold">
-            <button
-              onClick={() => switchLang('de')}
-              className={`px-2.5 py-1 transition-colors ${
-                lang === 'de' ? 'bg-gold-400 text-navy-900' : 'text-white/50 hover:text-white'
-              }`}
-            >
-              DE
-            </button>
-            <div className="w-px h-3.5 bg-white/15" />
-            <button
-              onClick={() => switchLang('en')}
-              className={`px-2.5 py-1 transition-colors ${
-                lang === 'en' ? 'bg-gold-400 text-navy-900' : 'text-white/50 hover:text-white'
-              }`}
-            >
-              EN
-            </button>
+            {LANGS.map((l, i) => (
+              <span key={l} className="flex items-center">
+                {i > 0 && <span className="w-px h-3.5 bg-white/15" />}
+                <button
+                  onClick={() => switchLang(l)}
+                  aria-pressed={lang === l}
+                  lang={l}
+                  className={`px-2.5 py-1 transition-colors ${
+                    lang === l ? 'bg-gold-400 text-navy-900' : 'text-white/50 hover:text-white'
+                  }`}
+                >
+                  {l.toUpperCase()}
+                </button>
+              </span>
+            ))}
           </div>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
