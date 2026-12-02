@@ -9,7 +9,7 @@ const bg = {
     services: 'Направления',
     hospitality: 'Фокус хотелиерство',
     corporateAI: 'Корпоративен ИИ',
-    webinar: 'Executive Briefing',
+    webinar: 'Брифинг за ръководители',
     readinessCheck: 'ИИ анализ за хотели',
     about: 'За нас',
     contact: 'Контакт',
