@@ -78,6 +78,7 @@ console.log(`Prerender: ${routes.length} Routen, Server auf :${PORT}`)
 
 let ok = 0, fail = 0, generic = 0
 let browser
+let fatal = null
 try {
   // Prerender-Sprache fest de-DE: LanguageContext waehlt nach navigator.language. Ohne das rendert
   // Netlifys Build-Browser (en-US) die Standardseiten englisch. Feste EN/BG-Routen (lang-Prop) bleiben unberuehrt.
@@ -137,10 +138,18 @@ for (const route of routes) {
 }
   await browser.close()
 } catch (e) {
-  console.warn('⚠️ Prerender uebersprungen (Headless-Browser-Fehler) — Build laeuft trotzdem weiter, SPA bleibt funktionsfaehig:', String(e).slice(0, 140))
+  fatal = e
+  console.error('❌ Prerender abgebrochen (Headless-Browser-Fehler):', String(e).slice(0, 300))
 } finally {
   try { server.close() } catch {}
   try { if (browser) await browser.close() } catch {}
 }
 console.log(`Prerender fertig: ${ok} ok · ${fail} Fehler · ${generic} mit generischem Titel (sollte ~0 sein) · ${routes.length} Routen`)
-// Bewusst KEIN process.exit(1): Prerender-Probleme duerfen Build/Deploy NICHT blockieren.
+// 02.12.2026 (Andreas: „SEO soll den Website-Build reparieren“): Fehlt Chrome oder wird eine Route
+// nicht vorgerendert, muss der Build FEHLSCHLAGEN. Sonst veroeffentlicht Netlify einen Stand ohne
+// Unterseiten, und wegen der 404-Regel in netlify.toml liefern dann alle Unterseiten 404
+// (so geschehen in der Vorschau zu PR #3 am 01.12.: „Could not find Chrome“, Build trotzdem gruen).
+if (fatal || fail > 0 || ok !== routes.length) {
+  console.error(`❌ Build abgebrochen: ${ok} von ${routes.length} Routen vorgerendert${fatal ? ', Browser-Fehler' : ''}.`)
+  process.exit(1)
+}
