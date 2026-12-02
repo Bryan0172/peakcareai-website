@@ -5,6 +5,18 @@ import { useLang } from '../context/LanguageContext'
 const CAL = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care-ai'
 
 const POSTS = [
+  { to: '/blog/branchenbriefing-2026-11-30', lang: 'DE', date: '2026-11-30',
+    title: 'Branchenbriefing 30. November 2026',
+    de: 'Google-Core-Update abgeschlossen, Hotelanzeigen wechseln zu Search campaigns for Travel: zwei Prüfungen für Hotelteams. Auch auf Englisch und Bulgarisch.',
+    en: 'Google core update complete, Hotel campaigns move to Search campaigns for Travel: two checks for hotel teams. Also in English and Bulgarian.' },
+  { to: '/blog/industry-briefing-2026-11-30', lang: 'EN', date: '2026-11-30',
+    title: 'Industry Briefing 30 November 2026',
+    de: 'Englische Fassung des Branchenbriefings vom 30. November.',
+    en: 'Google’s November core update is complete and Hotel campaigns move to Search campaigns for Travel: two sourced checks.' },
+  { to: '/blog/branshov-obzor-2026-11-30', lang: 'BG', date: '2026-11-30',
+    title: 'Браншов обзор, 30 ноември 2026 г.',
+    de: 'Bulgarische Fassung des Branchenbriefings vom 30. November.',
+    en: 'Bulgarian edition of the 30 November industry briefing.' },
   { to: '/blog/branchenbriefing-2026-11-09', lang: 'DE', date: '2026-11-09',
     title: 'Branchenbriefing 9. November 2026',
     de: 'Gästefeedback nach dem Check-out, Portfolio-Kalender für mehrere Häuser, Zimmertechnik am Check-in. Auch auf Englisch und Bulgarisch.',
