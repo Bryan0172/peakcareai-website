@@ -6,7 +6,7 @@ import SEO from '../components/SEO'
 import { useLang } from '../context/LanguageContext'
 
 export default function Contact() {
-  const { t } = useLang()
+  const { t, lang } = useLang()
   const c = t.contact
 
   const [form, setForm] = useState({ name: '', company: '', email: '', role: '', message: '' })
@@ -200,7 +200,7 @@ export default function Contact() {
                       Formular `contact` im Projekt gelöscht, Formularerkennung aus. Grund: darüber nahm Netlify
                       tokenlose Einsendungen an Turnstile und lead.cjs vorbei an. Einzige Zustellung: lead.cjs. */}
                   <p className="hidden" aria-hidden="true">
-                    <label>Leave this field blank<input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+                    <label>{lang === 'bg' ? 'Оставете това поле празно' : lang === 'de' ? 'Dieses Feld bitte leer lassen' : 'Leave this field blank'}<input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>

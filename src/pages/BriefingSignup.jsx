@@ -11,7 +11,9 @@ import SEO from '../components/SEO'
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
 const QUELLEN = ['gespraech', 'linkedin', 'firmenseite', 'empfehlung']
-export const SIGNUP_ROUTES = { de: '/briefing-anmeldung', en: '/briefing-signup' }
+// 02.12.2026 (BG-Umbau Stufe 2, PCAI): BG-Route /briefing-zapisvane. ENTWURF, vor Livegang muttersprachliche Prüfung (dot/Andreas);
+// Einwilligungstext ist Rechtstext → zusätzlich rechtliche Prüfung. SEO prüft, ob netlify/functions/briefing.cjs lang 'bg' annimmt (sonst Fallback-Sprache der Mail).
+export const SIGNUP_ROUTES = { de: '/briefing-anmeldung', en: '/briefing-signup', bg: '/briefing-zapisvane' }
 
 const T = {
   de: {
@@ -61,6 +63,30 @@ const T = {
     confErr: 'This confirmation link is invalid or has expired (7 days). Please sign up again.',
     confWithdrawn: 'This address has unsubscribed, so we will not add it again. If you would like the test issue after all, write to kontakt.ki.hotel@gmail.com.',
     back: 'Industry briefings',
+  },
+  bg: {
+    metaTitle: 'Заявете тестов брой на браншовия обзор | Peak Care AI Consulting',
+    metaDesc: 'Еднократен тестов брой на браншовия обзор на Peak Care AI Consulting за независими хотели: най-много три точки, всяка с източник, въпрос за проверка и отговорно лице.',
+    label: 'Браншов обзор на Peak Care AI Consulting · Тестов брой',
+    h1: 'Еднократен брой за независими хотели.',
+    p: 'Най-много три точки за собственици и управители: какво се е променило, откъде идва информацията, какъв въпрос да проверите във вашия хотел и кой отговаря за това. Дали ще последват още броеве, ще решим след този тест.',
+    email: 'Имейл', hotel: 'Хотел (по желание)',
+    consent: 'Желая да получа по имейл еднократния тестов брой на браншовия обзор на Peak Care AI Consulting. Мога да оттегля съгласието си по всяко време с действие занапред. Информация за обработването на моите данни има в Политиката за поверителност.',
+    button: 'Получете тестовия брой', sending: 'Изпращане …',
+    below: 'Ще ви изпратим имейл за потвърждение. Ще бъдете записани едва след това. Можете да се отпишете по всяко време чрез връзката в имейла.',
+    privacy: 'Поверителност',
+    captchaWait: 'Зареждане на проверката за сигурност …',
+    doneH: 'Моля, проверете пощенската си кутия.',
+    doneP: 'Изпратихме ви имейл с връзка за потвърждение. Ще бъдете записани едва след потвърждението. Не сте получили имейл? Моля, проверете и папката за спам.',
+    err: { email: 'Моля, въведете валиден имейл адрес.', hotel: 'Моля, въведете името на вашия хотел.', consent: 'Моля, потвърдете съгласието си.', captcha: 'Проверката за сигурност не беше успешна. Моля, опитайте отново.', send: 'За съжаление нещо се обърка. Моля, опитайте отново по-късно или пишете на kontakt.ki.hotel@gmail.com.' },
+    confH: 'Потвърдете записването',
+    confP: 'С едно кликване потвърждавате записването си за тестовия брой.',
+    confBtn: 'Потвърдете сега',
+    confOkH: 'Благодарим ви, записани сте.',
+    confOkP: 'Ще получите тестовия брой по имейл. Можете да се отпишете по всяко време чрез връзката в имейла.',
+    confErr: 'Връзката за потвърждение е невалидна или е изтекла (7 дни). Моля, запишете се отново.',
+    confWithdrawn: 'Този адрес е отписан и няма да го запишем отново. Ако все пак желаете тестовия брой, пишете ни на kontakt.ki.hotel@gmail.com.',
+    back: 'Към браншовите обзори',
   },
 }
 
@@ -188,6 +214,7 @@ export default function BriefingSignup({ lang = 'de' }) {
         alternates={[
           { hreflang: 'de', href: 'https://peakcareai.com' + SIGNUP_ROUTES.de },
           { hreflang: 'en', href: 'https://peakcareai.com' + SIGNUP_ROUTES.en },
+          { hreflang: 'bg', href: 'https://peakcareai.com' + SIGNUP_ROUTES.bg },
         ]}
       />
 
@@ -196,10 +223,12 @@ export default function BriefingSignup({ lang = 'de' }) {
           <p className="text-gold-400 font-semibold text-sm uppercase tracking-widest mb-3">{t.label}</p>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-5 leading-tight">{t.h1}</h1>
           {!confirmToken && <p className="text-white/70 leading-relaxed">{t.p}</p>}
-          <p className="mt-6 text-sm">
-            <Link to={lang === 'de' ? SIGNUP_ROUTES.en : SIGNUP_ROUTES.de} hrefLang={lang === 'de' ? 'en' : 'de'} className="text-white/60 hover:text-gold-400 underline">
-              {lang === 'de' ? 'English' : 'Deutsch'}
-            </Link>
+          <p className="mt-6 text-sm flex gap-4">
+            {[['de', 'Deutsch'], ['en', 'English'], ['bg', 'Български']].filter(([l]) => l !== lang).map(([l, name]) => (
+              <Link key={l} to={SIGNUP_ROUTES[l]} hrefLang={l} lang={l} className="text-white/60 hover:text-gold-400 underline">
+                {name}
+              </Link>
+            ))}
           </p>
         </div>
       </section>
