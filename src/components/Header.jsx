@@ -67,9 +67,10 @@ export default function Header() {
         </nav>
 
         {/* Right side: language switcher + CTA */}
-        <div className="hidden lg:flex items-center gap-3">
+        {/* shrink-0: mit den laengeren BG-Menuetexten wurde der Umschalter sonst zusammengedrueckt und DE abgeschnitten (Vorschau 02.12.) */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
           {/* DE / EN / BG switcher */}
-          <div className="flex items-center rounded-lg border border-white/15 overflow-hidden text-xs font-semibold">
+          <div className="flex shrink-0 items-center rounded-lg border border-white/15 overflow-hidden text-xs font-semibold">
             {LANGS.map((l, i) => (
               <span key={l} className="flex items-center">
                 {i > 0 && <span className="w-px h-4 bg-white/15" />}
