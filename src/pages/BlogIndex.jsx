@@ -4,6 +4,15 @@ import { useLang } from '../context/LanguageContext'
 
 const CAL = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care-ai'
 
+const TX = {
+  de: { title: 'Fachbeiträge: KI im Hotel | Peak Care AI Consulting', h1: 'Fachbeiträge: KI im Hotel',
+        intro: 'Wie Hotels Anfragen schneller beantworten, KI im Team sicher einsetzen und was der EU AI Act tatsächlich verlangt.',
+        upd: 'Stand', cta_h2: 'Fragen zu Ihrem Haus?', cta: 'Vertrauliches Gespräch anfragen' },
+  en: { title: 'Articles: AI in hotels | Peak Care AI Consulting', h1: 'Articles: AI in hotels',
+        intro: 'How hotels answer enquiries faster, use AI safely in the team, and what the EU AI Act actually requires.',
+        upd: 'Updated', cta_h2: 'Questions about your hotel?', cta: 'Request a confidential conversation' },
+}
+
 const POSTS = [
   { to: '/blog/branchenbriefing-2026-11-30', lang: 'DE', date: '2026-11-30',
     title: 'Branchenbriefing 30. November 2026',
@@ -89,14 +98,8 @@ const POSTS = [
 
 export default function BlogIndex() {
   const { lang } = useLang()
-  const de = lang === 'de'
-  const tx = de
-    ? { title: 'Fachbeiträge: KI im Hotel | Peak Care AI Consulting', h1: 'Fachbeiträge: KI im Hotel',
-        intro: 'Wie Hotels Anfragen schneller beantworten, KI im Team sicher einsetzen und was der EU AI Act tatsächlich verlangt.',
-        upd: 'Stand', cta_h2: 'Fragen zu Ihrem Haus?', cta: 'Vertrauliches Gespräch anfragen' }
-    : { title: 'Articles: AI in hotels | Peak Care AI Consulting', h1: 'Articles: AI in hotels',
-        intro: 'How hotels answer enquiries faster, use AI safely in the team, and what the EU AI Act actually requires.',
-        upd: 'Updated', cta_h2: 'Questions about your hotel?', cta: 'Request a confidential conversation' }
+  // 02.12.2026 (BG Stufe 2): Kopftexte je Sprache; Kurzbeschreibung je Artikel als p[lang], Rueckfall EN.
+  const tx = TX[lang] || TX.en
 
   return (
     <>
@@ -123,7 +126,7 @@ export default function BlogIndex() {
                 <Link to={p.to} className="group block">
                   <p className="text-xs text-slate-400 uppercase tracking-wide mb-1">{tx.upd} {p.date} · {p.lang}</p>
                   <h2 className="text-xl font-bold text-navy-900 group-hover:text-gold-600 mb-2">{p.title}</h2>
-                  <p className="text-slate-600 leading-relaxed">{de ? p.de : p.en}</p>
+                  <p className="text-slate-600 leading-relaxed">{p[lang] || p.en}</p>
                 </Link>
               </li>
             ))}

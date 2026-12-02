@@ -1,98 +1,38 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { useLang } from '../context/LanguageContext'
+import TXT from '../i18n/tools/assessment'
 
-const QUESTIONS = [
-  {
-    id: 'rms',
-    text: 'Does your hotel use a revenue management system (RMS)?',
-    sub: 'Examples: IDeaS, Duetto, Atomize, Cloudbeds, or similar tools that set or suggest room prices automatically.',
-    options: [
-      { label: 'Yes, automated pricing', value: 2 },
-      { label: 'Yes, but fully manual', value: 1 },
-      { label: 'No', value: 0 },
-    ],
-  },
-  {
-    id: 'chatbot',
-    text: 'Do you use automated guest communication or a chatbot?',
-    sub: 'Examples: Asksuite, Quicktext, HiJiffy, automated pre-arrival emails, AI-driven review responses.',
-    options: [
-      { label: 'Yes, AI-powered', value: 2 },
-      { label: 'Yes, rule-based only', value: 1 },
-      { label: 'No', value: 0 },
-    ],
-  },
-  {
-    id: 'informal',
-    text: 'Does your team use AI tools informally — even without official approval?',
-    sub: 'Examples: ChatGPT for writing emails, Canva AI for images, Google Translate for guest communication.',
-    options: [
-      { label: 'Yes, regularly', value: 2 },
-      { label: 'Possibly, not sure', value: 1 },
-      { label: 'No / we have a policy against it', value: 0 },
-    ],
-  },
-  {
-    id: 'docs',
-    text: 'Do you have documented records of which AI systems your hotel runs?',
-    sub: 'A list of AI-powered tools, what data they process, and what decisions they influence.',
-    options: [
-      { label: 'No documentation exists', value: 2 },
-      { label: 'Partial documentation', value: 1 },
-      { label: 'Yes, fully documented', value: 0 },
-    ],
-  },
-  {
-    id: 'awareness',
-    text: 'How familiar are you with the EU AI Act requirements for hospitality businesses?',
-    sub: 'From 2 August 2026, the EU AI Act\'s Article 50 transparency rules apply to guest-facing AI systems used in the EU.',
-    options: [
-      { label: 'Not familiar at all', value: 2 },
-      { label: 'Heard of it, not yet assessed', value: 1 },
-      { label: 'We have already assessed our position', value: 0 },
-    ],
-  },
-]
-
-function getResult(score) {
+// Texte kommen aus t.results.*; Farbe und Ziel-Link bleiben hier (keine Texte).
+function getResult(score, t) {
   if (score >= 7) {
     return {
-      level: 'High Priority',
+      ...t.results.high,
       color: 'red',
-      headline: 'Your hotel is actively exposed — a structured review is overdue.',
-      body: 'Based on your answers, your property is using multiple AI systems without the governance layer they require. Guest data, staff workflows and service standards are all in scope. A structured assessment will map the exposure and give you a clear, practical starting point.',
-      cta: 'Request a confidential conversation',
       ctaLink: '/contact',
-      ctaSub: 'Hotel Operations & AI Assessment · 90-day roadmap',
-      badge: '🔴 High exposure — structured review recommended',
     }
   }
   if (score >= 4) {
     return {
-      level: 'Action Required',
+      ...t.results.medium,
       color: 'amber',
-      headline: 'You\'re partially exposed — a structured review will clarify your position.',
-      body: 'Your hotel has AI systems in place, but the operational picture isn\'t fully mapped yet — specifically where AI touches guest communication, staff workflows or data. A structured assessment will clarify what you\'re running and where to focus first.',
-      cta: 'Explore the Hotel Operations & AI Assessment',
       ctaLink: '/hotel-ai-readiness-check',
-      ctaSub: 'Structured assessment · Practical starting point · 90-day roadmap',
-      badge: '🟡 Partial exposure — review recommended',
     }
   }
   return {
-    level: 'Good Starting Position',
+    ...t.results.low,
     color: 'green',
-    headline: 'You\'re in a reasonable position — one confirmation step left.',
-    body: 'Your hotel has limited AI exposure and some awareness of the governance requirements. The practical next step is a quick documentation review to confirm your position. This is typically done in a single structured session.',
-    cta: 'Read the EU AI Act Guide for Hotels',
     ctaLink: '/blog/eu-ai-act-hotels-2026',
-    ctaSub: 'Free · Practical · 8 min read',
-    badge: '🟢 Lower exposure — confirm your position',
   }
 }
 
 export default function Assessment() {
+  const { lang } = useLang() || {}
+  const t = TXT[lang] || TXT.en
+  const shownLang = TXT[lang] ? lang : 'en'
+  const QUESTIONS = t.questions
+
   const [current, setCurrent] = useState(0)
   const [answers, setAnswers] = useState([])
   const [selected, setSelected] = useState(null)
@@ -112,7 +52,7 @@ export default function Assessment() {
   const total = QUESTIONS.length
   const done = current >= total
   const score = answers.reduce((a, b) => a + b, 0)
-  const result = done ? getResult(score) : null
+  const result = done ? getResult(score, t) : null
 
   const colorMap = {
     red: { bg: 'bg-red-50', border: 'border-red-200', badge: 'bg-red-100 text-red-800', btn: 'bg-red-600 hover:bg-red-700 text-white' },
@@ -123,23 +63,23 @@ export default function Assessment() {
   return (
     <>
       <SEO
-        lang="en"
-        title="EU AI Act Hotel Self-Assessment — 5 Minutes | peakcareai.com"
-        description="Find out in 5 minutes whether your hotel is affected by the EU AI Act. Free self-assessment for Hotel GMs and operations managers."
+        lang={shownLang}
+        title={t.seo.title}
+        description={t.seo.description}
       />
 
       {/* HERO */}
       <section className="bg-navy-900 py-16">
         <div className="container-main max-w-2xl text-center">
           <div className="inline-flex items-center gap-2 bg-gold-400/15 border border-gold-400/30 text-gold-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-5">
-            Free · 5 Minutes · Instant Result
+            {t.hero.badge}
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            EU AI Act Hotel<br />
-            <span className="text-gold-400">Self-Assessment</span>
+            {t.hero.titleLine1}<br />
+            <span className="text-gold-400">{t.hero.titleHighlight}</span>
           </h1>
           <p className="text-white/60 leading-relaxed">
-            5 questions. Find out in 5 minutes which EU AI Act duties apply to your hotel today — AI literacy (Article 4) and, where guests talk to an AI assistant, transparency (Article 50) — and what the priority steps are.
+            {t.hero.intro}
           </p>
         </div>
       </section>
@@ -152,8 +92,8 @@ export default function Assessment() {
             <div>
               {/* Progress */}
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-slate-400 font-medium">Question {current + 1} of {total}</span>
-                <span className="text-xs text-slate-400">{Math.round(((current) / total) * 100)}% complete</span>
+                <span className="text-xs text-slate-400 font-medium">{t.progress.question.replace('{n}', current + 1).replace('{total}', total)}</span>
+                <span className="text-xs text-slate-400">{t.progress.complete.replace('{pct}', Math.round(((current) / total) * 100))}</span>
               </div>
               <div className="w-full bg-slate-100 rounded-full h-1.5 mb-8">
                 <div
@@ -199,7 +139,7 @@ export default function Assessment() {
                 disabled={selected === null}
                 className="w-full bg-navy-900 hover:bg-navy-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold py-4 rounded-xl transition-colors text-sm"
               >
-                {current < total - 1 ? 'Next question →' : 'See my result →'}
+                {current < total - 1 ? t.nextQuestion : t.seeResult}
               </button>
             </div>
           ) : (
@@ -218,7 +158,7 @@ export default function Assessment() {
 
               {/* Recommended action */}
               <div className="bg-navy-900 rounded-2xl p-6 text-center mb-6">
-                <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-2">Recommended next step</p>
+                <p className="text-gold-400 text-xs font-bold uppercase tracking-widest mb-2">{t.recommendedNextStep}</p>
                 <h3 className="text-white font-bold text-lg mb-1">{result.cta}</h3>
                 <p className="text-white/50 text-sm mb-4">{result.ctaSub}</p>
                 <Link
@@ -235,10 +175,10 @@ export default function Assessment() {
                   onClick={() => { setCurrent(0); setAnswers([]); setSelected(null) }}
                   className="text-sm text-slate-400 hover:text-slate-600 underline transition-colors"
                 >
-                  Start over
+                  {t.startOver}
                 </button>
                 <p className="text-slate-400 text-xs">
-                  Questions?{' '}
+                  {t.questionsContact}{' '}
                   <a href="mailto:kontakt.ki.hotel@gmail.com" className="underline hover:text-navy-700">
                     kontakt.ki.hotel@gmail.com
                   </a>
@@ -254,8 +194,8 @@ export default function Assessment() {
         <section className="bg-amber-50 border-t border-amber-200 py-8">
           <div className="container-main text-center">
             <p className="text-amber-800 text-sm">
-              <strong>Article 50 transparency has applied since 2 August 2026. For providers of certain AI systems that generate synthetic content and were already on the market before 2 August 2026, machine-readable marking is required from 2 December 2026.</strong>{' '}
-              <Link to="/webinar" className="font-bold underline">Book an AI Readiness Call →</Link>
+              <strong>{t.bottomCta.notice}</strong>{' '}
+              <Link to="/webinar" className="font-bold underline">{t.bottomCta.link}</Link>
             </p>
           </div>
         </section>
