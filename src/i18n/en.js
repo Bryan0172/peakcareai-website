@@ -24,6 +24,7 @@ const en = {
         { label: 'Internal Workflow Automation', to: '/services#workflow-automation' },
         { label: 'AI Governance for Hotels', to: '/services#governance' },
         { label: 'Team AI Literacy & Adoption', to: '/services#team-enablement' },
+        { label: 'Robotics in hotels', to: '/services#robotics' },
       ],
       focus: [
         { label: 'Articles', to: '/blog' },
@@ -143,8 +144,8 @@ const en = {
       cta: 'Explore Hospitality Focus →',
       items: [
         { area: 'Guest Journey & Service', examples: 'AI-assisted communication, personalisation support, request handling' },
-        { area: 'Operations & Housekeeping', examples: 'SOP assistance, scheduling support, quality documentation' },
-        { area: 'Technical Maintenance', examples: 'Fault documentation, supplier coordination, maintenance workflows' },
+        { area: 'Operations & Housekeeping', examples: 'SOP assistance, scheduling support, quality documentation, robot-assisted floor cleaning and delivery' },
+        { area: 'Technical Maintenance', examples: 'Fault documentation, supplier coordination, maintenance workflows, sensor- or robot-based plant monitoring where it pays off' },
         { area: 'Sales, Marketing & Revenue', examples: 'Content creation, reporting automation, demand analysis support' },
         { area: 'Training & Knowledge', examples: 'Onboarding materials, AI-assisted SOPs, knowledge bases' },
         { area: 'Management & Reporting', examples: 'Briefing preparation, performance summaries, management communication' },
@@ -188,10 +189,10 @@ const en = {
 
   services: {
     meta_title: 'Hotel AI Services — Direct Bookings, Automation & Guest Comms | Peak Care AI Consulting',
-    meta_desc: 'Eight practice areas for independent hotels, small hotel groups and hospitality operators, from operations and AI assessment, guest communication, internal workflow automation, AI governance and team enablement to AI search visibility.',
+    meta_desc: 'Nine practice areas for independent hotels, small hotel groups and hospitality operators, from operations and AI assessment, guest communication, internal workflow automation, AI governance and team enablement to AI search visibility.',
     hero_label: 'Practice Areas',
     hero_h1: 'How we work with hotels.',
-    hero_sub: 'Eight practice areas — designed around the realities of hotel operations, not around AI categories. Most engagements begin with A and select from B–H based on where pressure sits.',
+    hero_sub: 'Nine practice areas — designed around the realities of hotel operations, not around AI categories. Most engagements begin with A and select from B–I based on where pressure sits.',
     process: {
       label: 'How it works',
       h2: 'Three steps. No overhead.',
@@ -328,6 +329,22 @@ const en = {
         ],
         suited: 'Hotels, hotel groups and hospitality operators who want to be accurately represented in AI-powered search',
       },
+      {
+        id: 'robotics',
+        number: '09',
+        title: 'I. Robotics in Operations, Housekeeping & Technical Services',
+        subtitle: 'Robots that actually work in your building, chosen without a vendor agenda',
+        description: 'Delivery robots, floor-cleaning robots and serving robots are in daily use in European hotels today; full room cleaning by robot is not. Whether a robot helps your house depends less on the device than on your building: lifts, doors, Wi-Fi, floors and routes. We check that first, compare suppliers independently, run a measured pilot and train your team. Maintenance and repair are carried out by the manufacturer or its certified service partner; we coordinate them and remain your point of contact.',
+        deliverables: [
+          'Building and process check: lifts, doors, fire safety, Wi-Fi, floors, routes',
+          'Use-case selection for operations, housekeeping and technical services, with an honest view of what is market-ready',
+          'Independent supplier comparison, including service and maintenance terms',
+          'Pilot with a baseline week and measured results: time, interruptions, staff and guest feedback',
+          'Data protection and works-council preparation where cameras or sensors are involved',
+          'Team briefing, day-to-day point of contact and coordination with the manufacturer\'s service',
+        ],
+        suited: 'Independent hotels and small groups considering robots for service, housekeeping or building technology',
+      },
     ],
   },
 
@@ -368,7 +385,7 @@ const en = {
       { q: 'How do we avoid Shadow AI?', a: 'By creating clear governance, approved tools and usage guidelines before staff begin using consumer AI tools independently.' },
       { q: 'How do we protect internal information?', a: 'Through data classification, system approval processes and usage policies that define what can and cannot be shared with AI tools.' },
       { q: 'How do we train our staff?', a: 'With department-specific, practical training — not generic AI courses but sessions tailored to the actual tasks of each function.' },
-      { q: 'What about voice assistants and robotics?', a: 'These are valid topics for specific contexts. We evaluate them as part of a structured use case process — not as default recommendations.' },
+      { q: 'What about voice assistants and robotics?', a: 'Both are now practical in specific areas: delivery, floor cleaning and F&B service robots are in daily use in European hotels; full room cleaning by robot is not. We assess them like any other use case: first your building and processes, then a measured pilot, never as a default recommendation. See practice area I.' },
     ],
     cta_h2: "Let's talk about your operation.",
     cta_sub: 'An initial conversation helps clarify the right starting point for AI introduction in your specific context.',

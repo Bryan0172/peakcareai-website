@@ -24,6 +24,7 @@ const de = {
         { label: 'Internal Workflow Automation', to: '/services#workflow-automation' },
         { label: 'AI Governance for Hotels', to: '/services#governance' },
         { label: 'Team KI-Kompetenz & Adoption', to: '/services#team-enablement' },
+        { label: 'Robotik im Hotel', to: '/services#robotics' },
       ],
       focus: [
         { label: 'Fachbeiträge', to: '/blog' },
@@ -143,8 +144,8 @@ const de = {
       cta: 'Hotellerie-Fokus erkunden →',
       items: [
         { area: 'Gästereise & Service', examples: 'KI-gestützte Kommunikation, Personalisierungsunterstützung, Anfragenbearbeitung' },
-        { area: 'Operations & Housekeeping', examples: 'SOP-Unterstützung, Dienstplanung, Qualitätsdokumentation' },
-        { area: 'Technik & Wartung', examples: 'Störungsdokumentation, Lieferantenkorrespondenz, Wartungsabläufe' },
+        { area: 'Operations & Housekeeping', examples: 'SOP-Unterstützung, Dienstplanung, Qualitätsdokumentation, robotergestützte Bodenreinigung und Lieferung' },
+        { area: 'Technik & Wartung', examples: 'Störungsdokumentation, Lieferantenkorrespondenz, Wartungsabläufe, Anlagenüberwachung per Sensorik oder Roboter, wo es sich lohnt' },
         { area: 'Sales, Marketing & Revenue', examples: 'Content-Erstellung, Reporting-Automatisierung, Nachfrageanalyse' },
         { area: 'Schulung & Wissensmanagement', examples: 'Onboarding-Materialien, KI-gestützte SOPs, Wissensdatenbanken' },
         { area: 'Management & Reporting', examples: 'Briefing-Vorbereitung, Performance-Zusammenfassungen, Management-Kommunikation' },
@@ -188,10 +189,10 @@ const de = {
 
   services: {
     meta_title: 'Hotel-KI-Leistungen — Direktbuchungen, Automatisierung & Gäste-Kommunikation | Peak Care AI Consulting',
-    meta_desc: 'Acht Leistungsbereiche für unabhängige Hotels, kleine Hotelgruppen und Hospitality-Betreiber, von Operations & AI Assessment, Gästekommunikation, Workflow-Automatisierung, AI Governance und Team Enablement bis zur KI-Sichtbarkeit.',
+    meta_desc: 'Neun Leistungsbereiche für unabhängige Hotels, kleine Hotelgruppen und Hospitality-Betreiber, von Operations & AI Assessment, Gästekommunikation, Workflow-Automatisierung, AI Governance und Team Enablement bis zur KI-Sichtbarkeit.',
     hero_label: 'Leistungsbereiche',
     hero_h1: 'Wie wir mit Hotels arbeiten.',
-    hero_sub: 'Acht Leistungsbereiche — entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien. Die meisten Mandate beginnen mit A und wählen aus B–H je nach Druckpunkt.',
+    hero_sub: 'Neun Leistungsbereiche — entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien. Die meisten Mandate beginnen mit A und wählen aus B–I je nach Druckpunkt.',
     process: {
       label: 'Ablauf',
       h2: 'Drei Schritte. Ohne Mehraufwand.',
@@ -328,6 +329,22 @@ const de = {
         ],
         suited: 'Hotels, Hotelgruppen und Hospitality-Betreiber, die in KI-gestützten Suchen korrekt und vollständig dargestellt werden wollen',
       },
+      {
+        id: 'robotics',
+        number: '09',
+        title: 'I. Robotik in Operations, Housekeeping und Haustechnik',
+        subtitle: 'Roboter, die in Ihrem Haus wirklich funktionieren, herstellerneutral ausgewählt',
+        description: 'Lieferroboter, Reinigungsroboter für Böden und Servierroboter sind in europäischen Hotels heute im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter dagegen nicht. Ob ein Roboter Ihrem Haus hilft, hängt weniger vom Gerät ab als vom Gebäude: Aufzüge, Türen, WLAN, Böden und Wege. Das prüfen wir zuerst, vergleichen Anbieter unabhängig, begleiten einen Pilot mit Messung und weisen Ihr Team ein. Wartung und Reparatur übernimmt der Hersteller oder sein zertifizierter Servicepartner; wir koordinieren und bleiben Ihr Ansprechpartner.',
+        deliverables: [
+          'Gebäude- und Ablaufcheck: Aufzüge, Türen, Brandschutz, WLAN, Böden, Wege',
+          'Auswahl der Einsatzfelder in Operations, Housekeeping und Haustechnik, mit ehrlicher Einordnung, was marktreif ist',
+          'Herstellerneutraler Anbietervergleich inklusive Service- und Wartungsbedingungen',
+          'Pilot mit Ausgangswoche und gemessenem Ergebnis: Zeit, Unterbrechungen, Rückmeldungen von Team und Gästen',
+          'Vorbereitung von Datenschutz und Betriebsvereinbarung, wenn Kameras oder Sensoren im Spiel sind',
+          'Einweisung des Teams, Ansprechpartner im Alltag und Koordination mit dem Herstellerservice',
+        ],
+        suited: 'Unabhängige Hotels und kleine Gruppen, die Roboter für Service, Housekeeping oder Haustechnik erwägen',
+      },
     ],
   },
 
@@ -368,7 +385,7 @@ const de = {
       { q: 'Wie vermeiden wir Shadow-KI?', a: 'Indem wir klare Governance, freigegebene Tools und Nutzungsleitlinien schaffen, bevor Mitarbeitende beginnen, Consumer-KI-Tools eigenständig zu nutzen.' },
       { q: 'Wie schützen wir interne Informationen?', a: 'Durch Datenklassifizierung, System-Freigabeprozesse und Nutzungsrichtlinien, die definieren, was mit KI-Tools geteilt werden darf und was nicht.' },
       { q: 'Wie schulen wir unsere Mitarbeitenden?', a: 'Mit abteilungsspezifischen, praxisnahen Schulungen — keine generischen KI-Kurse, sondern auf die tatsächlichen Aufgaben jeder Funktion zugeschnittene Sessions.' },
-      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Das sind valide Themen für spezifische Kontexte. Wir evaluieren sie im Rahmen eines strukturierten Use-Case-Prozesses — nicht als Standard-Empfehlung.' },
+      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Beides ist heute in bestimmten Bereichen praxistauglich: Liefer-, Bodenreinigungs- und Servierroboter sind in europäischen Hotels im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter nicht. Wir bewerten sie wie jeden anderen Anwendungsfall: zuerst Gebäude und Abläufe, dann ein Pilot mit Messung, nie als Standardempfehlung. Mehr unter Leistungsfeld I.' },
     ],
     cta_h2: 'Lassen Sie uns über Ihren Betrieb sprechen.',
     cta_sub: 'Ein erstes Gespräch hilft, den richtigen Einstiegspunkt für die KI-Einführung in Ihrem spezifischen Kontext zu klären.',
