@@ -44,9 +44,10 @@ function EnglishOnlyNotice() {
   const { lang } = useLang() || {}
   const { pathname } = useLocation()
   const p = pathname.replace(/\/+$/, '') || '/'
-  // 02.12.2026 (BG Stufe 2): BG-Texte der Werkzeugseiten sind da, deshalb kein BG-Hinweis mehr.
-  // DE-Hinweis bleibt, bis die DE-Texte in src/i18n/tools/*.js stehen; dann diesen Block entfernen.
-  const NOTICE = { de: 'Diese Seite ist derzeit nur auf Englisch verfügbar.' }
+  // 02.12.2026 (BG Stufe 2): Die Werkzeugseiten haben jetzt EN/DE/BG-Texte (src/i18n/tools). Der Hinweis
+  // "nur auf Englisch" entfaellt fuer alle Sprachen. Die Komponente bleibt leer stehen, falls spaeter eine Seite
+  // ohne Uebersetzung dazukommt: dann hier NOTICE fuer die Sprache und EN_ONLY_ROUTES fuer die Route setzen.
+  const NOTICE = {}
   if (!NOTICE[lang] || !EN_ONLY_ROUTES.includes(p)) return null
   return (
     <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm text-center px-4 py-2">
