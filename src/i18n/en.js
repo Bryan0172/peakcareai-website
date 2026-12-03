@@ -1,3 +1,4 @@
+import { offers as P1_OFFERS, topic as P1_TOPIC } from './p1_texte'
 const en = {
   lang: 'en',
   privacy_term: 'GDPR',
@@ -333,13 +334,13 @@ const en = {
         id: 'robotics',
         number: '09',
         title: 'I. Robotics in Operations, Housekeeping & Technical Services',
-        subtitle: 'Robots that actually work in your building, chosen without a vendor agenda',
-        description: 'Delivery robots, floor-cleaning robots and serving robots are in daily use in European hotels today; full room cleaning by robot is not. Whether a robot helps your house depends less on the device than on your building: lifts, doors, Wi-Fi, floors and routes. We check that first, compare suppliers independently, run a measured pilot and train your team. Maintenance and repair are carried out by the manufacturer or its certified service partner; we coordinate them and remain your point of contact.',
+        subtitle: 'Robots that actually work in your building, matched to it and arranged through us',
+        description: 'Delivery robots, floor-cleaning robots and serving robots are in daily use in European hotels today; full room cleaning by robot is not. Whether a robot helps your house depends less on the device than on your building: lifts, doors, Wi-Fi, floors and routes. We check that first, compare suitable suppliers, organise a measured pilot and train your team. The pilot device is provided by the supplier or manufacturer, not by us. We arrange suitable devices and partners; how we are paid is disclosed in our proposal. Maintenance and repair are carried out by the manufacturer or its certified service partner; we coordinate them and remain your point of contact.',
         deliverables: [
           'Building and process check: lifts, doors, fire safety, Wi-Fi, floors, routes',
           'Use-case selection for operations, housekeeping and technical services, with an honest view of what is market-ready',
-          'Independent supplier comparison, including service and maintenance terms',
-          'Pilot with a baseline week and measured results: time, interruptions, staff and guest feedback',
+          'Comparison of suitable suppliers, including service and maintenance terms',
+          'Pilot with a device provided by the supplier, a baseline week and measured results: time, interruptions, staff and guest feedback',
           'Data protection and works-council preparation where cameras or sensors are involved',
           'Team briefing, day-to-day point of contact and coordination with the manufacturer\'s service',
         ],
@@ -385,7 +386,7 @@ const en = {
       { q: 'How do we avoid Shadow AI?', a: 'By creating clear governance, approved tools and usage guidelines before staff begin using consumer AI tools independently.' },
       { q: 'How do we protect internal information?', a: 'Through data classification, system approval processes and usage policies that define what can and cannot be shared with AI tools.' },
       { q: 'How do we train our staff?', a: 'With department-specific, practical training — not generic AI courses but sessions tailored to the actual tasks of each function.' },
-      { q: 'What about voice assistants and robotics?', a: 'Both are now practical in specific areas: delivery, floor cleaning and F&B service robots are in daily use in European hotels; full room cleaning by robot is not. We assess them like any other use case: first your building and processes, then a measured pilot, never as a default recommendation. See practice area I.' },
+      { q: 'What about voice assistants and robotics?', a: 'Both are now practical in specific areas: delivery, floor cleaning and F&B service robots are in daily use in European hotels; full room cleaning by robot is not. We assess them like any other use case: first your building and processes, then a measured pilot with a device provided by the supplier or manufacturer, never as a default recommendation. See practice area I.' },
     ],
     cta_h2: "Let's talk about your operation.",
     cta_sub: 'An initial conversation helps clarify the right starting point for AI introduction in your specific context.',
@@ -547,5 +548,9 @@ const en = {
     imprint_disc_p: 'The content of this website has been prepared with care. "PEAK CARE" EDPK accepts no liability for the accuracy, completeness or timeliness of the information provided.',
   },
 }
+
+// 03.12.2026 (P1): Angebote Startseite und Anliegen im Kontakt, Texte PCAI (p1_texte.js)
+en.home.offers = P1_OFFERS.en
+en.contact.topic = P1_TOPIC.en
 
 export default en

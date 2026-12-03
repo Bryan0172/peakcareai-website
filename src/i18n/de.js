@@ -1,3 +1,4 @@
+import { offers as P1_OFFERS, topic as P1_TOPIC } from './p1_texte'
 const de = {
   lang: 'de',
   privacy_term: 'DSGVO',
@@ -7,7 +8,7 @@ const de = {
     hospitality: 'Hotellerie-Fokus',
     corporateAI: 'Corporate AI',
     webinar: 'Executive Briefing',
-    readinessCheck: 'Hotel AI Assessment',
+    readinessCheck: 'KI-Check für Hotels',
     about: 'Über uns',
     contact: 'Kontakt',
     cta: 'Vertrauliches Gespräch',
@@ -18,12 +19,12 @@ const de = {
     sections: { services: 'Leistungsbereiche', focus: 'Fokus', legal: 'Rechtliches' },
     links: {
       services: [
-        { label: 'Hotel Operations & AI Assessment', to: '/hotel-ai-readiness-check' },
+        { label: 'Analyse von Hotelbetrieb und KI', to: '/hotel-ai-readiness-check' },
         { label: 'KI-Angebotsassistent', to: '/ai-offer-assistant-hotels' },
-        { label: 'Guest Communication & AI Concierge', to: '/services#guest-communication' },
-        { label: 'Internal Workflow Automation', to: '/services#workflow-automation' },
-        { label: 'AI Governance for Hotels', to: '/services#governance' },
-        { label: 'Team KI-Kompetenz & Adoption', to: '/services#team-enablement' },
+        { label: 'Gästekommunikation und KI-Concierge', to: '/services#guest-communication' },
+        { label: 'Automatisierung interner Abläufe', to: '/services#workflow-automation' },
+        { label: 'KI-Regeln und Verantwortung im Hotel', to: '/services#governance' },
+        { label: 'KI-Kompetenz und Einführung im Team', to: '/services#team-enablement' },
         { label: 'Robotik im Hotel', to: '/services#robotics' },
       ],
       focus: [
@@ -129,11 +130,11 @@ const de = {
       sub: 'Leistungsbereiche, entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien.',
       cta: 'Alle Leistungsbereiche ansehen →',
       items: [
-        { title: 'A. Hotel Operations & AI Assessment', text: 'Analyse von operativen Engpässen, bestehenden Tools, Gästeprozessen, Teamkommunikation und KI-Potenzial — der strukturierte Einstieg.' },
-        { title: 'B. Guest Communication & AI Concierge', text: 'Praktische KI-Unterstützung für wiederkehrende Gästeanfragen, Empfehlungen, Upselling und mehrsprachige Kommunikation — ohne Verlust Ihrer Service-Tonalität.' },
-        { title: 'C. Internal Workflow Automation', text: 'Automatisierung interner Abläufe, SOPs, Dokumentation, Follow-ups, Reviews und Teamprozesse — dort, wo der operative Druck wirklich sitzt.' },
-        { title: 'D. AI Governance for Hotels', text: 'KI-Inventar, Shadow-AI-Policy, Datenschutz, EU-KI-Act-Orientierung und sichere Einführung — die Schutzschicht für alles darüber.' },
-        { title: 'E. Team KI-Kompetenz & Adoption', text: 'KI-Kompetenz, praxisnahe Schulung und strukturierte Adoption in jeder Abteilung — damit Ihr Team die Tools sicher und korrekt nutzt, nicht nur gelegentlich.' },
+        { title: 'A. Analyse von Hotelbetrieb und KI', text: 'Analyse von operativen Engpässen, bestehenden Tools, Gästeprozessen, Teamkommunikation und KI-Potenzial — der strukturierte Einstieg.' },
+        { title: 'B. Gästekommunikation und KI-Concierge', text: 'Praktische KI-Unterstützung für wiederkehrende Gästeanfragen, Empfehlungen, Upselling und mehrsprachige Kommunikation — ohne Verlust Ihrer Service-Tonalität.' },
+        { title: 'C. Automatisierung interner Abläufe', text: 'Automatisierung interner Abläufe, SOPs, Dokumentation, Follow-ups, Reviews und Teamprozesse — dort, wo der operative Druck wirklich sitzt.' },
+        { title: 'D. KI-Regeln und Verantwortung im Hotel', text: 'KI-Inventar, Shadow-AI-Policy, Datenschutz, Orientierung am EU AI Act und sichere Einführung — die Schutzschicht für alles darüber.' },
+        { title: 'E. KI-Kompetenz und Einführung im Team', text: 'KI-Kompetenz, praxisnahe Schulung und strukturierte Adoption in jeder Abteilung — damit Ihr Team die Tools sicher und korrekt nutzt, nicht nur gelegentlich.' },
       ],
     },
 
@@ -212,7 +213,7 @@ const de = {
       {
         id: 'operations-assessment',
         number: '01',
-        title: 'A. Hotel Operations & AI Assessment',
+        title: 'A. Analyse von Hotelbetrieb und KI',
         subtitle: 'Der strukturierte Einstieg in jede KI-Arbeit',
         description: 'Die meisten KI-Gespräche beginnen mit Tools. Wir beginnen mit Ihrem Betrieb. Wir kartieren, wo Druck sitzt — Front Office, Housekeeping, Gästekommunikation, Revenue — und identifizieren bestehende Tools, vorhandene KI-Exposition und realistisches KI-Potenzial. Jeder spätere Schritt baut darauf auf.',
         deliverables: [
@@ -227,7 +228,7 @@ const de = {
       {
         id: 'guest-communication',
         number: '02',
-        title: 'B. Guest Communication & AI Concierge',
+        title: 'B. Gästekommunikation und KI-Concierge',
         subtitle: 'Praktische KI-Unterstützung für die wiederkehrenden Gespräche',
         description: 'Die meisten Gästeanfragen wiederholen sich — Restaurantempfehlungen, Transferanfragen, Check-in-Klärungen, Mehrsprachigkeit. KI kann die Last tragen, ohne Ihre Service-Tonalität zu verlieren. Wir entwerfen Unterstützung, die in Ihren Kanälen funktioniert (E-Mail, WhatsApp, vor Ort) und Ihre Markenstimme respektiert.',
         deliverables: [
@@ -242,7 +243,7 @@ const de = {
       {
         id: 'workflow-automation',
         number: '03',
-        title: 'C. Internal Workflow Automation',
+        title: 'C. Automatisierung interner Abläufe',
         subtitle: 'Dort, wo der operative Druck wirklich sitzt',
         description: 'SOPs, deren Aktualisierung zu lange dauert. Reviews, die sich stapeln. Follow-ups, die durchrutschen. Dokumentation, die niemand besitzt. Wir automatisieren interne Abläufe, die Zeit kosten ohne Mehrwert zu schaffen — damit Ihr Team diese Zeit für Gäste hat.',
         deliverables: [
@@ -257,7 +258,7 @@ const de = {
       {
         id: 'governance',
         number: '04',
-        title: 'D. AI Governance for Hotels',
+        title: 'D. KI-Regeln und Verantwortung im Hotel',
         subtitle: 'Die Schutzschicht für alles darüber',
         description: 'Governance wird relevant, sobald KI Gästedaten, Mitarbeiter-Workflows oder Kommunikationsstandards berührt. Wir bauen die praktische Schicht, die KI-Nutzung sicher und verteidigbar macht — ohne Ihren Betrieb zu verlangsamen.',
         deliverables: [
@@ -272,8 +273,8 @@ const de = {
       {
         id: 'team-enablement',
         number: '05',
-        title: 'E. Team KI-Kompetenz & Adoption',
-        subtitle: 'Damit Ihr Team mit KI arbeitet — nicht um sie herum.',
+        title: 'E. KI-Kompetenz und Einführung im Team',
+        subtitle: 'Damit Ihr Team mit KI arbeitet, nicht um sie herum.',
         description: 'KI-Adoption ohne echte Kompetenz erzeugt Shadow-KI, Umgehungslösungen und inkonsistente Nutzung. Wir bauen das Verständnis und die Sicherheit Ihres Teams entlang der Workflows auf — Abteilung für Abteilung, Funktion für Funktion — damit strukturierte KI-Nutzung Teil des normalen Betriebs wird, keine zusätzliche Schicht.',
         deliverables: [
           'Abteilungsspezifische Schulung: Front Office, Housekeeping, Sales, Finance, Technik',
@@ -302,7 +303,7 @@ const de = {
       {
         id: 'ai-call-intake-assistant',
         number: '07',
-        title: 'G. KI-Intake-Assistent für Hotelanfragen',
+        title: 'G. KI-Assistent für Anrufe und Anfragen',
         subtitle: 'Strukturierte Erfassung von Gästeanfragen und Servicewünschen',
         description: 'Die Erstbearbeitung von Anrufen, Anfragen und Servicewünschen ist im Hotelbetrieb oft inkonsistent und zeitintensiv. Der KI-Intake-Assistent ist ein strukturierter Intake-Workflow, der Teams hilft, eingehende Anfragen zuverlässiger zu erfassen, zu priorisieren und weiterzuleiten — mit vollständigem Kontext. Er ist darauf ausgelegt, Mitarbeitende zu unterstützen, nicht zu ersetzen. Reaktionszeit sinkt, Konsistenz steigt, menschliches Urteil bleibt im Prozess.',
         deliverables: [
@@ -317,7 +318,7 @@ const de = {
       {
         id: 'geo-audit',
         number: '08',
-        title: 'H. GEO-Audit / KI-Sichtbarkeits-Audit',
+        title: 'H. KI-Sichtbarkeits-Audit (GEO)',
         subtitle: 'Verstehen, wie KI-Systeme Ihre Marke wahrnehmen und beschreiben',
         description: 'KI-Antwortsysteme — ChatGPT, Gemini, Perplexity, Google AI Overviews, Bing Copilot — prägen zunehmend, wie Hotels gefunden und beschrieben werden. Ein GEO-Audit prüft, ob Ihre Hotelmarke in diesen Systemen verständlich, zitierfähig und korrekt dargestellt ist — und zeigt auf, wo strukturierte Daten, Inhalte oder Entity-Signale fehlen oder unklar sind. Keine Ranking-Garantien. Klare Prioritäten.',
         deliverables: [
@@ -332,14 +333,14 @@ const de = {
       {
         id: 'robotics',
         number: '09',
-        title: 'I. Robotik in Operations, Housekeeping und Haustechnik',
-        subtitle: 'Roboter, die in Ihrem Haus wirklich funktionieren, herstellerneutral ausgewählt',
-        description: 'Lieferroboter, Reinigungsroboter für Böden und Servierroboter sind in europäischen Hotels heute im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter dagegen nicht. Ob ein Roboter Ihrem Haus hilft, hängt weniger vom Gerät ab als vom Gebäude: Aufzüge, Türen, WLAN, Böden und Wege. Das prüfen wir zuerst, vergleichen Anbieter unabhängig, begleiten einen Pilot mit Messung und weisen Ihr Team ein. Wartung und Reparatur übernimmt der Hersteller oder sein zertifizierter Servicepartner; wir koordinieren und bleiben Ihr Ansprechpartner.',
+        title: 'I. Robotik in Betrieb, Housekeeping und Haustechnik',
+        subtitle: 'Roboter, die in Ihrem Haus wirklich funktionieren, passend ausgewählt und vermittelt',
+        description: 'Lieferroboter, Reinigungsroboter für Böden und Servierroboter sind in europäischen Hotels heute im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter dagegen nicht. Ob ein Roboter Ihrem Haus hilft, hängt weniger vom Gerät ab als vom Gebäude: Aufzüge, Türen, WLAN, Böden und Wege. Das prüfen wir zuerst, vergleichen passende Anbieter, organisieren einen Pilot mit Messung und weisen Ihr Team ein. Das Pilotgerät stellt der Anbieter oder Hersteller, nicht wir. Wir vermitteln passende Geräte und Partner; unsere Vergütung legen wir im Angebot offen. Wartung und Reparatur übernimmt der Hersteller oder sein zertifizierter Servicepartner; wir koordinieren und bleiben Ihr Ansprechpartner.',
         deliverables: [
           'Gebäude- und Ablaufcheck: Aufzüge, Türen, Brandschutz, WLAN, Böden, Wege',
           'Auswahl der Einsatzfelder in Operations, Housekeeping und Haustechnik, mit ehrlicher Einordnung, was marktreif ist',
-          'Herstellerneutraler Anbietervergleich inklusive Service- und Wartungsbedingungen',
-          'Pilot mit Ausgangswoche und gemessenem Ergebnis: Zeit, Unterbrechungen, Rückmeldungen von Team und Gästen',
+          'Vergleich passender Anbieter inklusive Service- und Wartungsbedingungen',
+          'Pilot mit Gerät des Anbieters, Ausgangswoche und gemessenem Ergebnis: Zeit, Unterbrechungen, Rückmeldungen von Team und Gästen',
           'Vorbereitung von Datenschutz und Betriebsvereinbarung, wenn Kameras oder Sensoren im Spiel sind',
           'Einweisung des Teams, Ansprechpartner im Alltag und Koordination mit dem Herstellerservice',
         ],
@@ -385,7 +386,7 @@ const de = {
       { q: 'Wie vermeiden wir Shadow-KI?', a: 'Indem wir klare Governance, freigegebene Tools und Nutzungsleitlinien schaffen, bevor Mitarbeitende beginnen, Consumer-KI-Tools eigenständig zu nutzen.' },
       { q: 'Wie schützen wir interne Informationen?', a: 'Durch Datenklassifizierung, System-Freigabeprozesse und Nutzungsrichtlinien, die definieren, was mit KI-Tools geteilt werden darf und was nicht.' },
       { q: 'Wie schulen wir unsere Mitarbeitenden?', a: 'Mit abteilungsspezifischen, praxisnahen Schulungen — keine generischen KI-Kurse, sondern auf die tatsächlichen Aufgaben jeder Funktion zugeschnittene Sessions.' },
-      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Beides ist heute in bestimmten Bereichen praxistauglich: Liefer-, Bodenreinigungs- und Servierroboter sind in europäischen Hotels im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter nicht. Wir bewerten sie wie jeden anderen Anwendungsfall: zuerst Gebäude und Abläufe, dann ein Pilot mit Messung, nie als Standardempfehlung. Mehr unter Leistungsfeld I.' },
+      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Beides ist heute in bestimmten Bereichen praxistauglich: Liefer-, Bodenreinigungs- und Servierroboter sind in europäischen Hotels im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter nicht. Wir bewerten sie wie jeden anderen Anwendungsfall: zuerst Gebäude und Abläufe, dann ein Pilot mit Messung, für den der Anbieter oder Hersteller das Gerät stellt; nie als Standardempfehlung. Mehr unter Leistungsfeld I.' },
     ],
     cta_h2: 'Lassen Sie uns über Ihren Betrieb sprechen.',
     cta_sub: 'Ein erstes Gespräch hilft, den richtigen Einstiegspunkt für die KI-Einführung in Ihrem spezifischen Kontext zu klären.',
@@ -547,5 +548,9 @@ const de = {
     imprint_disc_p: 'Die Inhalte dieser Website wurden mit Sorgfalt erstellt. „PEAK CARE“ EDPK übernimmt keine Haftung für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen.',
   },
 }
+
+// 03.12.2026 (P1): Angebote Startseite und Anliegen im Kontakt, Texte PCAI (p1_texte.js)
+de.home.offers = P1_OFFERS.de
+de.contact.topic = P1_TOPIC.de
 
 export default de
