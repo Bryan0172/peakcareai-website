@@ -40,7 +40,7 @@ const en = {
     },
     cookie_settings: 'Cookie settings',
     copyright: 'Peak Care AI. All rights reserved.',
-    legal_entity: 'Operated by Peak Care EDPK, Bulgaria.',
+    legal_entity: 'Operated by "PEAK CARE" EDPK, Bulgaria.',
   },
 
   home: {
@@ -544,7 +544,7 @@ const en = {
     imprint_resp_h: 'Responsible for this website',
     imprint_resp_p: 'Peak Care AI Consulting — a brand of "PEAK CARE" EDPK\nStragite 8, bl. D, fl. 3, ap. 39, 2770 Bansko, Bulgaria\nUIC: 208465067\nLegal form: Single-person company with variable capital (EDPK)\nManaging director (authorised signatory): Mathias Andreas Donner\nContact: kontakt.ki.hotel@gmail.com',
     imprint_disc_h: 'Disclaimer',
-    imprint_disc_p: 'The content of this website has been prepared with care. Peak Care EDPK accepts no liability for the accuracy, completeness or timeliness of the information provided.',
+    imprint_disc_p: 'The content of this website has been prepared with care. "PEAK CARE" EDPK accepts no liability for the accuracy, completeness or timeliness of the information provided.',
   },
 }
 

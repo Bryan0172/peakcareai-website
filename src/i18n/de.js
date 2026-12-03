@@ -40,7 +40,7 @@ const de = {
     },
     cookie_settings: 'Cookie-Einstellungen',
     copyright: 'Peak Care AI. Alle Rechte vorbehalten.',
-    legal_entity: 'Betrieben durch Peak Care EDPK, Bulgarien.',
+    legal_entity: 'Betrieben durch „PEAK CARE“ EDPK, Bulgarien.',
   },
 
   home: {
@@ -519,7 +519,7 @@ const de = {
     privacy_meta_desc: 'Datenschutzerklärung von Peak Care AI Consulting: welche Daten wir verarbeiten, auf welcher Rechtsgrundlage, mit welchen Dienstleistern und welche Rechte Sie haben.',
     privacy_title: 'Datenschutzerklärung',
     privacy_updated: 'Stand: Oktober 2026',
-    privacy_p1: 'Diese Website wird von Peak Care AI Consulting (eine Marke der „PEAK CARE" ЕДПК, Bulgarien) betrieben. Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Gesellschaft.',
+    privacy_p1: 'Diese Website wird von Peak Care AI Consulting (eine Marke der „PEAK CARE“ EDPK, Bulgarien) betrieben. Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Gesellschaft.',
     privacy_data_h: 'Erhobene Daten und Zweck der Verarbeitung',
     privacy_data_p: 'Wenn Sie unser Kontaktformular verwenden, erheben wir Ihren Namen, Ihr Unternehmen, Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht. Diese Daten werden ausschließlich zur Bearbeitung und Beantwortung Ihrer Anfrage verwendet und nicht zu anderen Zwecken weiterverarbeitet.',
     privacy_newsletter_h: 'Anmeldung zur einmaligen Testausgabe des Branchenbriefings',
@@ -542,9 +542,9 @@ const de = {
     imprint_title: 'Impressum',
     imprint_placeholder: 'Hinweis: Dies ist ein Platzhalter. Vollständige Angaben sind vom Website-Betreiber vor dem Go-live einzufügen.',
     imprint_resp_h: 'Verantwortlich für diese Website',
-    imprint_resp_p: 'Peak Care AI Consulting — eine Marke der „PEAK CARE" ЕДПК\nСтрагите 8, бл. D, ет. 3, ап. 39, гр. Банско 2770, Bulgarien\nUIC / ЕИК: 208465067\nRechtsform: Einpersonengesellschaft mit variablem Kapital (ЕДПК)\nGeschäftsführer (zeichnungsberechtigt): Mathias Andreas Donner\nKontakt: kontakt.ki.hotel@gmail.com',
+    imprint_resp_p: 'Peak Care AI Consulting — eine Marke der „PEAK CARE“ EDPK\nStragite 8, bl. D, et. 3, ap. 39, 2770 Bansko, Bulgarien\nUIC / ЕИК: 208465067\nRechtsform: Einpersonengesellschaft mit variablem Kapital (EDPK)\nGeschäftsführer (zeichnungsberechtigt): Mathias Andreas Donner\nKontakt: kontakt.ki.hotel@gmail.com',
     imprint_disc_h: 'Haftungsausschluss',
-    imprint_disc_p: 'Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Peak Care EDPK übernimmt keine Haftung für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen.',
+    imprint_disc_p: 'Die Inhalte dieser Website wurden mit Sorgfalt erstellt. „PEAK CARE“ EDPK übernimmt keine Haftung für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen.',
   },
 }
 
