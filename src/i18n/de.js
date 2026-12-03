@@ -113,7 +113,7 @@ const de = {
     why_now: {
       label: 'Schritt 2: Was wir prüfen & fixen',
       h2: 'Fünf konkrete Dinge, kein Strategie-Deck.',
-      sub: 'Ein kostenloser Check zeigt genau, wo Ihr Hotel bei jedem dieser Punkte steht — dann fixen wir, was fehlt.',
+      sub: 'Im kostenlosen 30-Minuten-Gespräch sehen wir gemeinsam, wo Ihr Hotel bei jedem dieser Punkte steht. Was fehlt, setzen wir auf Wunsch um.',
       items: [
         { icon: '🧩', title: 'Strukturierte Daten / Schema', text: 'Das maschinenlesbare Markup, mit dem KI Ihr Hotel überhaupt versteht — die meisten unabhängigen Websites haben keins.' },
         { icon: '❓', title: 'FAQ-Inhalte', text: 'KI-Antwortmaschinen stützen sich auf klare Frage-Antwort-Paare. Wir ergänzen die Fragen, die Gäste wirklich stellen.' },

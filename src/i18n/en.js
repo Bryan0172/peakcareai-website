@@ -113,7 +113,7 @@ const en = {
     why_now: {
       label: 'Step 2: What We Check & Fix',
       h2: 'Five concrete things, not a strategy deck.',
-      sub: "A free check tells you exactly where your hotel stands on each of these — then we fix what's missing.",
+      sub: 'In a free 30-minute conversation, we look together at where your hotel stands on each of these points. Whatever is missing, we can put in place if you wish.',
       items: [
         { icon: '🧩', title: 'Structured data / Schema', text: "The machine-readable markup that lets AI actually understand your hotel — most independent sites have none." },
         { icon: '❓', title: 'FAQ content', text: 'AI answer engines rely on clear Q&A pairs. We add the questions guests actually ask.' },
