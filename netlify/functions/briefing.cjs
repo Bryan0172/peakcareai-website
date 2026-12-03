@@ -104,9 +104,9 @@ function parseBody(event) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const FOOT = {
-  de: 'Peak Care AI Consulting &middot; PEAK CARE EDPK, Bansko, Bulgarien &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Datenschutz</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Impressum</a>',
-  en: 'Peak Care AI Consulting &middot; PEAK CARE EDPK, Bansko, Bulgaria &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Privacy</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Imprint</a>',
-  bg: 'Peak Care AI Consulting &middot; „PEAK CARE“ ЕДПК, Банско, България &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Поверителност</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Данни за дружеството</a>',
+  de: 'Peak Care AI Consulting &middot; „PEAK CARE“ EDPK, Bansko, Bulgarien &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Datenschutz</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Impressum</a>',
+  en: 'Peak Care AI Consulting &middot; "PEAK CARE" EDPK, Bansko, Bulgaria &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Privacy</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Imprint</a>',
+  bg: 'Peak Care AI Consulting &middot; „ПИЙК КЕЪР“ ЕДПК, Банско, България &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Поверителност</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Данни за дружеството</a>',
 };
 const MAIL = {
   de: ['Bitte bestätigen Sie Ihre Anmeldung - Peak Care AI Consulting Branchenbriefing (Testausgabe)', 'Bitte bestätigen Sie Ihre Anmeldung',
