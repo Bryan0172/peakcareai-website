@@ -147,8 +147,10 @@ export default function BlogIndex() {
             {posts.map((p) => (
               <li key={p.to} className="py-6">
                 <Link to={p.to} className="group block">
-                  <p className="text-xs text-slate-400 uppercase tracking-wide mb-1">{tx.upd} {p.date} · {bg ? 'BG' : p.lang}</p>
-                  <h2 className="text-xl font-bold text-navy-900 group-hover:text-gold-600 mb-2">{bg && p.title_bg ? p.title_bg : p.title}</h2>
+                  {/* 03.12.2026 (dot): BG-Fassungen der Fachartikel bis zur Pruefung heraus; Titel und Sprachkennung
+                      zeigen die tatsaechlich ausgelieferte Originalfassung (EN/DE). title_bg bleibt fuer spaeter stehen. */}
+                  <p className="text-xs text-slate-400 uppercase tracking-wide mb-1">{tx.upd} {p.date} · {p.lang}</p>
+                  <h2 className="text-xl font-bold text-navy-900 group-hover:text-gold-600 mb-2">{p.title}</h2>
                   <p className="text-slate-600 leading-relaxed">{bg ? (p.bg || p.en) : de ? p.de : p.en}</p>
                 </Link>
               </li>
