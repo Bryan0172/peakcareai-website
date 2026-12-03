@@ -26,14 +26,9 @@ import BlogIndustryBriefing20261102 from './pages/BlogIndustryBriefing20261102'
 import BlogIndustryBriefing20261109 from './pages/BlogIndustryBriefing20261109'
 import BlogIndustryBriefing20261130 from './pages/BlogIndustryBriefing20261130'
 import BriefingSignup from './pages/BriefingSignup'
-import BlogEuAiActBg from './pages/BlogEuAiActBg'
-import BlogShadowAIHotelsBg from './pages/BlogShadowAIHotelsBg'
-import BlogEuAiActChecklistBg from './pages/BlogEuAiActChecklistBg'
-import BlogHotelAiVendorQuestionsBg from './pages/BlogHotelAiVendorQuestionsBg'
-import BlogAiActProviderOrDeployerBg from './pages/BlogAiActProviderOrDeployerBg'
+// 03.12.2026 (dot-Freigabe PR #6): Die BG-Fassungen der fuenf Fachartikel sind bis zur fachlichen Pruefung
+// herausgenommen; bei Sprache BG erscheint wie bisher die Originalfassung (EN bzw. DE).
 
-// 02.12.2026 (BG Stufe 2): Die Fachartikel haben kein i18n-Geruest. Bei Sprache BG wird die BG-Kopie (PCAI) gezeigt,
-// die Adresse bleibt gleich. Der Prerender liefert weiter die Originalfassung (kein Duplicate Content, keine neuen URLs).
 // 03.12.2026 (P1): Bei Navigation auf eine sprachgebundene Adresse (z. B. /briefing-zapisvane) Menue und
 // Fusszeile auf deren Sprache stellen. Den Direktaufruf deckt LanguageProvider schon beim Start ab.
 function RouteLanguage() {
@@ -44,11 +39,6 @@ function RouteLanguage() {
     if (fixed && fixed !== lang && switchLang) switchLang(fixed)
   }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
   return null
-}
-
-function ByLang({ en, bg }) {
-  const { lang } = useLang() || {}
-  return lang === 'bg' ? bg : en
 }
 
 // Sprachhinweis (PKAI-04, 01.11.2026): diese Seiten gibt es nur auf Englisch; im deutschen Besuchspfad vor dem Lesen kenntlich machen.
@@ -89,11 +79,11 @@ export default function App() {
               <Route path="/webinar" element={<Webinar />} />
               <Route path="/assessment" element={<Assessment />} />
               <Route path="/blog" element={<BlogIndex />} />
-              <Route path="/blog/eu-ai-act-hotels-2026" element={<ByLang en={<BlogEuAiAct />} bg={<BlogEuAiActBg />} />} />
-              <Route path="/blog/shadow-ai-hotels" element={<ByLang en={<BlogShadowAIHotels />} bg={<BlogShadowAIHotelsBg />} />} />
-              <Route path="/blog/eu-ai-act-hotel-checklist-2026" element={<ByLang en={<BlogEuAiActChecklist />} bg={<BlogEuAiActChecklistBg />} />} />
-              <Route path="/blog/hotel-ai-vendor-questions" element={<ByLang en={<BlogHotelAiVendorQuestions />} bg={<BlogHotelAiVendorQuestionsBg />} />} />
-              <Route path="/blog/eu-ai-act-provider-or-deployer" element={<ByLang en={<BlogAiActProviderOrDeployer />} bg={<BlogAiActProviderOrDeployerBg />} />} />
+              <Route path="/blog/eu-ai-act-hotels-2026" element={<BlogEuAiAct />} />
+              <Route path="/blog/shadow-ai-hotels" element={<BlogShadowAIHotels />} />
+              <Route path="/blog/eu-ai-act-hotel-checklist-2026" element={<BlogEuAiActChecklist />} />
+              <Route path="/blog/hotel-ai-vendor-questions" element={<BlogHotelAiVendorQuestions />} />
+              <Route path="/blog/eu-ai-act-provider-or-deployer" element={<BlogAiActProviderOrDeployer />} />
               <Route path="/blog/branchenbriefing-2026-10-19" element={<BlogIndustryBriefing20261019 lang="de" />} />
               <Route path="/blog/industry-briefing-2026-10-19" element={<BlogIndustryBriefing20261019 lang="en" />} />
               <Route path="/blog/branshov-obzor-2026-10-19" element={<BlogIndustryBriefing20261019 lang="bg" />} />
