@@ -250,7 +250,8 @@ exports.handler = async (event) => {
   const email = data.email || data.Email || '';
 
   const rows = Object.entries(data)
-    .filter(([k]) => !['form-name', 'bot-field'].includes(k))
+    // 03.12.2026 (Andreas: "bauen und testen"): Turnstile-Token und Test-Steuerfeld nicht in die Lead-Mail.
+    .filter(([k]) => !['form-name', 'bot-field', 'cf-turnstile-response', '_funnel_test'].includes(k))
     .map(([k, v]) => `<tr><td style="padding:4px 12px;font-weight:600;vertical-align:top;border-bottom:1px solid #eee">${esc(k)}</td><td style="padding:4px 12px;border-bottom:1px solid #eee">${esc(v)}</td></tr>`)
     .join('');
 
