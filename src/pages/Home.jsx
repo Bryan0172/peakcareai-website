@@ -145,6 +145,46 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-slate-50 to-transparent" />
       </section>
 
+      {/* ─── ANGEBOTE (03.12.2026, P1 Andreas): direkt unter dem Direktbuchungs-Einstieg zwei Angebote mit
+          eigenem Anfrageknopf. Der Knopf fuehrt zum Kontakt mit vorausgewaehltem Anliegen. Texte: home.offers. ─── */}
+      {h.offers && (
+        <section className="section-light" id="angebote">
+          <div className="container-main">
+            <div className="text-center mb-12">
+              <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{h.offers.label}</p>
+              <h2 className="section-heading">{h.offers.h2}</h2>
+              {h.offers.sub && <p className="section-subheading">{h.offers.sub}</p>}
+            </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto">
+              {h.offers.items.map((o) => (
+                <div key={o.id} id={'angebot-' + o.id} className="card p-7 flex flex-col">
+                  <h3 className="text-xl font-bold text-navy-900 mb-3">{o.title}</h3>
+                  <p className="text-slate-600 leading-relaxed mb-5">{o.text}</p>
+                  <ol className="space-y-3 mb-5">
+                    {o.steps.map((s, i) => (
+                      <li key={i} className="flex gap-3 text-sm text-slate-700 leading-relaxed">
+                        <span className="shrink-0 w-6 h-6 rounded-full bg-gold-400/20 text-gold-600 font-bold text-xs flex items-center justify-center">{i + 1}</span>
+                        <span>{s}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  {o.note && <p className="text-xs text-slate-500 mb-6">{o.note}</p>}
+                  <div className="mt-auto">
+                    <Link
+                      to={'/contact?anliegen=' + (o.id === 'phone' ? 'telefonassistent' : 'robotik')}
+                      className="btn-primary"
+                      onClick={() => { if (typeof window !== 'undefined' && typeof window.gtag === 'function') window.gtag('event', 'pcai_offer_click', { offer: o.id }) }}
+                    >
+                      {o.cta}
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ─── TASKS (What We Draft — the 5 response tasks, hero follow-through) ─── */}
       <section className="section-light">
         <div className="container-main">
