@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { LanguageProvider, useLang } from './context/LanguageContext'
+import { useEffect } from 'react'
+import { LanguageProvider, useLang, langForPath } from './context/LanguageContext'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -33,6 +34,18 @@ import BlogAiActProviderOrDeployerBg from './pages/BlogAiActProviderOrDeployerBg
 
 // 02.12.2026 (BG Stufe 2): Die Fachartikel haben kein i18n-Geruest. Bei Sprache BG wird die BG-Kopie (PCAI) gezeigt,
 // die Adresse bleibt gleich. Der Prerender liefert weiter die Originalfassung (kein Duplicate Content, keine neuen URLs).
+// 03.12.2026 (P1): Bei Navigation auf eine sprachgebundene Adresse (z. B. /briefing-zapisvane) Menue und
+// Fusszeile auf deren Sprache stellen. Den Direktaufruf deckt LanguageProvider schon beim Start ab.
+function RouteLanguage() {
+  const { lang, switchLang } = useLang() || {}
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const fixed = langForPath(pathname)
+    if (fixed && fixed !== lang && switchLang) switchLang(fixed)
+  }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
+}
+
 function ByLang({ en, bg }) {
   const { lang } = useLang() || {}
   return lang === 'bg' ? bg : en
@@ -61,6 +74,7 @@ export default function App() {
   return (
       <LanguageProvider>
       <BrowserRouter>
+        <RouteLanguage />
         <div className="flex flex-col min-h-screen">
           <Header />
           <main className="flex-1">
