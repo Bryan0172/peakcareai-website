@@ -1,3 +1,4 @@
+import { offers as P1_OFFERS, topic as P1_TOPIC } from './p1_texte'
 const en = {
   lang: 'en',
   privacy_term: 'GDPR',
@@ -24,6 +25,7 @@ const en = {
         { label: 'Internal Workflow Automation', to: '/services#workflow-automation' },
         { label: 'AI Governance for Hotels', to: '/services#governance' },
         { label: 'Team AI Literacy & Adoption', to: '/services#team-enablement' },
+        { label: 'Robotics in hotels', to: '/services#robotics' },
       ],
       focus: [
         { label: 'Articles', to: '/blog' },
@@ -39,7 +41,7 @@ const en = {
     },
     cookie_settings: 'Cookie settings',
     copyright: 'Peak Care AI. All rights reserved.',
-    legal_entity: 'Operated by Peak Care EDPK, Bulgaria.',
+    legal_entity: 'Operated by "PEAK CARE" EDPK, Bulgaria.',
   },
 
   home: {
@@ -112,7 +114,7 @@ const en = {
     why_now: {
       label: 'Step 2: What We Check & Fix',
       h2: 'Five concrete things, not a strategy deck.',
-      sub: "A free check tells you exactly where your hotel stands on each of these — then we fix what's missing.",
+      sub: 'In a free 30-minute conversation, we look together at where your hotel stands on each of these points. Whatever is missing, we can put in place if you wish.',
       items: [
         { icon: '🧩', title: 'Structured data / Schema', text: "The machine-readable markup that lets AI actually understand your hotel — most independent sites have none." },
         { icon: '❓', title: 'FAQ content', text: 'AI answer engines rely on clear Q&A pairs. We add the questions guests actually ask.' },
@@ -143,8 +145,8 @@ const en = {
       cta: 'Explore Hospitality Focus →',
       items: [
         { area: 'Guest Journey & Service', examples: 'AI-assisted communication, personalisation support, request handling' },
-        { area: 'Operations & Housekeeping', examples: 'SOP assistance, scheduling support, quality documentation' },
-        { area: 'Technical Maintenance', examples: 'Fault documentation, supplier coordination, maintenance workflows' },
+        { area: 'Operations & Housekeeping', examples: 'SOP assistance, scheduling support, quality documentation, robot-assisted floor cleaning and delivery' },
+        { area: 'Technical Maintenance', examples: 'Fault documentation, supplier coordination, maintenance workflows, sensor- or robot-based plant monitoring where it pays off' },
         { area: 'Sales, Marketing & Revenue', examples: 'Content creation, reporting automation, demand analysis support' },
         { area: 'Training & Knowledge', examples: 'Onboarding materials, AI-assisted SOPs, knowledge bases' },
         { area: 'Management & Reporting', examples: 'Briefing preparation, performance summaries, management communication' },
@@ -188,10 +190,10 @@ const en = {
 
   services: {
     meta_title: 'Hotel AI Services — Direct Bookings, Automation & Guest Comms | Peak Care AI Consulting',
-    meta_desc: 'Eight practice areas for independent hotels, small hotel groups and hospitality operators, from operations and AI assessment, guest communication, internal workflow automation, AI governance and team enablement to AI search visibility.',
+    meta_desc: 'Nine practice areas for independent hotels, small hotel groups and hospitality operators, from operations and AI assessment, guest communication, internal workflow automation, AI governance and team enablement to AI search visibility.',
     hero_label: 'Practice Areas',
     hero_h1: 'How we work with hotels.',
-    hero_sub: 'Eight practice areas — designed around the realities of hotel operations, not around AI categories. Most engagements begin with A and select from B–H based on where pressure sits.',
+    hero_sub: 'Nine practice areas — designed around the realities of hotel operations, not around AI categories. Most engagements begin with A and select from B–I based on where pressure sits.',
     process: {
       label: 'How it works',
       h2: 'Three steps. No overhead.',
@@ -301,17 +303,17 @@ const en = {
       {
         id: 'ai-call-intake-assistant',
         number: '07',
-        title: 'G. AI Call & Intake Assistant',
-        subtitle: 'Structured support for guest inquiries and service requests',
-        description: 'First-contact handling — calls, inquiries, service requests — is often inconsistent and time-consuming. The AI Call & Intake Assistant is a structured intake workflow that helps teams handle incoming requests more reliably. It is designed to support staff, not replace them — reducing response time and improving consistency without removing human judgement from the process.',
+        title: 'G. AI Phone Assistant & Intake',
+        subtitle: 'Set up for your hotel and looked after on an ongoing basis',
+        description: 'We set up your AI phone assistant for your hotel and look after it on an ongoing basis. When the front desk is busy or nobody picks up, it answers the call, records the request, name and callback number, and hands a summary to your team. Enquiries and service requests are captured in one consistent way and reach the right person with full context. Bookings, rates and availability are always confirmed by your team; the assistant does not confirm bookings automatically.',
         deliverables: [
-          'Mapping of recurring inquiry and intake scenarios',
-          'Structured intake templates and routing logic',
-          'AI-supported response drafts for common request types',
-          'Escalation and handover guidelines for complex or sensitive cases',
-          'Practical team briefing and adoption support',
+          'Set-up for your hotel: greeting, your most common requests, handover routes to your team',
+          'Answering calls when the line is busy or nobody picks up',
+          'Capture of request, name and callback number with a summary for your team',
+          'Escalation and handover rules for urgent or sensitive cases',
+          'Team briefing, ongoing support and adjustment to your processes',
         ],
-        suited: 'Front office teams, reservations, hospitality operators handling recurring guest or customer inquiries',
+        suited: 'Hotels whose front desk cannot take every call, and teams with many recurring enquiries',
       },
       {
         id: 'geo-audit',
@@ -327,6 +329,22 @@ const en = {
           'Practical recommendations for improved AI search visibility',
         ],
         suited: 'Hotels, hotel groups and hospitality operators who want to be accurately represented in AI-powered search',
+      },
+      {
+        id: 'robotics',
+        number: '09',
+        title: 'I. Robotics in Operations, Housekeeping & Technical Services',
+        subtitle: 'Robots that actually work in your building, matched to it and arranged through us',
+        description: 'Delivery robots, floor-cleaning robots and serving robots are in daily use in European hotels today; full room cleaning by robot is not. Whether a robot helps your house depends less on the device than on your building: lifts, doors, Wi-Fi, floors and routes. We check that first, compare suitable suppliers, organise a measured pilot and train your team. The pilot device is provided by the supplier or manufacturer, not by us. We arrange suitable devices and partners; how we are paid is disclosed in our proposal. Maintenance and repair are carried out by the manufacturer or its certified service partner; we coordinate them and remain your point of contact.',
+        deliverables: [
+          'Building and process check: lifts, doors, fire safety, Wi-Fi, floors, routes',
+          'Use-case selection for operations, housekeeping and technical services, with an honest view of what is market-ready',
+          'Comparison of suitable suppliers, including service and maintenance terms',
+          'Pilot with a device provided by the supplier, a baseline week and measured results: time, interruptions, staff and guest feedback',
+          'Data protection and works-council preparation where cameras or sensors are involved',
+          'Team briefing, day-to-day point of contact and coordination with the manufacturer\'s service',
+        ],
+        suited: 'Independent hotels and small groups considering robots for service, housekeeping or building technology',
       },
     ],
   },
@@ -368,7 +386,7 @@ const en = {
       { q: 'How do we avoid Shadow AI?', a: 'By creating clear governance, approved tools and usage guidelines before staff begin using consumer AI tools independently.' },
       { q: 'How do we protect internal information?', a: 'Through data classification, system approval processes and usage policies that define what can and cannot be shared with AI tools.' },
       { q: 'How do we train our staff?', a: 'With department-specific, practical training — not generic AI courses but sessions tailored to the actual tasks of each function.' },
-      { q: 'What about voice assistants and robotics?', a: 'These are valid topics for specific contexts. We evaluate them as part of a structured use case process — not as default recommendations.' },
+      { q: 'What about voice assistants and robotics?', a: 'We set up the AI phone assistant for your hotel and look after it on an ongoing basis: it answers calls when the front desk is busy or nobody picks up, records the request and passes it to your team; it does not confirm bookings automatically. For robots: delivery, floor cleaning and F&B service robots are in daily use in European hotels; full room cleaning by robot is not. We check your building and processes first, then run a measured pilot with a device provided by the supplier or manufacturer, never as a default recommendation. See practice areas G and I.' },
     ],
     cta_h2: "Let's talk about your operation.",
     cta_sub: 'An initial conversation helps clarify the right starting point for AI introduction in your specific context.',
@@ -527,8 +545,12 @@ const en = {
     imprint_resp_h: 'Responsible for this website',
     imprint_resp_p: 'Peak Care AI Consulting — a brand of "PEAK CARE" EDPK\nStragite 8, bl. D, fl. 3, ap. 39, 2770 Bansko, Bulgaria\nUIC: 208465067\nLegal form: Single-person company with variable capital (EDPK)\nManaging director (authorised signatory): Mathias Andreas Donner\nContact: kontakt.ki.hotel@gmail.com',
     imprint_disc_h: 'Disclaimer',
-    imprint_disc_p: 'The content of this website has been prepared with care. Peak Care EDPK accepts no liability for the accuracy, completeness or timeliness of the information provided.',
+    imprint_disc_p: 'The content of this website has been prepared with care. "PEAK CARE" EDPK accepts no liability for the accuracy, completeness or timeliness of the information provided.',
   },
 }
+
+// 03.12.2026 (P1): Angebote Startseite und Anliegen im Kontakt, Texte PCAI (p1_texte.js)
+en.home.offers = P1_OFFERS.en
+en.contact.topic = P1_TOPIC.en
 
 export default en

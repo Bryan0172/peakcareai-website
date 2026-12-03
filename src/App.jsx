@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { LanguageProvider, useLang } from './context/LanguageContext'
+import { useEffect } from 'react'
+import { LanguageProvider, useLang, langForPath } from './context/LanguageContext'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -25,6 +26,20 @@ import BlogIndustryBriefing20261102 from './pages/BlogIndustryBriefing20261102'
 import BlogIndustryBriefing20261109 from './pages/BlogIndustryBriefing20261109'
 import BlogIndustryBriefing20261130 from './pages/BlogIndustryBriefing20261130'
 import BriefingSignup from './pages/BriefingSignup'
+// 03.12.2026 (dot-Freigabe PR #6): Die BG-Fassungen der fuenf Fachartikel sind bis zur fachlichen Pruefung
+// herausgenommen; bei Sprache BG erscheint wie bisher die Originalfassung (EN bzw. DE).
+
+// 03.12.2026 (P1): Bei Navigation auf eine sprachgebundene Adresse (z. B. /briefing-zapisvane) Menue und
+// Fusszeile auf deren Sprache stellen. Den Direktaufruf deckt LanguageProvider schon beim Start ab.
+function RouteLanguage() {
+  const { lang, switchLang } = useLang() || {}
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const fixed = langForPath(pathname)
+    if (fixed && fixed !== lang && switchLang) switchLang(fixed)
+  }, [pathname]) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
+}
 
 // Sprachhinweis (PKAI-04, 01.11.2026): diese Seiten gibt es nur auf Englisch; im deutschen Besuchspfad vor dem Lesen kenntlich machen.
 const EN_ONLY_ROUTES = ['/webinar', '/hotel-ai-readiness-check', '/assessment', '/ai-offer-assistant-hotels']
@@ -32,10 +47,14 @@ function EnglishOnlyNotice() {
   const { lang } = useLang() || {}
   const { pathname } = useLocation()
   const p = pathname.replace(/\/+$/, '') || '/'
-  if (lang !== 'de' || !EN_ONLY_ROUTES.includes(p)) return null
+  // 02.12.2026 (BG Stufe 2): Die Werkzeugseiten haben jetzt EN/DE/BG-Texte (src/i18n/tools). Der Hinweis
+  // "nur auf Englisch" entfaellt fuer alle Sprachen. Die Komponente bleibt leer stehen, falls spaeter eine Seite
+  // ohne Uebersetzung dazukommt: dann hier NOTICE fuer die Sprache und EN_ONLY_ROUTES fuer die Route setzen.
+  const NOTICE = {}
+  if (!NOTICE[lang] || !EN_ONLY_ROUTES.includes(p)) return null
   return (
     <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm text-center px-4 py-2">
-      Diese Seite ist derzeit nur auf Englisch verfügbar.
+      {NOTICE[lang]}
     </div>
   )
 }
@@ -45,6 +64,7 @@ export default function App() {
   return (
       <LanguageProvider>
       <BrowserRouter>
+        <RouteLanguage />
         <div className="flex flex-col min-h-screen">
           <Header />
           <main className="flex-1">
@@ -81,6 +101,7 @@ export default function App() {
               <Route path="/blog/branshov-obzor-2026-11-30" element={<BlogIndustryBriefing20261130 lang="bg" />} />
               <Route path="/briefing-anmeldung" element={<BriefingSignup lang="de" />} />
               <Route path="/briefing-signup" element={<BriefingSignup lang="en" />} />
+              <Route path="/briefing-zapisvane" element={<BriefingSignup lang="bg" />} />
               <Route path="/hotel-ai-readiness-check" element={<HotelAIReadinessCheck />} />
               <Route path="/ai-offer-assistant-hotels" element={<AiOfferAssistant />} />
               <Route path="/privacy" element={<Privacy />} />

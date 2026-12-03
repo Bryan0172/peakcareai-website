@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { useLang } from '../context/LanguageContext'
+import TXT from '../i18n/tools/readiness'
 
 // ─── Icons ───────────────────────────────────────────────────────────────────
 
@@ -37,100 +39,8 @@ const IconRoadmap = () => (
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
-const DELIVERABLES = [
-  {
-    number: '01',
-    Icon: IconInventory,
-    title: 'AI & Tool Inventory',
-    text: 'Structured overview of all systems in use, AI-enabled functions and relevant data flows across your hotel operations.',
-  },
-  {
-    number: '02',
-    Icon: IconCompliance,
-    title: 'AI Compliance Risk Score',
-    text: 'Assessment of GDPR, EU AI Act and transparency risks based on your current AI usage and data handling practices.',
-  },
-  {
-    number: '03',
-    Icon: IconEfficiency,
-    title: 'Operational Efficiency Score',
-    text: 'Evaluation of typical process gaps in Housekeeping, Maintenance, Front Office, guest communication and staff onboarding.',
-  },
-  {
-    number: '04',
-    Icon: IconAutomation,
-    title: 'Automation Potential Score',
-    text: 'Prioritised assessment of realistic AI and automation opportunities — ranked by impact, feasibility and implementation effort.',
-  },
-  {
-    number: '05',
-    Icon: IconDocument,
-    title: 'Documents & Measures Package',
-    text: 'Recommendations for internal AI policies, staff training, tool approvals and transparency documentation for guests and staff.',
-  },
-  {
-    number: '06',
-    Icon: IconRoadmap,
-    title: '90-Day Roadmap',
-    text: 'Concrete implementation plan with priorities, responsibilities and quick wins — designed for hotels without a dedicated IT or compliance department.',
-  },
-]
-
-const PROCESS = [
-  {
-    step: '01',
-    title: 'Initial Conversation',
-    duration: '30 min',
-    text: 'We understand your hotel type, system landscape and current challenges. No preparation required.',
-  },
-  {
-    step: '02',
-    title: 'Digital Questionnaire',
-    duration: 'Self-service',
-    text: 'Structured capture of tools, processes, AI usage patterns and potential risk areas.',
-  },
-  {
-    step: '03',
-    title: 'Analysis by Peak Care AI Consulting',
-    duration: '3–5 days',
-    text: 'We assess potentials, compliance risks and operational bottlenecks based on your specific situation.',
-  },
-  {
-    step: '04',
-    title: 'Management Report',
-    duration: 'Written',
-    text: 'Scores, prioritised measures and the 90-day roadmap — structured for management decision-making.',
-  },
-  {
-    step: '05',
-    title: 'Results Presentation',
-    duration: '60 min',
-    text: 'We walk through the findings, explain the recommendations and define concrete next steps together.',
-  },
-]
-
-const FAQS = [
-  {
-    q: 'Is the check a legal or data protection consultation?',
-    a: 'No. The check does not replace legal or data protection advice. It helps hotel operators systematically identify AI usage, processes and risks — and prepares concrete next steps for implementation.',
-  },
-  {
-    q: 'Do we need to be using AI already?',
-    a: 'No. The check works equally well for hotels already using AI tools and for hotels planning their first steps. Both starting points have value.',
-  },
-  {
-    q: 'Do we need an IT department?',
-    a: 'No. The check is designed specifically for hotels without a dedicated AI, IT or compliance team. That is precisely the situation it is built for.',
-  },
-  {
-    q: 'Are PMS integrations required for the check?',
-    a: 'Not for an initial check. The analysis works on the basis of a questionnaire, interviews, tool lists, process information and available documentation.',
-  },
-  {
-    q: 'What happens after the check?',
-    a: 'On request, Peak Care AI Consulting can support the implementation of prioritised measures, tool selection, staff training and the development of internal AI policies.',
-  },
-]
+// Texte liegen in ../i18n/tools/readiness.js. Reihenfolge = t.deliverables.items.
+const DELIVERABLE_ICONS = [IconInventory, IconCompliance, IconEfficiency, IconAutomation, IconDocument, IconRoadmap]
 
 // ─── FAQ Item ─────────────────────────────────────────────────────────────────
 
@@ -160,22 +70,25 @@ function FaqItem({ q, a }) {
 // ─── Page ─────────────────────────────────────────────────────────────────────
 
 export default function HotelAIReadinessCheck() {
+  const { lang } = useLang() || {}
+  const t = TXT[lang] || TXT.en
+  const shownLang = TXT[lang] ? lang : 'en'
   return (
     <>
       <SEO
-        lang="en"
-        title="Hotel Operations & AI Assessment for Independent Hotels | Peak Care AI Consulting"
-        description="Peak Care AI Consulting maps operational pain points, existing tools, shadow-AI exposure and realistic AI potential for independent hotels and small groups. Includes a 90-day plan."
-        ogTitle="Hotel Operations & AI Assessment for Independent Hotels | Peak Care AI Consulting"
-        ogDescription="Structured AI readiness check for independent hotels and small hotel groups — tool inventory, EU AI Act compliance risk, operational efficiency, 90-day roadmap."
+        lang={shownLang}
+        title={t.seo.title}
+        description={t.seo.description}
+        ogTitle={t.seo.ogTitle}
+        ogDescription={t.seo.ogDescription}
         type="website"
         canonical="https://peakcareai.com/hotel-ai-readiness-check"
         jsonLd={[{
           '@context': 'https://schema.org',
           '@type': 'Service',
-          name: 'Hotel Operations & AI Assessment',
+          name: t.jsonLd.serviceName,
           provider: { '@type': 'Organization', name: 'Peak Care AI', url: 'https://peakcareai.com' },
-          description: 'Structured operations and AI assessment for independent hotels and small hotel groups. Includes AI tool inventory, EU AI Act compliance risk score, operational efficiency score, automation potential assessment, and a 90-day implementation roadmap.',
+          description: t.jsonLd.serviceDescription,
           areaServed: [
             { '@type': 'Country', name: 'Germany' },
             { '@type': 'Country', name: 'Austria' },
@@ -185,68 +98,18 @@ export default function HotelAIReadinessCheck() {
             { '@type': 'Country', name: 'Belgium' },
             { '@type': 'Country', name: 'United Kingdom' }
           ],
-          audience: { '@type': 'Audience', audienceType: 'Hotel owners, General Managers, Operations Managers' },
+          audience: { '@type': 'Audience', audienceType: t.jsonLd.audienceType },
         }, {
           "@context": "https://schema.org",
           "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "What is a Hotel AI Readiness Check?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "A Hotel AI Readiness Check is a structured assessment of a hotel's current AI and technology usage, operational processes, and EU AI Act compliance status. It produces: a complete AI tool inventory, a compliance risk score (GDPR and EU AI Act), an operational efficiency score, an automation potential assessment, and a 90-day implementation roadmap. It is designed for independent hotels and small hotel groups without a dedicated IT or compliance team."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is the Hotel AI Readiness Check a legal or data protection consultation?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. The check does not replace legal or data protection advice. It helps hotel operators systematically identify AI usage, operational gaps, and compliance risks — and prepares concrete next steps for implementation. For hotels that identify high-risk AI usage or receive a regulatory inquiry, legal review is recommended as a separate step."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does a hotel need to be using AI already to benefit from an AI Readiness Check?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. The check works equally well for hotels already using AI tools and for hotels planning their first steps. Hotels not yet using AI typically find that staff are using tools informally (shadow AI) and that significant operational automation potential has not yet been captured. Both starting points benefit from the structured assessment."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does a hotel need an IT department to complete the AI Readiness Check?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. The check is designed specifically for hotels without a dedicated AI, IT, or compliance team — independent properties, boutique hotels, and small groups where the GM or Operations Manager handles technology decisions. The assessment is based on conversations, questionnaires, tool lists, and process documentation, not technical access."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Are PMS integrations required for the Hotel AI Readiness Check?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Not for an initial check. The analysis works on the basis of a questionnaire, structured interviews, tool lists, process information and available documentation. No technical integration with your PMS or other systems is required."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What happens after the Hotel AI Readiness Check?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The check produces a written management report with scores, prioritised measures, and a 90-day roadmap. On request, Peak Care AI Consulting can support the implementation of prioritised measures: tool selection, EU AI Act documentation, staff training, and the development of internal AI policies. The 90-day roadmap is designed to be actionable without ongoing external support."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "What does a Hotel AI Readiness Check cost?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "The Hotel Operations & AI Assessment is scoped individually per hotel and offered as a tailored quote on request. It includes an initial 30-minute conversation, a digital questionnaire, 3–5 days of analysis by Peak Care AI Consulting, a written management report with six scored components, and a 60-minute results presentation. Book an initial free 30-minute call to discuss whether the check fits your hotel's current situation."
-              }
+          "mainEntity": t.jsonLd.faq.map(({ q, a }) => ({
+            "@type": "Question",
+            "name": q,
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": a
             }
-          ]
+          }))
         }]}
       />
 
@@ -274,21 +137,21 @@ export default function HotelAIReadinessCheck() {
             <div className="inline-flex items-center gap-2 mb-6">
               <span className="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse" />
               <span className="text-gold-400 text-xs font-semibold tracking-[0.15em] uppercase">
-                Hotel Operations & AI Assessment
+                {t.hero.eyebrow}
               </span>
             </div>
 
             <h1 className="text-4xl md:text-6xl font-bold text-white leading-[1.08] tracking-tight mb-6">
-              Start with your operation.<br />
-              <span className="text-gold-400">AI follows from there.</span>
+              {t.hero.titleLine1}<br />
+              <span className="text-gold-400">{t.hero.titleHighlight}</span>
             </h1>
 
             <p className="text-xl text-white/65 leading-relaxed mb-5 max-w-2xl font-light">
-              The Hotel Operations & AI Assessment maps where pressure sits in your operation, which AI is already in play, and where AI can realistically help — for independent hotels and small groups, with a clear 90-day plan to start.
+              {t.hero.intro}
             </p>
 
             <p className="text-sm text-white/40 mb-10 flex flex-wrap gap-x-4 gap-y-1.5">
-              {['Independent hotels', 'Boutique & business hotels', 'Holiday hotels', 'Small hotel groups (2–10 properties)', 'DACH, Bulgaria & the Balkans'].map(tag => (
+              {t.hero.tags.map(tag => (
                 <span key={tag} className="flex items-center gap-1.5">
                   <svg className="w-3.5 h-3.5 text-gold-400/60" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -303,7 +166,7 @@ export default function HotelAIReadinessCheck() {
                 to="/contact"
                 className="inline-flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-900 font-bold px-8 py-4 rounded-xl transition-colors duration-200 text-base shadow-lg shadow-gold-400/20"
               >
-                Request a confidential conversation
+                {t.hero.ctaPrimary}
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -312,7 +175,7 @@ export default function HotelAIReadinessCheck() {
                 href="#scope"
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-xl border border-white/20 hover:border-white/30 transition-colors duration-200 text-base backdrop-blur-sm"
               >
-                See what's included
+                {t.hero.ctaSecondary}
               </a>
             </div>
           </div>
@@ -324,22 +187,15 @@ export default function HotelAIReadinessCheck() {
       <section className="section-light">
         <div className="container-main">
           <div className="max-w-3xl mx-auto">
-            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">The Status Quo</p>
+            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{t.problem.eyebrow}</p>
             <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-5 leading-tight">
-              Most hotels are already using AI — but very few are managing it.
+              {t.problem.title}
             </h2>
             <p className="text-slate-600 leading-relaxed mb-8 text-lg">
-              Staff are testing ChatGPT. PMS and revenue systems are gaining AI features. Guest communication is being automated. Reviews are analysed with AI assistance. Yet in most independent hotels, clear rules, accountability, documentation and a realistic overview of risks and benefits are missing.
+              {t.problem.intro}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                { icon: '⚠️', text: 'AI use without internal policies or guidelines' },
-                { icon: '🔒', text: 'Uncertainty around GDPR and EU AI Act obligations' },
-                { icon: '🗂️', text: 'Tool fragmentation across PMS, channel manager, revenue, reviews and communication' },
-                { icon: '📉', text: 'Operational bottlenecks caused by staffing and process gaps' },
-                { icon: '🔍', text: 'No clear view of actual automation potential' },
-                { icon: '❓', text: 'No structured prioritisation for technology investments' },
-              ].map(({ icon, text }) => (
+              {t.problem.items.map(({ icon, text }) => (
                 <div key={text} className="flex items-start gap-3 bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
                   <span className="text-lg shrink-0 mt-0.5">{icon}</span>
                   <span className="text-slate-700 text-sm leading-relaxed">{text}</span>
@@ -355,24 +211,19 @@ export default function HotelAIReadinessCheck() {
         <div className="container-main">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">The Check</p>
+              <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{t.solution.eyebrow}</p>
               <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-5 leading-tight">
-                Structure for your AI introduction — not another abstract report.
+                {t.solution.title}
               </h2>
               <p className="text-slate-600 leading-relaxed mb-5">
-                Peak Care AI Consulting analyses your current system landscape, AI usage, core hotel processes and potential compliance risks. The result is not a theoretical assessment, but a concrete management report: scores, quick wins and a 90-day action plan.
+                {t.solution.p1}
               </p>
               <p className="text-slate-600 leading-relaxed">
-                Designed for hotel operators who run without a dedicated AI, IT or compliance department — and who need practical guidance, not generic consulting.
+                {t.solution.p2}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              {[
-                { label: 'AI Compliance Risk Score', color: 'border-amber-400 bg-amber-50', text: 'GDPR · EU AI Act · Transparency' },
-                { label: 'Operational Efficiency Score', color: 'border-blue-400 bg-blue-50', text: 'Housekeeping · Front Office · Maintenance' },
-                { label: 'Automation Potential Score', color: 'border-emerald-400 bg-emerald-50', text: 'Quick wins · Realistic priorities' },
-                { label: '90-Day Roadmap', color: 'border-gold-400 bg-gold-400/10', text: 'Steps · Owners · Timeline' },
-              ].map(({ label, color, text }) => (
+              {t.solution.scores.map(({ label, color, text }) => (
                 <div key={label} className={`rounded-xl p-5 border-l-4 ${color} shadow-sm`}>
                   <div className="font-bold text-navy-900 text-sm mb-1.5">{label}</div>
                   <div className="text-slate-500 text-xs leading-relaxed">{text}</div>
@@ -387,12 +238,14 @@ export default function HotelAIReadinessCheck() {
       <section id="scope" className="section-light">
         <div className="container-main">
           <div className="text-center mb-12">
-            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">Scope of the Check</p>
-            <h2 className="section-heading">What you receive.</h2>
-            <p className="section-subheading">Six structured output components — each designed for independent hotel operations without specialist in-house expertise.</p>
+            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{t.deliverables.eyebrow}</p>
+            <h2 className="section-heading">{t.deliverables.title}</h2>
+            <p className="section-subheading">{t.deliverables.subtitle}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {DELIVERABLES.map(({ number, Icon, title, text }) => (
+            {t.deliverables.items.map(({ number, title, text }, idx) => {
+              const Icon = DELIVERABLE_ICONS[idx]
+              return (
               <div key={number} className="card p-6 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
@@ -405,7 +258,8 @@ export default function HotelAIReadinessCheck() {
                   <p className="text-slate-500 text-sm leading-relaxed">{text}</p>
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </section>
@@ -414,15 +268,15 @@ export default function HotelAIReadinessCheck() {
       <section className="section-dark">
         <div className="container-main">
           <div className="text-center mb-12">
-            <p className="text-gold-400 font-semibold text-sm uppercase tracking-widest mb-3">Process</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">How the check works.</h2>
-            <p className="text-white/55 text-lg max-w-2xl mx-auto">Five clear steps — from the initial conversation to the results presentation.</p>
+            <p className="text-gold-400 font-semibold text-sm uppercase tracking-widest mb-3">{t.process.eyebrow}</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{t.process.title}</h2>
+            <p className="text-white/55 text-lg max-w-2xl mx-auto">{t.process.subtitle}</p>
           </div>
           <div className="max-w-3xl mx-auto space-y-0">
-            {PROCESS.map(({ step, title, duration, text }, i) => (
+            {t.process.steps.map(({ step, title, duration, text }, i) => (
               <div key={step} className="relative flex gap-6 items-start pb-8 last:pb-0">
                 {/* Line connector */}
-                {i < PROCESS.length - 1 && (
+                {i < t.process.steps.length - 1 && (
                   <div className="absolute left-5 top-12 w-0.5 h-full bg-white/10" />
                 )}
                 <div className="w-10 h-10 rounded-full bg-gold-400 text-navy-900 font-bold text-sm flex items-center justify-center shrink-0 z-10">
@@ -445,7 +299,7 @@ export default function HotelAIReadinessCheck() {
               to="/contact"
               className="inline-flex items-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-900 font-bold px-8 py-4 rounded-xl transition-colors text-base shadow-lg shadow-gold-400/20"
             >
-              Request a confidential conversation
+              {t.process.cta}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
@@ -459,23 +313,16 @@ export default function HotelAIReadinessCheck() {
         <div className="container-main">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">For Which Hotels</p>
+              <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{t.target.eyebrow}</p>
               <h2 className="text-3xl font-bold text-navy-900 mb-5 leading-tight">
-                The check is built for hotels without a specialist in-house team.
+                {t.target.title}
               </h2>
               <p className="text-slate-600 leading-relaxed mb-6">
-                The Hotel Operations & AI Assessment is particularly suited to hotels that want to introduce or improve AI usage — but do not have a dedicated AI, IT or compliance function in-house.
+                {t.target.intro}
               </p>
               <div className="space-y-2.5">
-                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">A good fit for:</div>
-                {[
-                  'Single properties with 30–150 rooms',
-                  'Boutique hotels',
-                  'Business hotels',
-                  'Holiday hotels',
-                  'Family-run hotels',
-                  'Small hotel groups with 2–10 properties',
-                ].map(item => (
+                <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">{t.target.fitLabel}</div>
+                {t.target.fitItems.map(item => (
                   <div key={item} className="flex items-center gap-2.5">
                     <svg className="w-4 h-4 text-emerald-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -489,13 +336,9 @@ export default function HotelAIReadinessCheck() {
             <div>
               <div className="bg-slate-50 rounded-2xl p-7 border border-slate-100 h-full flex flex-col justify-between">
                 <div>
-                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Less suited for:</div>
+                  <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">{t.target.lessLabel}</div>
                   <div className="space-y-2.5 mb-8">
-                    {[
-                      'Very small guesthouses with no digital systems',
-                      'Large hotel chains with dedicated IT and legal departments',
-                      'Businesses with no current need for digitalisation',
-                    ].map(item => (
+                    {t.target.lessItems.map(item => (
                       <div key={item} className="flex items-center gap-2.5">
                         <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -507,12 +350,12 @@ export default function HotelAIReadinessCheck() {
                 </div>
 
                 <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-                  <div className="text-xs font-bold text-gold-600 uppercase tracking-widest mb-2">Not sure if this applies to you?</div>
+                  <div className="text-xs font-bold text-gold-600 uppercase tracking-widest mb-2">{t.target.unsureLabel}</div>
                   <p className="text-slate-600 text-sm leading-relaxed mb-4">
-                    An initial 30-minute conversation is enough to determine whether the check is the right starting point for your hotel.
+                    {t.target.unsureText}
                   </p>
                   <Link to="/contact" className="btn-primary text-sm px-5 py-2.5 inline-block">
-                    Request a confidential conversation →
+                    {t.target.unsureCta}
                   </Link>
                 </div>
               </div>
@@ -525,29 +368,29 @@ export default function HotelAIReadinessCheck() {
       <section className="section-light">
         <div className="container-main">
           <div className="max-w-3xl">
-            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">Why Now</p>
+            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{t.whyNow.eyebrow}</p>
             <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-5 leading-tight">
-              AI is already in your hotel — the question is whether you're managing it.
+              {t.whyNow.title}
             </h2>
             <p className="text-slate-600 leading-relaxed mb-6 text-lg">
-              AI is entering PMS, revenue management, guest communication, marketing, review analysis and internal processes. At the same time, data protection requirements, EU AI Act obligations, staff training needs and tool governance are creating new demands.
+              {t.whyNow.p1}
             </p>
             <p className="text-slate-600 leading-relaxed">
-              Hotels that create structure now avoid operating blind, reduce compliance risks and use AI more purposefully. Those that wait are managing the consequences of unstructured AI adoption — without knowing it.
+              {t.whyNow.p2}
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-10">
             <div className="bg-white rounded-xl p-5 border-l-4 border-amber-400 shadow-sm">
-              <div className="font-bold text-navy-900 mb-2 text-sm">AI literacy — EU AI Act Article 4</div>
-              <p className="text-slate-500 text-sm leading-relaxed">Article 4 requires providers and deployers of AI systems to take measures to support the development of AI literacy among their staff and other persons using AI systems on their behalf, taking account of their experience and the context of use. Documenting these measures is recommended.</p>
+              <div className="font-bold text-navy-900 mb-2 text-sm">{t.whyNow.literacyTitle}</div>
+              <p className="text-slate-500 text-sm leading-relaxed">{t.whyNow.literacyText}</p>
             </div>
             <div className="bg-white rounded-xl p-5 border-l-4 border-red-400 shadow-sm">
-              <div className="font-bold text-navy-900 mb-2 text-sm">GDPR Exposure Today</div>
-              <p className="text-slate-500 text-sm leading-relaxed">Processing guest or employee data with external AI tools without a documented legal basis can be a GDPR violation.</p>
+              <div className="font-bold text-navy-900 mb-2 text-sm">{t.whyNow.gdprTitle}</div>
+              <p className="text-slate-500 text-sm leading-relaxed">{t.whyNow.gdprText}</p>
             </div>
             <div className="bg-white rounded-xl p-5 border-l-4 border-emerald-400 shadow-sm">
-              <div className="font-bold text-navy-900 mb-2 text-sm">Operational Efficiency</div>
-              <p className="text-slate-500 text-sm leading-relaxed">Staff shortages, process gaps and rising guest expectations make structured AI use a competitive advantage — not a luxury.</p>
+              <div className="font-bold text-navy-900 mb-2 text-sm">{t.whyNow.efficiencyTitle}</div>
+              <p className="text-slate-500 text-sm leading-relaxed">{t.whyNow.efficiencyText}</p>
             </div>
           </div>
         </div>
@@ -558,19 +401,12 @@ export default function HotelAIReadinessCheck() {
         <div className="container-main">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-center">
             <div className="lg:col-span-3">
-              <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">What You Gain</p>
+              <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{t.results.eyebrow}</p>
               <h2 className="text-3xl md:text-4xl font-bold text-navy-900 mb-5 leading-tight">
-                After the check, you know exactly what to do.
+                {t.results.title}
               </h2>
               <div className="space-y-3">
-                {[
-                  'Which AI applications are genuinely useful for your hotel',
-                  'Which compliance risks need short-term attention',
-                  'Which processes are first candidates for automation',
-                  'Which tools your operation actually needs',
-                  'Which internal rules your team requires',
-                  'Which measures have priority in the next 90 days',
-                ].map(item => (
+                {t.results.items.map(item => (
                   <div key={item} className="flex items-start gap-3">
                     <div className="w-5 h-5 rounded-full bg-gold-400 flex items-center justify-center shrink-0 mt-0.5">
                       <svg className="w-3 h-3 text-navy-900" fill="currentColor" viewBox="0 0 20 20">
@@ -589,10 +425,10 @@ export default function HotelAIReadinessCheck() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
                   </svg>
                 </div>
-                <div className="text-white/50 text-xs uppercase tracking-widest font-semibold mb-1">Management Report</div>
-                <div className="text-white font-bold text-xl mb-4">Clear answers.<br />Concrete actions.</div>
+                <div className="text-white/50 text-xs uppercase tracking-widest font-semibold mb-1">{t.results.reportLabel}</div>
+                <div className="text-white font-bold text-xl mb-4">{t.results.reportTitleLine1}<br />{t.results.reportTitleLine2}</div>
                 <p className="text-white/50 text-sm leading-relaxed">
-                  Not a slide deck full of recommendations. A structured report with scores, priorities and a 90-day plan designed for hotel management — not for AI specialists.
+                  {t.results.reportText}
                 </p>
               </div>
             </div>
@@ -608,23 +444,23 @@ export default function HotelAIReadinessCheck() {
               <div className="bg-navy-900 px-8 py-6">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="inline-flex items-center gap-1.5 bg-gold-400/15 text-gold-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">
-                    Pilot Offer
+                    {t.pilot.badge}
                   </span>
                 </div>
-                <h2 className="text-2xl font-bold text-white">Hotel Operations & AI Assessment<br /><span className="text-gold-400">for selected pilot hotels.</span></h2>
+                <h2 className="text-2xl font-bold text-white">{t.pilot.titleLine1}<br /><span className="text-gold-400">{t.pilot.titleHighlight}</span></h2>
               </div>
               <div className="px-8 py-7">
                 <p className="text-slate-600 leading-relaxed mb-6">
-                  For the initial validation phase, Peak Care AI Consulting offers the Hotel Operations & AI Assessment to a limited number of independent hotels at a reduced pilot price.
+                  {t.pilot.intro}
                 </p>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-6 mb-6">
                   <div>
-                    <div className="text-slate-400 text-xs uppercase tracking-wide font-semibold mb-1">Pilot pricing</div>
-                    <div className="text-3xl font-bold text-navy-900">On request</div>
+                    <div className="text-slate-400 text-xs uppercase tracking-wide font-semibold mb-1">{t.pilot.pricingLabel}</div>
+                    <div className="text-3xl font-bold text-navy-900">{t.pilot.pricingValue}</div>
                   </div>
                   <div className="h-px sm:h-12 sm:w-px bg-slate-200" />
                   <div className="text-slate-500 text-sm leading-relaxed">
-                    Final scope depends on hotel size, number of properties and complexity of system landscape. Clarified in the initial conversation.
+                    {t.pilot.scopeNote}
                   </div>
                 </div>
                 <div className="flex flex-col sm:flex-row gap-4">
@@ -632,13 +468,13 @@ export default function HotelAIReadinessCheck() {
                     to="/contact"
                     className="inline-flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-900 font-bold px-8 py-4 rounded-xl transition-colors text-base shadow-md shadow-gold-400/20"
                   >
-                    Request a Pilot Spot
+                    {t.pilot.ctaPrimary}
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
                   </Link>
                   <Link to="/contact" className="btn-secondary inline-flex items-center justify-center text-base px-8 py-4">
-                    Ask a question →
+                    {t.pilot.ctaSecondary}
                   </Link>
                 </div>
               </div>
@@ -651,11 +487,11 @@ export default function HotelAIReadinessCheck() {
       <section className="section-white">
         <div className="container-main">
           <div className="text-center mb-12">
-            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">FAQ</p>
-            <h2 className="section-heading">Common questions.</h2>
+            <p className="text-gold-500 font-semibold text-sm uppercase tracking-widest mb-3">{t.faq.eyebrow}</p>
+            <h2 className="section-heading">{t.faq.title}</h2>
           </div>
           <div className="max-w-3xl mx-auto divide-y divide-slate-200">
-            {FAQS.map((item) => (
+            {t.faq.items.map((item) => (
               <FaqItem key={item.q} q={item.q} a={item.a} />
             ))}
           </div>
@@ -675,20 +511,20 @@ export default function HotelAIReadinessCheck() {
         }}
       >
         <div className="container-main text-center relative">
-          <p className="text-gold-400 font-semibold text-sm uppercase tracking-widest mb-4">Get Started</p>
+          <p className="text-gold-400 font-semibold text-sm uppercase tracking-widest mb-4">{t.finalCta.eyebrow}</p>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
-            Make your hotel AI-ready —<br />
-            <span className="text-gold-400">with structure, not guesswork.</span>
+            {t.finalCta.titleLine1}<br />
+            <span className="text-gold-400">{t.finalCta.titleHighlight}</span>
           </h2>
           <p className="text-white/55 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
-            One confidential conversation is enough to determine whether the Hotel Operations & AI Assessment is the right starting point for your house.
+            {t.finalCta.text}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
               to="/contact"
               className="inline-flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-900 font-bold px-10 py-4 rounded-xl transition-colors text-base shadow-lg shadow-gold-400/20"
             >
-              Request a confidential conversation
+              {t.finalCta.ctaPrimary}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
@@ -697,7 +533,7 @@ export default function HotelAIReadinessCheck() {
               to="/assessment"
               className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-xl border border-white/20 transition-colors text-base"
             >
-              Take the 5-min self-assessment →
+              {t.finalCta.ctaSecondary}
             </Link>
           </div>
         </div>

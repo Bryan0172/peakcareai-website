@@ -204,7 +204,8 @@
         if(!stored){el.classList.add('pcai-show');}else{el.classList.remove('pcai-show');} // 01.11.2026: Prerender schreibt pcai-show fest ins HTML
         // Sprache folgt <html lang> (SEO.jsx setzt es, auch beim Sprachwechsel); Texte DE/EN (01.11.2026, PKAI-01)
         var L={de:{t:'Wir verwenden Cookies für anonyme Statistik (Google Analytics), um unsere Website zu verbessern — nur mit Ihrer Einwilligung. Notwendige Funktionen bleiben davon unberührt. Mehr in unserer ',l:'Datenschutzerklärung',n:'Ablehnen',o:'Akzeptieren',a:'Cookie-Einwilligung'},
-               en:{t:'We use cookies for anonymous statistics (Google Analytics) to improve our website — only with your consent. Essential functions are unaffected. More in our ',l:'Privacy Policy',n:'Decline',o:'Accept',a:'Cookie consent'}};
+               en:{t:'We use cookies for anonymous statistics (Google Analytics) to improve our website — only with your consent. Essential functions are unaffected. More in our ',l:'Privacy Policy',n:'Decline',o:'Accept',a:'Cookie consent'},
+               bg:{t:'Използваме бисквитки за анонимна статистика (Google Analytics), за да подобряваме уебсайта си, само с ваше съгласие. Необходимите функции не се засягат. Повече в нашата ',l:'Политика за поверителност',n:'Отказвам',o:'Приемам',a:'Съгласие за бисквитки'}};
         function applyLang(){
           var k=(document.documentElement.getAttribute('lang')||'en').slice(0,2); var c=L[k]||L.en;
           var tx=document.getElementById('pcai-text'); if(!tx)return;

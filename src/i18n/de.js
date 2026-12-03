@@ -1,3 +1,4 @@
+import { offers as P1_OFFERS, topic as P1_TOPIC } from './p1_texte'
 const de = {
   lang: 'de',
   privacy_term: 'DSGVO',
@@ -6,8 +7,8 @@ const de = {
     services: 'Leistungsbereiche',
     hospitality: 'Hotellerie-Fokus',
     corporateAI: 'Corporate AI',
-    webinar: 'Executive Briefing (EN)',
-    readinessCheck: 'Hotel AI Assessment (EN)',
+    webinar: 'Executive Briefing',
+    readinessCheck: 'KI-Check für Hotels',
     about: 'Über uns',
     contact: 'Kontakt',
     cta: 'Vertrauliches Gespräch',
@@ -18,12 +19,13 @@ const de = {
     sections: { services: 'Leistungsbereiche', focus: 'Fokus', legal: 'Rechtliches' },
     links: {
       services: [
-        { label: 'Hotel Operations & AI Assessment (EN)', to: '/hotel-ai-readiness-check' },
-        { label: 'KI-Angebotsassistent (EN)', to: '/ai-offer-assistant-hotels' },
-        { label: 'Guest Communication & AI Concierge', to: '/services#guest-communication' },
-        { label: 'Internal Workflow Automation', to: '/services#workflow-automation' },
-        { label: 'AI Governance for Hotels', to: '/services#governance' },
-        { label: 'Team KI-Kompetenz & Adoption', to: '/services#team-enablement' },
+        { label: 'Analyse von Hotelbetrieb und KI', to: '/hotel-ai-readiness-check' },
+        { label: 'KI-Angebotsassistent', to: '/ai-offer-assistant-hotels' },
+        { label: 'Gästekommunikation und KI-Concierge', to: '/services#guest-communication' },
+        { label: 'Automatisierung interner Abläufe', to: '/services#workflow-automation' },
+        { label: 'KI-Regeln und Verantwortung im Hotel', to: '/services#governance' },
+        { label: 'KI-Kompetenz und Einführung im Team', to: '/services#team-enablement' },
+        { label: 'Robotik im Hotel', to: '/services#robotics' },
       ],
       focus: [
         { label: 'Fachbeiträge', to: '/blog' },
@@ -39,7 +41,7 @@ const de = {
     },
     cookie_settings: 'Cookie-Einstellungen',
     copyright: 'Peak Care AI. Alle Rechte vorbehalten.',
-    legal_entity: 'Betrieben durch Peak Care EDPK, Bulgarien.',
+    legal_entity: 'Betrieben durch „PEAK CARE“ EDPK, Bulgarien.',
   },
 
   home: {
@@ -82,15 +84,15 @@ const de = {
       badge: 'KI Governance',
       badge_sub: 'Praktisch · Proportional · Für den Hotelbetrieb',
       h2: 'Governance ist nicht der Ausgangspunkt. Ihr Betrieb ist es.',
-      body: 'Governance wird operativ relevant, sobald KI Gästedaten, Mitarbeiter-Workflows, Kommunikationsstandards oder Entscheidungen berührt, die Ihre Gäste und Ihr Team betreffen. Wir bauen die praktische Schicht, die KI-Nutzung in Ihrem Haus klar, sicher und steuerbar macht — ohne Bürokratie, ohne Ihren Betrieb zu verlangsamen. EU-KI-Verordnung und DSGVO sind Teil dieses Fundaments.',
+      body: 'Governance wird operativ relevant, sobald KI Gästedaten, Mitarbeiter-Workflows, Kommunikationsstandards oder Entscheidungen berührt, die Ihre Gäste und Ihr Team betreffen. Wir bauen die praktische Schicht, die KI-Nutzung in Ihrem Haus klar, sicher und steuerbar macht — ohne Bürokratie, ohne Ihren Betrieb zu verlangsamen. EU AI Act (KI-Verordnung) und DSGVO sind Teil dieses Fundaments.',
       cards: [
         { label: 'Was es umfasst', text: 'Überall dort, wo KI Gästedaten, Mitarbeiter-Workflows oder gästenahe Kommunikation in Ihrem Haus berührt' },
         { label: 'Wie es aussieht', text: 'Ein dokumentiertes KI-Inventar, eine klare Nutzungsrichtlinie und definierte Verantwortlichkeiten — keine Bürokratie' },
         { label: 'Was es schützt', text: 'Ihre Gäste, Ihr Team, Ihre Marke und die operative Kontrolle über KI in Ihrem Haus' },
       ],
       gdpr_note: 'DSGVO-Hinweis:',
-      gdpr_text: 'Die Verarbeitung von Gästedaten mit externen KI-Tools ohne dokumentierte Rechtsgrundlage bleibt eine DSGVO-Frage — unabhängig vom EU-KI-Act-Zeitplan. Governance adressiert beides.',
-      deadline_label: 'EU-KI-Verordnung in Kraft',
+      gdpr_text: 'Die Verarbeitung von Gästedaten mit externen KI-Tools ohne dokumentierte Rechtsgrundlage bleibt eine DSGVO-Frage — unabhängig vom Zeitplan des EU AI Act. Governance adressiert beides.',
+      deadline_label: 'EU AI Act in Kraft',
       cta: 'Hotel Operations & AI Assessment',
     },
 
@@ -104,7 +106,7 @@ const de = {
       risks: [
         { icon: '🔍', title: 'Keine Transparenz', text: 'Das Management weiß nicht, welche KI-Tools genutzt werden oder welche Daten verarbeitet werden.' },
         { icon: '🔒', title: 'Gästedaten gefährdet', text: 'Namen, Präferenzen und Korrespondenz von Gästen werden möglicherweise ohne Rechtsgrundlage von externen KI-Systemen verarbeitet.' },
-        { icon: '⚖️', title: 'Rechtliche Haftung', text: 'Das Hotel trägt die DSGVO- und EU-KI-Verordnungs-Verantwortung für jede KI-Nutzung durch Mitarbeitende — auch für nicht autorisierte.' },
+        { icon: '⚖️', title: 'Rechtliche Haftung', text: 'Das Hotel trägt die Verantwortung nach DSGVO und EU AI Act für jede KI-Nutzung durch Mitarbeitende — auch für nicht autorisierte.' },
         { icon: '🏨', title: 'Markeninkonsistenz', text: 'Nicht geprüfte KI-generierte Gästekommunikation kann Servicequalität und Markenstandards beschädigen.' },
       ],
     },
@@ -112,7 +114,7 @@ const de = {
     why_now: {
       label: 'Schritt 2: Was wir prüfen & fixen',
       h2: 'Fünf konkrete Dinge, kein Strategie-Deck.',
-      sub: 'Ein kostenloser Check zeigt genau, wo Ihr Hotel bei jedem dieser Punkte steht — dann fixen wir, was fehlt.',
+      sub: 'Im kostenlosen 30-Minuten-Gespräch sehen wir gemeinsam, wo Ihr Hotel bei jedem dieser Punkte steht. Was fehlt, setzen wir auf Wunsch um.',
       items: [
         { icon: '🧩', title: 'Strukturierte Daten / Schema', text: 'Das maschinenlesbare Markup, mit dem KI Ihr Hotel überhaupt versteht — die meisten unabhängigen Websites haben keins.' },
         { icon: '❓', title: 'FAQ-Inhalte', text: 'KI-Antwortmaschinen stützen sich auf klare Frage-Antwort-Paare. Wir ergänzen die Fragen, die Gäste wirklich stellen.' },
@@ -128,11 +130,11 @@ const de = {
       sub: 'Leistungsbereiche, entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien.',
       cta: 'Alle Leistungsbereiche ansehen →',
       items: [
-        { title: 'A. Hotel Operations & AI Assessment', text: 'Analyse von operativen Engpässen, bestehenden Tools, Gästeprozessen, Teamkommunikation und KI-Potenzial — der strukturierte Einstieg.' },
-        { title: 'B. Guest Communication & AI Concierge', text: 'Praktische KI-Unterstützung für wiederkehrende Gästeanfragen, Empfehlungen, Upselling und mehrsprachige Kommunikation — ohne Verlust Ihrer Service-Tonalität.' },
-        { title: 'C. Internal Workflow Automation', text: 'Automatisierung interner Abläufe, SOPs, Dokumentation, Follow-ups, Reviews und Teamprozesse — dort, wo der operative Druck wirklich sitzt.' },
-        { title: 'D. AI Governance for Hotels', text: 'KI-Inventar, Shadow-AI-Policy, Datenschutz, EU-KI-Act-Orientierung und sichere Einführung — die Schutzschicht für alles darüber.' },
-        { title: 'E. Team KI-Kompetenz & Adoption', text: 'KI-Kompetenz, praxisnahe Schulung und strukturierte Adoption in jeder Abteilung — damit Ihr Team die Tools sicher und korrekt nutzt, nicht nur gelegentlich.' },
+        { title: 'A. Analyse von Hotelbetrieb und KI', text: 'Analyse von operativen Engpässen, bestehenden Tools, Gästeprozessen, Teamkommunikation und KI-Potenzial — der strukturierte Einstieg.' },
+        { title: 'B. Gästekommunikation und KI-Concierge', text: 'Praktische KI-Unterstützung für wiederkehrende Gästeanfragen, Empfehlungen, Upselling und mehrsprachige Kommunikation — ohne Verlust Ihrer Service-Tonalität.' },
+        { title: 'C. Automatisierung interner Abläufe', text: 'Automatisierung interner Abläufe, SOPs, Dokumentation, Follow-ups, Reviews und Teamprozesse — dort, wo der operative Druck wirklich sitzt.' },
+        { title: 'D. KI-Regeln und Verantwortung im Hotel', text: 'KI-Inventar, Shadow-AI-Policy, Datenschutz, Orientierung am EU AI Act und sichere Einführung — die Schutzschicht für alles darüber.' },
+        { title: 'E. KI-Kompetenz und Einführung im Team', text: 'KI-Kompetenz, praxisnahe Schulung und strukturierte Adoption in jeder Abteilung — damit Ihr Team die Tools sicher und korrekt nutzt, nicht nur gelegentlich.' },
       ],
     },
 
@@ -143,8 +145,8 @@ const de = {
       cta: 'Hotellerie-Fokus erkunden →',
       items: [
         { area: 'Gästereise & Service', examples: 'KI-gestützte Kommunikation, Personalisierungsunterstützung, Anfragenbearbeitung' },
-        { area: 'Operations & Housekeeping', examples: 'SOP-Unterstützung, Dienstplanung, Qualitätsdokumentation' },
-        { area: 'Technik & Wartung', examples: 'Störungsdokumentation, Lieferantenkorrespondenz, Wartungsabläufe' },
+        { area: 'Operations & Housekeeping', examples: 'SOP-Unterstützung, Dienstplanung, Qualitätsdokumentation, robotergestützte Bodenreinigung und Lieferung' },
+        { area: 'Technik & Wartung', examples: 'Störungsdokumentation, Lieferantenkorrespondenz, Wartungsabläufe, Anlagenüberwachung per Sensorik oder Roboter, wo es sich lohnt' },
         { area: 'Sales, Marketing & Revenue', examples: 'Content-Erstellung, Reporting-Automatisierung, Nachfrageanalyse' },
         { area: 'Schulung & Wissensmanagement', examples: 'Onboarding-Materialien, KI-gestützte SOPs, Wissensdatenbanken' },
         { area: 'Management & Reporting', examples: 'Briefing-Vorbereitung, Performance-Zusammenfassungen, Management-Kommunikation' },
@@ -188,10 +190,10 @@ const de = {
 
   services: {
     meta_title: 'Hotel-KI-Leistungen — Direktbuchungen, Automatisierung & Gäste-Kommunikation | Peak Care AI Consulting',
-    meta_desc: 'Acht Leistungsbereiche für unabhängige Hotels, kleine Hotelgruppen und Hospitality-Betreiber, von Operations & AI Assessment, Gästekommunikation, Workflow-Automatisierung, AI Governance und Team Enablement bis zur KI-Sichtbarkeit.',
+    meta_desc: 'Neun Leistungsbereiche für unabhängige Hotels, kleine Hotelgruppen und Hospitality-Betreiber, von Operations & AI Assessment, Gästekommunikation, Workflow-Automatisierung, AI Governance und Team Enablement bis zur KI-Sichtbarkeit.',
     hero_label: 'Leistungsbereiche',
     hero_h1: 'Wie wir mit Hotels arbeiten.',
-    hero_sub: 'Acht Leistungsbereiche — entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien. Die meisten Mandate beginnen mit A und wählen aus B–H je nach Druckpunkt.',
+    hero_sub: 'Neun Leistungsbereiche — entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien. Die meisten Mandate beginnen mit A und wählen aus B–I je nach Druckpunkt.',
     process: {
       label: 'Ablauf',
       h2: 'Drei Schritte. Ohne Mehraufwand.',
@@ -203,7 +205,7 @@ const de = {
     },
     deliverables_heading: 'Was Sie erhalten',
     suited_label: 'Geeignet für',
-    offer_more_link: 'Mehr zum KI-Angebotsassistenten (EN) →',
+    offer_more_link: 'Mehr zum KI-Angebotsassistenten →',
     cta_h2: 'Unsicher, wo Sie anfangen sollen?',
     cta_sub: 'Ein vertrauliches 30-Minuten-Gespräch klärt meist, welcher Leistungsbereich der richtige Einstieg für Ihr Haus ist.',
     cta: 'Vertrauliches Gespräch anfragen',
@@ -211,7 +213,7 @@ const de = {
       {
         id: 'operations-assessment',
         number: '01',
-        title: 'A. Hotel Operations & AI Assessment',
+        title: 'A. Analyse von Hotelbetrieb und KI',
         subtitle: 'Der strukturierte Einstieg in jede KI-Arbeit',
         description: 'Die meisten KI-Gespräche beginnen mit Tools. Wir beginnen mit Ihrem Betrieb. Wir kartieren, wo Druck sitzt — Front Office, Housekeeping, Gästekommunikation, Revenue — und identifizieren bestehende Tools, vorhandene KI-Exposition und realistisches KI-Potenzial. Jeder spätere Schritt baut darauf auf.',
         deliverables: [
@@ -226,7 +228,7 @@ const de = {
       {
         id: 'guest-communication',
         number: '02',
-        title: 'B. Guest Communication & AI Concierge',
+        title: 'B. Gästekommunikation und KI-Concierge',
         subtitle: 'Praktische KI-Unterstützung für die wiederkehrenden Gespräche',
         description: 'Die meisten Gästeanfragen wiederholen sich — Restaurantempfehlungen, Transferanfragen, Check-in-Klärungen, Mehrsprachigkeit. KI kann die Last tragen, ohne Ihre Service-Tonalität zu verlieren. Wir entwerfen Unterstützung, die in Ihren Kanälen funktioniert (E-Mail, WhatsApp, vor Ort) und Ihre Markenstimme respektiert.',
         deliverables: [
@@ -241,7 +243,7 @@ const de = {
       {
         id: 'workflow-automation',
         number: '03',
-        title: 'C. Internal Workflow Automation',
+        title: 'C. Automatisierung interner Abläufe',
         subtitle: 'Dort, wo der operative Druck wirklich sitzt',
         description: 'SOPs, deren Aktualisierung zu lange dauert. Reviews, die sich stapeln. Follow-ups, die durchrutschen. Dokumentation, die niemand besitzt. Wir automatisieren interne Abläufe, die Zeit kosten ohne Mehrwert zu schaffen — damit Ihr Team diese Zeit für Gäste hat.',
         deliverables: [
@@ -256,14 +258,14 @@ const de = {
       {
         id: 'governance',
         number: '04',
-        title: 'D. AI Governance for Hotels',
+        title: 'D. KI-Regeln und Verantwortung im Hotel',
         subtitle: 'Die Schutzschicht für alles darüber',
         description: 'Governance wird relevant, sobald KI Gästedaten, Mitarbeiter-Workflows oder Kommunikationsstandards berührt. Wir bauen die praktische Schicht, die KI-Nutzung sicher und verteidigbar macht — ohne Ihren Betrieb zu verlangsamen.',
         deliverables: [
           'KI-Inventar: welche Tools werden von wem mit welchen Daten genutzt',
           'Shadow-KI-Policy, die Ihre Mitarbeitenden tatsächlich befolgen',
           'Datenklassifizierung: was mit KI geteilt werden darf, was nicht',
-          'EU-KI-Act-Orientierung und Dokumentation',
+          'Orientierung am EU AI Act (KI-Verordnung) und Dokumentation',
           'Freigabe- und Prüfprozess für neue Tools',
         ],
         suited: 'Eigentümer, GMs, COOs, Hotelgruppen mit Multi-Property-Exposition',
@@ -271,8 +273,8 @@ const de = {
       {
         id: 'team-enablement',
         number: '05',
-        title: 'E. Team KI-Kompetenz & Adoption',
-        subtitle: 'Damit Ihr Team mit KI arbeitet — nicht um sie herum.',
+        title: 'E. KI-Kompetenz und Einführung im Team',
+        subtitle: 'Damit Ihr Team mit KI arbeitet, nicht um sie herum.',
         description: 'KI-Adoption ohne echte Kompetenz erzeugt Shadow-KI, Umgehungslösungen und inkonsistente Nutzung. Wir bauen das Verständnis und die Sicherheit Ihres Teams entlang der Workflows auf — Abteilung für Abteilung, Funktion für Funktion — damit strukturierte KI-Nutzung Teil des normalen Betriebs wird, keine zusätzliche Schicht.',
         deliverables: [
           'Abteilungsspezifische Schulung: Front Office, Housekeeping, Sales, Finance, Technik',
@@ -301,22 +303,22 @@ const de = {
       {
         id: 'ai-call-intake-assistant',
         number: '07',
-        title: 'G. KI-Intake-Assistent für Hotelanfragen',
-        subtitle: 'Strukturierte Erfassung von Gästeanfragen und Servicewünschen',
-        description: 'Die Erstbearbeitung von Anrufen, Anfragen und Servicewünschen ist im Hotelbetrieb oft inkonsistent und zeitintensiv. Der KI-Intake-Assistent ist ein strukturierter Intake-Workflow, der Teams hilft, eingehende Anfragen zuverlässiger zu erfassen, zu priorisieren und weiterzuleiten — mit vollständigem Kontext. Er ist darauf ausgelegt, Mitarbeitende zu unterstützen, nicht zu ersetzen. Reaktionszeit sinkt, Konsistenz steigt, menschliches Urteil bleibt im Prozess.',
+        title: 'G. KI-Telefonassistent und Anfrageerfassung',
+        subtitle: 'Auf Ihr Hotel eingerichtet und laufend betreut',
+        description: 'Wir richten Ihren KI-Telefonassistenten auf Ihr Hotel ein und betreuen ihn laufend. Ist die Rezeption besetzt oder nimmt niemand ab, nimmt er den Anruf an, erfasst Anliegen, Name und Rückrufnummer und übergibt eine Zusammenfassung an Ihr Team. Anfragen und Servicewünsche werden einheitlich erfasst und landen mit vollem Kontext beim richtigen Ansprechpartner. Buchungen, Preise und Verfügbarkeit bestätigt immer Ihr Team; der Assistent sagt keine Buchung automatisch zu.',
         deliverables: [
-          'Erfassung wiederkehrender Anfrage- und Intake-Szenarien im Hotel',
-          'Strukturierte Intake-Templates und Routing-Logik für Front Office, F&B, Housekeeping und Technik',
-          'KI-gestützte Antwort-Entwürfe für gängige Anfragetypen',
-          'Eskalations- und Übergabeleitlinien für komplexe oder sensible Fälle',
-          'Praxisnahe Team-Einweisung und Adoptions-Unterstützung',
+          'Einrichtung auf Ihr Hotel: Begrüßung, Ihre häufigsten Anliegen, Übergabewege an Ihr Team',
+          'Annahme von Anrufen, wenn die Leitung besetzt ist oder niemand abnimmt',
+          'Erfassung von Anliegen, Name und Rückrufnummer mit Zusammenfassung für Ihr Team',
+          'Eskalations- und Übergaberegeln für dringende oder sensible Fälle',
+          'Einweisung des Teams, laufende Betreuung und Anpassung an Ihre Abläufe',
         ],
-        suited: 'Front Office Teams, Reservierung, Hospitality-Betreiber mit hohem Anfragevolumen und wiederkehrenden Gästekontaktpunkten',
+        suited: 'Hotels, deren Rezeption nicht jeden Anruf annehmen kann, und Teams mit vielen wiederkehrenden Anfragen',
       },
       {
         id: 'geo-audit',
         number: '08',
-        title: 'H. GEO-Audit / KI-Sichtbarkeits-Audit',
+        title: 'H. KI-Sichtbarkeits-Audit (GEO)',
         subtitle: 'Verstehen, wie KI-Systeme Ihre Marke wahrnehmen und beschreiben',
         description: 'KI-Antwortsysteme — ChatGPT, Gemini, Perplexity, Google AI Overviews, Bing Copilot — prägen zunehmend, wie Hotels gefunden und beschrieben werden. Ein GEO-Audit prüft, ob Ihre Hotelmarke in diesen Systemen verständlich, zitierfähig und korrekt dargestellt ist — und zeigt auf, wo strukturierte Daten, Inhalte oder Entity-Signale fehlen oder unklar sind. Keine Ranking-Garantien. Klare Prioritäten.',
         deliverables: [
@@ -327,6 +329,22 @@ const de = {
           'Konkrete Empfehlungen zur Verbesserung der KI-Sichtbarkeit Ihres Hotels',
         ],
         suited: 'Hotels, Hotelgruppen und Hospitality-Betreiber, die in KI-gestützten Suchen korrekt und vollständig dargestellt werden wollen',
+      },
+      {
+        id: 'robotics',
+        number: '09',
+        title: 'I. Robotik in Betrieb, Housekeeping und Haustechnik',
+        subtitle: 'Roboter, die in Ihrem Haus wirklich funktionieren, passend ausgewählt und vermittelt',
+        description: 'Lieferroboter, Reinigungsroboter für Böden und Servierroboter sind in europäischen Hotels heute im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter dagegen nicht. Ob ein Roboter Ihrem Haus hilft, hängt weniger vom Gerät ab als vom Gebäude: Aufzüge, Türen, WLAN, Böden und Wege. Das prüfen wir zuerst, vergleichen passende Anbieter, organisieren einen Pilot mit Messung und weisen Ihr Team ein. Das Pilotgerät stellt der Anbieter oder Hersteller, nicht wir. Wir vermitteln passende Geräte und Partner; unsere Vergütung legen wir im Angebot offen. Wartung und Reparatur übernimmt der Hersteller oder sein zertifizierter Servicepartner; wir koordinieren und bleiben Ihr Ansprechpartner.',
+        deliverables: [
+          'Gebäude- und Ablaufcheck: Aufzüge, Türen, Brandschutz, WLAN, Böden, Wege',
+          'Auswahl der Einsatzfelder in Operations, Housekeeping und Haustechnik, mit ehrlicher Einordnung, was marktreif ist',
+          'Vergleich passender Anbieter inklusive Service- und Wartungsbedingungen',
+          'Pilot mit Gerät des Anbieters, Ausgangswoche und gemessenem Ergebnis: Zeit, Unterbrechungen, Rückmeldungen von Team und Gästen',
+          'Vorbereitung von Datenschutz und Betriebsvereinbarung, wenn Kameras oder Sensoren im Spiel sind',
+          'Einweisung des Teams, Ansprechpartner im Alltag und Koordination mit dem Herstellerservice',
+        ],
+        suited: 'Unabhängige Hotels und kleine Gruppen, die Roboter für Service, Housekeeping oder Haustechnik erwägen',
       },
     ],
   },
@@ -368,7 +386,7 @@ const de = {
       { q: 'Wie vermeiden wir Shadow-KI?', a: 'Indem wir klare Governance, freigegebene Tools und Nutzungsleitlinien schaffen, bevor Mitarbeitende beginnen, Consumer-KI-Tools eigenständig zu nutzen.' },
       { q: 'Wie schützen wir interne Informationen?', a: 'Durch Datenklassifizierung, System-Freigabeprozesse und Nutzungsrichtlinien, die definieren, was mit KI-Tools geteilt werden darf und was nicht.' },
       { q: 'Wie schulen wir unsere Mitarbeitenden?', a: 'Mit abteilungsspezifischen, praxisnahen Schulungen — keine generischen KI-Kurse, sondern auf die tatsächlichen Aufgaben jeder Funktion zugeschnittene Sessions.' },
-      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Das sind valide Themen für spezifische Kontexte. Wir evaluieren sie im Rahmen eines strukturierten Use-Case-Prozesses — nicht als Standard-Empfehlung.' },
+      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Den KI-Telefonassistenten richten wir auf Ihr Hotel ein und betreuen ihn laufend: Er nimmt Anrufe an, wenn die Rezeption besetzt ist oder niemand abnimmt, erfasst das Anliegen und gibt es an Ihr Team weiter; Buchungen sagt er nicht automatisch zu. Bei Robotern gilt: Liefer-, Bodenreinigungs- und Servierroboter sind in europäischen Hotels im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter nicht. Wir prüfen zuerst Gebäude und Abläufe, dann folgt ein Pilot mit Messung, für den der Anbieter oder Hersteller das Gerät stellt; nie als Standardempfehlung. Mehr unter Leistungsfeld G und I.' },
     ],
     cta_h2: 'Lassen Sie uns über Ihren Betrieb sprechen.',
     cta_sub: 'Ein erstes Gespräch hilft, den richtigen Einstiegspunkt für die KI-Einführung in Ihrem spezifischen Kontext zu klären.',
@@ -419,7 +437,7 @@ const de = {
       { title: 'Dokumentation & Verantwortlichkeit', text: 'Eine Struktur zur Dokumentation der KI-Nutzung, Zuweisung von Verantwortlichkeiten und Führung eines Prüfpfads.' },
     ],
     gdpr_h2: 'DSGVO-konforme KI-Nutzung ist keine Option.',
-    gdpr_p1: 'Die EU-KI-Verordnung und die DSGVO schaffen einen Rechtsrahmen, der direkt auf die KI-Nutzung von Hotels anwendbar ist. Die Verarbeitung von Gästedaten mit externen KI-Systemen ohne angemessene Schutzmaßnahmen ist ein Compliance-Risiko — kein theoretisches.',
+    gdpr_p1: 'Der EU AI Act (KI-Verordnung) und die DSGVO schaffen einen Rechtsrahmen, der direkt auf die KI-Nutzung von Hotels anwendbar ist. Die Verarbeitung von Gästedaten mit externen KI-Systemen ohne angemessene Schutzmaßnahmen ist ein Compliance-Risiko — kein theoretisches.',
     gdpr_p2: 'Unsere Governance-Arbeit zielt darauf ab, sicherzustellen, dass Ihre KI-Nutzung die DSGVO-Anforderungen erfüllt: dokumentierte Rechtsgrundlage, Datensparsamkeit, angemessene Auftragsverarbeitungsverträge und klare Verantwortlichkeitsstrukturen.',
     cta_h2: 'Beginnen Sie mit einer Governance-Bewertung.',
     cta_sub: 'Wir beginnen mit einer strukturierten Prüfung Ihrer aktuellen KI-Nutzung und Governance-Position. Darauf aufbauend entwickeln wir den Rahmen, den Ihre Organisation benötigt.',
@@ -502,7 +520,7 @@ const de = {
     privacy_meta_desc: 'Datenschutzerklärung von Peak Care AI Consulting: welche Daten wir verarbeiten, auf welcher Rechtsgrundlage, mit welchen Dienstleistern und welche Rechte Sie haben.',
     privacy_title: 'Datenschutzerklärung',
     privacy_updated: 'Stand: Oktober 2026',
-    privacy_p1: 'Diese Website wird von Peak Care AI Consulting (eine Marke der „PEAK CARE" ЕДПК, Bulgarien) betrieben. Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Gesellschaft.',
+    privacy_p1: 'Diese Website wird von Peak Care AI Consulting (eine Marke der „PEAK CARE“ EDPK, Bulgarien) betrieben. Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO) ist die im Impressum genannte Gesellschaft.',
     privacy_data_h: 'Erhobene Daten und Zweck der Verarbeitung',
     privacy_data_p: 'Wenn Sie unser Kontaktformular verwenden, erheben wir Ihren Namen, Ihr Unternehmen, Ihre E-Mail-Adresse und den Inhalt Ihrer Nachricht. Diese Daten werden ausschließlich zur Bearbeitung und Beantwortung Ihrer Anfrage verwendet und nicht zu anderen Zwecken weiterverarbeitet.',
     privacy_newsletter_h: 'Anmeldung zur einmaligen Testausgabe des Branchenbriefings',
@@ -525,10 +543,14 @@ const de = {
     imprint_title: 'Impressum',
     imprint_placeholder: 'Hinweis: Dies ist ein Platzhalter. Vollständige Angaben sind vom Website-Betreiber vor dem Go-live einzufügen.',
     imprint_resp_h: 'Verantwortlich für diese Website',
-    imprint_resp_p: 'Peak Care AI Consulting — eine Marke der „PEAK CARE" ЕДПК\nСтрагите 8, бл. D, ет. 3, ап. 39, гр. Банско 2770, Bulgarien\nUIC / ЕИК: 208465067\nRechtsform: Einpersonengesellschaft mit variablem Kapital (ЕДПК)\nGeschäftsführer (zeichnungsberechtigt): Mathias Andreas Donner\nKontakt: kontakt.ki.hotel@gmail.com',
+    imprint_resp_p: 'Peak Care AI Consulting — eine Marke der „PEAK CARE“ EDPK\nStragite 8, bl. D, et. 3, ap. 39, 2770 Bansko, Bulgarien\nUIC / ЕИК: 208465067\nRechtsform: Einpersonengesellschaft mit variablem Kapital (EDPK)\nGeschäftsführer (zeichnungsberechtigt): Mathias Andreas Donner\nKontakt: kontakt.ki.hotel@gmail.com',
     imprint_disc_h: 'Haftungsausschluss',
-    imprint_disc_p: 'Die Inhalte dieser Website wurden mit Sorgfalt erstellt. Peak Care EDPK übernimmt keine Haftung für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen.',
+    imprint_disc_p: 'Die Inhalte dieser Website wurden mit Sorgfalt erstellt. „PEAK CARE“ EDPK übernimmt keine Haftung für die Richtigkeit, Vollständigkeit oder Aktualität der bereitgestellten Informationen.',
   },
 }
+
+// 03.12.2026 (P1): Angebote Startseite und Anliegen im Kontakt, Texte PCAI (p1_texte.js)
+de.home.offers = P1_OFFERS.de
+de.contact.topic = P1_TOPIC.de
 
 export default de

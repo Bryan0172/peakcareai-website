@@ -63,7 +63,7 @@ function getRoutes() {
     '/blog/branchenbriefing-2026-11-02', '/blog/industry-briefing-2026-11-02', '/blog/branshov-obzor-2026-11-02',
     '/blog/branchenbriefing-2026-11-09', '/blog/industry-briefing-2026-11-09', '/blog/branshov-obzor-2026-11-09',
     '/blog/branchenbriefing-2026-11-30', '/blog/industry-briefing-2026-11-30', '/blog/branshov-obzor-2026-11-30',
-    '/briefing-anmeldung', '/briefing-signup',
+    '/briefing-anmeldung', '/briefing-signup', '/briefing-zapisvane',
     // NICHT: /blog/hotel-staffing-crisis-ai-solutions + /blog/hotel-tech-stack-ai-integration
     // — Komponenten existieren, sind aber NICHT im Router verdrahtet → würden Home-Duplikate
     // erzeugen. Erst in Router+Sitemap aufnehmen, dann hier ergänzen. (06.07.)
@@ -83,13 +83,18 @@ try {
   // Prerender-Sprache fest de-DE: LanguageContext waehlt nach navigator.language. Ohne das rendert
   // Netlifys Build-Browser (en-US) die Standardseiten englisch. Feste EN/BG-Routen (lang-Prop) bleiben unberuehrt.
   browser = await puppeteer.launch({ headless: 'new', args: ['--no-sandbox', '--disable-setuid-sandbox', '--lang=de-DE'] })
+// 02.12.2026 (BG Stufe 2): Die Werkzeugseiten haben jetzt Texte in EN/DE/BG, sind aber als EN indexiert
+// (Canonical/Sprache EN). Damit der Index unveraendert bleibt, werden sie weiter auf EN vorgerendert;
+// DE/BG schaltet der Browser um. Alle anderen Routen bleiben de-DE.
+const EN_PRERENDER_ROUTES = new Set(['/webinar', '/hotel-ai-readiness-check', '/assessment', '/ai-offer-assistant-hotels'])
 for (const route of routes) {
   const page = await browser.newPage()
-  await page.setExtraHTTPHeaders({ 'Accept-Language': 'de-DE,de;q=0.9' })
-  await page.evaluateOnNewDocument(() => {
-    Object.defineProperty(navigator, 'language', { get: () => 'de-DE' })
-    Object.defineProperty(navigator, 'languages', { get: () => ['de-DE', 'de'] })
-  })
+  const pl = EN_PRERENDER_ROUTES.has(route) ? ['en-US', 'en'] : ['de-DE', 'de']
+  await page.setExtraHTTPHeaders({ 'Accept-Language': `${pl[0]},${pl[1]};q=0.9` })
+  await page.evaluateOnNewDocument((l) => {
+    Object.defineProperty(navigator, 'language', { get: () => l[0] })
+    Object.defineProperty(navigator, 'languages', { get: () => l })
+  }, pl)
   try {
     await page.goto(`http://localhost:${PORT}${route}`, { waitUntil: 'domcontentloaded', timeout: 15000 })
     // auf echten, per-Route-Inhalt warten (Titel != generisch ODER H1 vorhanden)

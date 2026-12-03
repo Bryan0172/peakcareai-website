@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { useLang } from '../context/LanguageContext'
+import { useLang, LANGS } from '../context/LanguageContext'
 
 export default function Header() {
   const { lang, switchLang, t } = useLang()
@@ -45,7 +45,7 @@ export default function Header() {
           </div>
           <div className="flex flex-col leading-none">
             <span className="text-white font-bold text-sm tracking-wide">Peak Care AI Consulting</span>
-            <span className="text-gold-400 text-xs font-medium tracking-[0.1em] uppercase mt-0.5">AI Strategy & Automation</span>
+            <span className="text-gold-400 text-xs font-medium tracking-[0.1em] uppercase mt-0.5">{lang === 'bg' ? 'ИИ стратегия и автоматизация' : lang === 'de' ? 'KI-Strategie & Automatisierung' : 'AI Strategy & Automation'}</span>
           </div>
         </Link>
 
@@ -67,35 +67,34 @@ export default function Header() {
         </nav>
 
         {/* Right side: language switcher + CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          {/* DE / EN switcher */}
-          <div className="flex items-center rounded-lg border border-white/15 overflow-hidden text-xs font-semibold">
-            <button
-              onClick={() => switchLang('de')}
-              className={`px-3 py-1.5 transition-colors ${
-                lang === 'de'
-                  ? 'bg-gold-400 text-navy-900'
-                  : 'text-white/50 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              DE
-            </button>
-            <div className="w-px h-4 bg-white/15" />
-            <button
-              onClick={() => switchLang('en')}
-              className={`px-3 py-1.5 transition-colors ${
-                lang === 'en'
-                  ? 'bg-gold-400 text-navy-900'
-                  : 'text-white/50 hover:text-white hover:bg-white/10'
-              }`}
-            >
-              EN
-            </button>
+        {/* shrink-0: mit den laengeren BG-Menuetexten wurde der Umschalter sonst zusammengedrueckt und DE abgeschnitten (Vorschau 02.12.) */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          {/* DE / EN / BG switcher */}
+          <div className="flex shrink-0 items-center rounded-lg border border-white/15 overflow-hidden text-xs font-semibold">
+            {LANGS.map((l, i) => (
+              <span key={l} className="flex items-center">
+                {i > 0 && <span className="w-px h-4 bg-white/15" />}
+                <button
+                  onClick={() => switchLang(l)}
+                  aria-pressed={lang === l}
+                  lang={l}
+                  className={`px-3 py-1.5 transition-colors ${
+                    lang === l
+                      ? 'bg-gold-400 text-navy-900'
+                      : 'text-white/50 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  {l.toUpperCase()}
+                </button>
+              </span>
+            ))}
           </div>
 
+          {/* Erst ab xl (1280px): zwischen 1024 und 1279px lief der Header sonst seitlich ueber (DE schon live, mit
+              drittem Sprachknopf in allen Sprachen). Darunter bleibt "Kontakt" in der Navigation. 02.12.2026 */}
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-900 font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors duration-200 shadow-sm"
+            className="hidden xl:inline-flex items-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-900 font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors duration-200 shadow-sm"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -107,28 +106,26 @@ export default function Header() {
         {/* Mobile: lang switcher + hamburger */}
         <div className="lg:hidden flex items-center gap-2">
           <div className="flex items-center rounded-md border border-white/15 overflow-hidden text-xs font-semibold">
-            <button
-              onClick={() => switchLang('de')}
-              className={`px-2.5 py-1 transition-colors ${
-                lang === 'de' ? 'bg-gold-400 text-navy-900' : 'text-white/50 hover:text-white'
-              }`}
-            >
-              DE
-            </button>
-            <div className="w-px h-3.5 bg-white/15" />
-            <button
-              onClick={() => switchLang('en')}
-              className={`px-2.5 py-1 transition-colors ${
-                lang === 'en' ? 'bg-gold-400 text-navy-900' : 'text-white/50 hover:text-white'
-              }`}
-            >
-              EN
-            </button>
+            {LANGS.map((l, i) => (
+              <span key={l} className="flex items-center">
+                {i > 0 && <span className="w-px h-3.5 bg-white/15" />}
+                <button
+                  onClick={() => switchLang(l)}
+                  aria-pressed={lang === l}
+                  lang={l}
+                  className={`px-2.5 py-1 transition-colors ${
+                    lang === l ? 'bg-gold-400 text-navy-900' : 'text-white/50 hover:text-white'
+                  }`}
+                >
+                  {l.toUpperCase()}
+                </button>
+              </span>
+            ))}
           </div>
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             className="p-2 rounded-md text-white/70 hover:text-white hover:bg-white/10 transition-colors"
-            aria-label="Menu"
+            aria-label={lang === 'bg' ? 'Меню' : lang === 'de' ? 'Menü' : 'Menu'}
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               {menuOpen

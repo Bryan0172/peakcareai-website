@@ -1,15 +1,22 @@
 import { useState, useRef, useEffect } from 'react'
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY || ''
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { useLang } from '../context/LanguageContext'
 
-export default function Contact() {
-  const { t } = useLang()
-  const c = t.contact
+// 03.12.2026 (P1): Anliegen ist vorausgewaehlt, wenn ein Anfrageknopf mit ?anliegen=... hierher fuehrt
+// (Startseite: Telefonassistent, Robotik). Der Wert geht als Feld "anliegen" mit in die Lead-Mail.
+export const TOPICS = ['telefonassistent', 'robotik', 'allgemein']
 
-  const [form, setForm] = useState({ name: '', company: '', email: '', role: '', message: '' })
+export default function Contact() {
+  const { t, lang } = useLang()
+  const c = t.contact
+  const location = useLocation()
+  const topicFromUrl = new URLSearchParams(location.search).get('anliegen')
+  const initialTopic = TOPICS.includes(topicFromUrl) ? topicFromUrl : 'allgemein'
+
+  const [form, setForm] = useState({ anliegen: initialTopic, name: '', company: '', email: '', role: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
   const [sending, setSending] = useState(false)
   const [sendError, setSendError] = useState(false)
@@ -104,7 +111,7 @@ export default function Contact() {
       setSubmitted(true)
       // GA4 Lead-Conversion-Event (Consent-Mode-aware: gtag respektiert die Einwilligung)
       if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', { form_name: 'contact' })
+        window.gtag('event', 'generate_lead', { form_name: 'contact', lead_topic: form.anliegen })
       }
     } catch (err) {
       console.error(err)
@@ -200,8 +207,22 @@ export default function Contact() {
                       Formular `contact` im Projekt gelöscht, Formularerkennung aus. Grund: darüber nahm Netlify
                       tokenlose Einsendungen an Turnstile und lead.cjs vorbei an. Einzige Zustellung: lead.cjs. */}
                   <p className="hidden" aria-hidden="true">
-                    <label>Leave this field blank<input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+                    <label>{lang === 'bg' ? 'Оставете това поле празно' : lang === 'de' ? 'Dieses Feld bitte leer lassen' : 'Leave this field blank'}<input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
                   </p>
+                  {c.topic && (
+                    <div>
+                      <label htmlFor="contact-topic" className="block text-sm font-semibold text-navy-800 mb-1.5">{c.topic.label}</label>
+                      <select
+                        id="contact-topic" name="anliegen"
+                        value={form.anliegen} onChange={handleChange}
+                        className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-navy-500 focus:border-transparent"
+                      >
+                        {TOPICS.map((k) => (
+                          <option key={k} value={k}>{c.topic.options[k]}</option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="contact-name" className="block text-sm font-semibold text-navy-800 mb-1.5">{c.fields.name} *</label>

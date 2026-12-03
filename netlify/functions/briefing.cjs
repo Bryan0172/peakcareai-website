@@ -39,7 +39,10 @@ const crypto = require('crypto');
 const LIST_ID = 12;
 const SENDER = { email: 'peakcare@peak-care.com', name: 'Peak Care AI Consulting' }; // in Brevo verifiziert (wie lead.js)
 const REPLY_TO = { email: 'kontakt.ki.hotel@gmail.com', name: 'Peak Care AI Consulting' }; // PCAI-Absenderadresse laut Hausregel
-const BASE = { de: 'https://peakcareai.com/briefing-anmeldung', en: 'https://peakcareai.com/briefing-signup' };
+const BASE = { de: 'https://peakcareai.com/briefing-anmeldung', en: 'https://peakcareai.com/briefing-signup', bg: 'https://peakcareai.com/briefing-zapisvane' };
+// 02.12.2026 (BG Stufe 2): Sprache der Anmeldung de/en/bg; alles andere faellt auf en zurueck.
+// BG-Wortlaut (Mail, Fusszeile) ENTWURF PCAI: vor Livegang muttersprachliche UND rechtliche Pruefung (Double-Opt-in).
+const pickLang = (x) => (x === 'de' || x === 'bg' ? x : 'en');
 const MAX_AGE_MS = 7 * 24 * 3600 * 1000;
 const QUELLEN = ['gespraech', 'linkedin', 'firmenseite', 'empfehlung'];
 
@@ -101,8 +104,9 @@ function parseBody(event) {
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 const FOOT = {
-  de: 'Peak Care AI Consulting &middot; PEAK CARE EDPK, Bansko, Bulgarien &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Datenschutz</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Impressum</a>',
-  en: 'Peak Care AI Consulting &middot; PEAK CARE EDPK, Bansko, Bulgaria &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Privacy</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Imprint</a>',
+  de: 'Peak Care AI Consulting &middot; „PEAK CARE“ EDPK, Bansko, Bulgarien &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Datenschutz</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Impressum</a>',
+  en: 'Peak Care AI Consulting &middot; "PEAK CARE" EDPK, Bansko, Bulgaria &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Privacy</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Imprint</a>',
+  bg: 'Peak Care AI Consulting &middot; „ПИЙК КЕЪР“ ЕДПК, Банско, България &middot; <a href="https://peakcareai.com/privacy" style="color:#E8D5B0">Поверителност</a> &middot; <a href="https://peakcareai.com/imprint" style="color:#E8D5B0">Данни за дружеството</a>',
 };
 const MAIL = {
   de: ['Bitte bestätigen Sie Ihre Anmeldung - Peak Care AI Consulting Branchenbriefing (Testausgabe)', 'Bitte bestätigen Sie Ihre Anmeldung',
@@ -113,6 +117,10 @@ const MAIL = {
     'Thank you for your interest in the test issue of the Peak Care AI Consulting Industry Briefing: no more than three points for owners and general managers of independent hotels, each with its source and a question to check.',
     'Confirm subscription',
     'If you did not request this, simply ignore this message. No subscription is made until you confirm. You can unsubscribe at any time.'],
+  bg: ['Моля, потвърдете записването си - браншов обзор на Peak Care AI Consulting (тестов брой)', 'Моля, потвърдете записването си',
+    'Благодарим ви за интереса към тестовия брой на браншовия обзор на Peak Care AI Consulting: най-много три точки за собственици и управители на независими хотели, всяка с източник и въпрос за проверка.',
+    'Потвърдете записването',
+    'Ако не сте заявили това записване, просто пренебрегнете това съобщение. Без вашето потвърждение записване няма да бъде направено. Можете да се отпишете по всяко време.'],
 };
 function mailHtml(lg, url) {
   const [, h, p, btn, small] = MAIL[lg];
@@ -142,7 +150,7 @@ exports.handler = async (event) => {
   if (data.action === 'confirm') {
     const p = open(data.token);
     if (!p) return json(400, { ok: false, error: 'token' });
-    const lg = p.l === 'de' ? 'de' : 'en';
+    const lg = pickLang(p.l);
     let blockedAt = 0;
     try {
       // Widerrufssperre: alter, noch gueltiger Link darf eine Abmeldung nicht aufheben.
@@ -193,7 +201,7 @@ exports.handler = async (event) => {
   const verdict = await verifyTurnstile(data.token, ip);
   if (verdict !== 'pass') return json(400, { ok: false, error: verdict === 'error' ? 'captcha-unavailable' : 'captcha' });
 
-  const lg = data.lang === 'de' ? 'de' : 'en';
+  const lg = pickLang(data.lang);
   const q = QUELLEN.includes(data.quelle) ? data.quelle : 'firmenseite';
   const url = BASE[lg] + '#c=' + seal(Object.assign({ e: email, q, l: lg, t: Date.now(), v: CONSENT_VERSION }, hotel ? { h: hotel } : {}));
 

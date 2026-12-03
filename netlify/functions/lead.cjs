@@ -72,7 +72,7 @@ async function notifyBlocked(reason, data, formName, client) {
     return;
   }
   try {
-    const KNOWN_FIELDS = ['name', 'company', 'email', 'role', 'message'];
+    const KNOWN_FIELDS = ['anliegen', 'name', 'company', 'email', 'role', 'message']; // anliegen: 03.12.2026 (P1)
     const payload = Object.entries(data).filter(([k]) => KNOWN_FIELDS.includes(k));
     const rows = payload
       .map(([k, v]) => `<tr><td style="padding:4px 12px;font-weight:600;vertical-align:top;border-bottom:1px solid #eee">${esc(k)}</td><td style="padding:4px 12px;border-bottom:1px solid #eee">${esc(v)}</td></tr>`)
