@@ -106,6 +106,10 @@ const POSTS = [
     bg: '15 въпроса за данните, задълженията, разходите и внедряването, преди хотелът да подпише.' },
 ]
 
+// 06.12.2026 (BG-Pruefung, Prio A): Im BG-Modus Sprache der Originalfassung offen benennen.
+const BG_LANG = { EN: 'на английски', DE: 'на немски', BG: 'BG' }
+const BG_NOTE = { EN: 'Статия на английски език.', DE: 'Статия на немски език.' }
+
 export default function BlogIndex() {
   const { lang } = useLang()
   const de = lang === 'de'
@@ -149,9 +153,9 @@ export default function BlogIndex() {
                 <Link to={p.to} className="group block">
                   {/* 03.12.2026 (dot): BG-Fassungen der Fachartikel bis zur Pruefung heraus; Titel und Sprachkennung
                       zeigen die tatsaechlich ausgelieferte Originalfassung (EN/DE). title_bg bleibt fuer spaeter stehen. */}
-                  <p className="text-xs text-slate-400 uppercase tracking-wide mb-1">{tx.upd} {p.date} · {p.lang}</p>
+                  <p className="text-xs text-slate-400 uppercase tracking-wide mb-1">{tx.upd} {p.date} · {bg ? BG_LANG[p.lang] : p.lang}</p>
                   <h2 className="text-xl font-bold text-navy-900 group-hover:text-gold-600 mb-2">{p.title}</h2>
-                  <p className="text-slate-600 leading-relaxed">{bg ? (p.bg || p.en) : de ? p.de : p.en}</p>
+                  <p className="text-slate-600 leading-relaxed">{bg ? ((BG_NOTE[p.lang] ? BG_NOTE[p.lang] + ' ' : '') + (p.bg || p.en)) : de ? p.de : p.en}</p>
                 </Link>
               </li>
             ))}
