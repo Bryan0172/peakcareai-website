@@ -9,6 +9,21 @@ import { useLang } from '../context/LanguageContext'
 // (Startseite: Telefonassistent, Robotik). Der Wert geht als Feld "anliegen" mit in die Lead-Mail.
 export const TOPICS = ['telefonassistent', 'robotik', 'allgemein']
 
+// 06.12.2026 (Andreas-Auftrag ueber Dispatcher, Kontaktwege): Telefonnummer als tel:-Link, Calendly-Termin
+// mit demselben Ziel wie auf /, /webinar und /about. Texte hier, damit die Sprachdateien unberuehrt bleiben.
+const PHONE_DISPLAY = '+359 895 762 785'
+const PHONE_TEL = 'tel:+359895762785'
+const CALENDLY = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care-ai'
+const CAL_LABEL = { de: 'Gesprächstermin direkt buchen', en: 'Book a call directly', bg: 'Запазете час за разговор' }
+
+function withPhoneLink(text) {
+  const parts = String(text || '').split(PHONE_DISPLAY)
+  return parts.flatMap((part, i) => (i === 0 ? [part] : [
+    <a key={i} href={PHONE_TEL} className="hover:text-navy-700 underline underline-offset-2 transition-colors">{PHONE_DISPLAY}</a>,
+    part,
+  ]))
+}
+
 export default function Contact() {
   const { t, lang } = useLang()
   const c = t.contact
@@ -178,7 +193,15 @@ export default function Contact() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
-                    <span style={{ whiteSpace: 'pre-line' }}>{c.location}</span>
+                    <span style={{ whiteSpace: 'pre-line' }}>{withPhoneLink(c.location)}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <svg className="w-4 h-4 text-gold-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <a href={CALENDLY} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy-800 hover:text-gold-600 underline underline-offset-2 transition-colors">
+                      {CAL_LABEL[lang] || CAL_LABEL.en} →
+                    </a>
                   </div>
                 </div>
               </div>
