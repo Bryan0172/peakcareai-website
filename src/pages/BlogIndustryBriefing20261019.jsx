@@ -12,7 +12,7 @@ export const BRIEFING_ROUTES = {
 }
 
 const SOURCES = [
-  { n: 1, label: 'TLfDI, Pressemitteilung 14.10.2026', url: 'https://www.pressebox.de/inaktiv/thueringer-landesbeauftragter-fuer-den-datenschutz/Achtung-Datenpannen-im-Bereich-Hotellerie-und-Tourismus/boxid/1316401' },
+  { n: 1, label: 'TLfDI, Pressemitteilung 14.10.2026', bg: 'TLfDI (орган за защита на данните, Тюрингия), съобщение за медиите, 14.10.2026 г.', url: 'https://www.pressebox.de/inaktiv/thueringer-landesbeauftragter-fuer-den-datenschutz/Achtung-Datenpannen-im-Bereich-Hotellerie-und-Tourismus/boxid/1316401' },
   { n: 2, label: 'Interalpen-Hotel Tyrol, 16.10.2026', url: 'https://www.interalpen.com/blog-detail/hinweis-zu-einem-it-sicherheitsvorfall/' },
   { n: 3, label: 'Hotelstars Union, 13.10.2026', url: 'https://www.hotelstars.eu/de/news/pressemitteilungen-hsu/artikel/ki-liebt-die-offiziellen-hotelsterne' },
   { n: 4, label: 'Mews Community, 13.10.2026', url: 'https://community.mews.com/t/help-shape-explainability-for-mews-rms-pricing-recommendations/8030' },
@@ -86,10 +86,10 @@ const T = {
   },
   bg: {
     seoTitle: 'Браншов обзор 19 октомври 2026 г.: резервационни данни, хотелски звезди в ИИ, Mews | Peak Care AI Consulting',
-    desc: 'Четири развития за независимите хотели в Германия, Австрия и Швейцария: фишинг с резервационни данни, официални звезди в отговорите на ИИ, обясними ценови препоръки и ИИ инструменти в ежедневието.',
+    desc: 'Четири развития с практическо значение и за независимите хотели в България: фишинг с резервационни данни, официални звезди в отговорите на ИИ, обясними ценови препоръки и ИИ инструменти в ежедневието.',
     crumb: 'Браншов обзор', badge: 'Браншов обзор', date: '19 октомври 2026 г.',
     h1: 'Браншов обзор на Peak Care AI Consulting', h1b: '19 октомври 2026 г.',
-    lead: 'Четири развития с практическо значение за независимите хотели и малките хотелски групи в Германия, Австрия и Швейцария: защита на резервационните данни, проверима информация за хотела и автоматизация с ясен контрол.',
+    lead: 'Четири развития с практическо значение и за независимите хотели в България: защита на резервационните данни, проверима информация за хотела и автоматизация с ясен контрол.',
     why: 'Значение', why4: 'Значение, наш извод', next: 'Следваща стъпка',
     items: [
       { h: 'Данни от резервации се използват за целенасочен фишинг', src: [1, 2],
@@ -105,7 +105,7 @@ const T = {
         w: 'Хотелите се нуждаят от разбираема автоматизация под човешки контрол.',
         n: 'Попитайте доставчика как се документират основанията за решенията, кога е нужно човешко одобрение и как се отменят промени.' },
       { h: 'Универсалните ИИ инструменти остават широко използвани', src: [5], ours: true,
-        p: 'На 14 октомври PhocusWire публикува данни от проучване, представено още в края на септември: 72% от анкетираните хотелски компании използват универсални инструменти за ИИ, а 35% не измерват възвръщаемостта. Извадката от 107 ръководители не е представителна за малките хотели в региона.',
+        p: 'На 14 октомври PhocusWire публикува данни от проучване, представено още в края на септември: 72% от анкетираните хотелски компании използват универсални инструменти за ИИ, а 35% не измерват възвръщаемостта. Извадката от 107 ръководители не е представителна за малките хотели в Германия, Австрия и Швейцария.',
         w: 'Описът на използваните инструменти помага да се открият неконтролирано въвеждане на данни и неизмерени разходи на време.',
         n: 'Опишете инструмента, въвежданите данни, отговорника и един измерим резултат.' },
     ],
@@ -150,9 +150,9 @@ export default function BlogIndustryBriefing20261019({ lang }) {
       <section className="bg-navy-900 py-16">
         <div className="container-main max-w-3xl">
           <div className="flex items-center gap-3 mb-5">
-            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">Home</Link>
+            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Начало' : 'Home'}</Link>
             <span className="text-white/20">/</span>
-            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">Blog</Link>
+            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Блог' : 'Blog'}</Link>
             <span className="text-white/20">/</span>
             <span className="text-gold-400 text-sm">{t.crumb}</span>
           </div>
@@ -202,7 +202,7 @@ export default function BlogIndustryBriefing20261019({ lang }) {
               {SOURCES.map((s) => (
                 <li key={s.n} id={`quelle-${s.n}`}>
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-navy-700 hover:text-gold-500 break-words">
-                    {s.label}
+                    {(lang === 'bg' && s.bg) || s.label}
                   </a>
                 </li>
               ))}

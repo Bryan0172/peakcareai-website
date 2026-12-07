@@ -12,12 +12,12 @@ export const BRIEFING_ROUTES = {
 }
 
 const SOURCES = [
-  { n: 'G1', label: 'Google Search Central, Änderungsprotokoll (Eintrag 21.10.2026)', url: 'https://developers.google.com/search/updates' },
+  { n: 'G1', label: 'Google Search Central, Änderungsprotokoll (Eintrag 21.10.2026)', bg: 'Google Search Central, дневник на промените (запис от 21.10.2026 г.)', url: 'https://developers.google.com/search/updates' },
   { n: 'G2', label: 'Google Search Central, Control what you share with Google', url: 'https://developers.google.com/search/docs/crawling-indexing/control-what-you-share' },
-  { n: 'R1', label: 'Hospitality Net, RoomPriceGenie, Oktober 2026', url: 'https://www.hospitalitynet.org/news/4135013/more-than-half-of-hotels-use-ai-to-price-rooms-but-only-1-in-10-would-rely-on-it-for-most-decisions-roompricegenie-finds' },
+  { n: 'R1', label: 'Hospitality Net, RoomPriceGenie, Oktober 2026', bg: 'Hospitality Net, RoomPriceGenie, октомври 2026 г.', url: 'https://www.hospitalitynet.org/news/4135013/more-than-half-of-hotels-use-ai-to-price-rooms-but-only-1-in-10-would-rely-on-it-for-most-decisions-roompricegenie-finds' },
   { n: 'R2', label: 'RoomPriceGenie, State of Revenue Management 2026', url: 'https://roompricegenie.com/state-of-revenue-management-2026/' },
-  { n: 'R3', label: 'Travolution, 21.10.2026 (aktualisiert 23.10.)', url: 'https://www.travolution.com/en/hospitality/more-than-half-of-hotels-use-ai-to-set-their-rates' },
-  { n: 'C1', label: 'Cloudbeds, Pressemitteilung 20.10.2026', url: 'https://www.cloudbeds.com/press/meta-muse-integration/' },
+  { n: 'R3', label: 'Travolution, 21.10.2026 (aktualisiert 23.10.)', bg: 'Travolution, 21.10.2026 г. (актуализирано на 23.10.)', url: 'https://www.travolution.com/en/hospitality/more-than-half-of-hotels-use-ai-to-set-their-rates' },
+  { n: 'C1', label: 'Cloudbeds, Pressemitteilung 20.10.2026', bg: 'Cloudbeds, съобщение за медиите, 20.10.2026 г.', url: 'https://www.cloudbeds.com/press/meta-muse-integration/' },
 ]
 
 const T = {
@@ -78,7 +78,7 @@ const T = {
     next: 'Действие',
     items: [
       { h: 'Автоматичното ценообразуване изисква ясни граници', src: ['R1', 'R2', 'R3'],
-        p: 'Докладът на RoomPriceGenie, отразен от 20 октомври, обхваща 450 ръководители, участващи в решенията за приходите, включително от региона DACH. 53% използват ИИ в подкрепа на ценообразуването; само 10% биха му поверили повечето решения. Анкетата е проведена през май и юни; нова е публикацията. Това е изследване по поръчка на доставчик на RMS, а не доказателство за търсене от конкретен хотел.',
+        p: 'Докладът на RoomPriceGenie, отразен от 20 октомври, обхваща 450 ръководители, участващи в решенията за приходите, включително от Германия, Австрия и Швейцария. 53% използват ИИ в подкрепа на ценообразуването; само 10% биха му поверили повечето решения. Анкетата е проведена през май и юни; нова е публикацията. Това е изследване по поръчка на доставчик на RMS, а не доказателство за търсене от конкретен хотел.',
         n: 'Проверете един реален процес: кой задава минималните цени, одобрява изключенията и коригира грешни промени? Измервайте резултатите в собствения хотел.' },
       { h: 'Google уточнява съществуващите настройки за търсенето', src: ['G1', 'G2'],
         p: 'На 21 октомври Google обнови документацията за контрол върху съдържанието, включително robots метаданни, data-nosnippet и настройката за генеративен ИИ в Google Search. Това е промяна в документацията, а не нов механизъм за класиране.',
@@ -127,9 +127,9 @@ export default function BlogIndustryBriefing20261026({ lang }) {
       <section className="bg-navy-900 py-16">
         <div className="container-main max-w-3xl">
           <div className="flex items-center gap-3 mb-5">
-            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">Home</Link>
+            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Начало' : 'Home'}</Link>
             <span className="text-white/20">/</span>
-            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">Blog</Link>
+            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Блог' : 'Blog'}</Link>
             <span className="text-white/20">/</span>
             <span className="text-gold-400 text-sm">{t.crumb}</span>
           </div>
@@ -178,7 +178,7 @@ export default function BlogIndustryBriefing20261026({ lang }) {
                 <li key={s.n} id={`quelle-${s.n}`}>
                   [{s.n}]{' '}
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-navy-700 hover:text-gold-500 break-words">
-                    {s.label}
+                    {(lang === 'bg' && s.bg) || s.label}
                   </a>
                 </li>
               ))}

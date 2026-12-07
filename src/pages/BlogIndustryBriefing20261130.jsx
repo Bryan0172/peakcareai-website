@@ -135,9 +135,9 @@ export default function BlogIndustryBriefing20261130({ lang }) {
       <section className="bg-navy-900 py-16">
         <div className="container-main max-w-3xl">
           <div className="flex items-center gap-3 mb-5">
-            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">Home</Link>
+            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Начало' : 'Home'}</Link>
             <span className="text-white/20">/</span>
-            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">Blog</Link>
+            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Блог' : 'Blog'}</Link>
             <span className="text-white/20">/</span>
             <span className="text-gold-400 text-sm">{t.crumb}</span>
           </div>

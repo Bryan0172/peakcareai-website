@@ -76,8 +76,8 @@ export default function CorporateAI() {
                     <td className="px-5 py-4 text-slate-500">{row.examples}</td>
                     <td className="px-5 py-4">
                       <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${
-                        row.risk === 'High' || row.risk === 'Hoch' ? 'bg-red-100 text-red-700' :
-                        row.risk === 'Medium' || row.risk === 'Mittel' ? 'bg-amber-100 text-amber-700' :
+                        row.risk === 'High' || row.risk === 'Hoch' || row.risk === 'Високо' ? 'bg-red-100 text-red-700' :
+                        row.risk === 'Medium' || row.risk === 'Mittel' || row.risk === 'Средно' ? 'bg-amber-100 text-amber-700' :
                         'bg-green-100 text-green-700'
                       }`}>
                         {row.risk}

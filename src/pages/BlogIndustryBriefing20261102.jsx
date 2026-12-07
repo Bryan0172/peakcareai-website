@@ -13,7 +13,7 @@ export const BRIEFING_ROUTES = {
 }
 
 const SOURCES = [
-  { n: 'S1', label: 'Mews, Störungsbericht / incident report', url: 'https://status.mews.com/incidents/fbfgcpyj4q5j' },
+  { n: 'S1', label: 'Mews, Störungsbericht / incident report', bg: 'Mews, доклад за инцидент', url: 'https://status.mews.com/incidents/fbfgcpyj4q5j' },
   { n: 'S2', label: 'Expedia Group, Fall 2026 Product Release, 28.10.2026', url: 'https://ir.expediagroup.com/news-and-events/news/news-details/2026/Fall-2026-Product-Release-Expedia-Group-launches-AI-powered-tools-and-services-to-simplify-the-entire-trip-from-planning-and-booking-to-payment-and-support-/default.aspx' },
   { n: 'S3', label: 'PhocusWire, Matthew Parsons, 28.10.2026', url: 'https://www.phocuswire.com/news/technology/personal-ai-assistants-could-be-re-shopping-landmine-for-hotels?pk=pcww_email_newsletter_pcww-daily' },
 ]
@@ -137,9 +137,9 @@ export default function BlogIndustryBriefing20261102({ lang }) {
       <section className="bg-navy-900 py-16">
         <div className="container-main max-w-3xl">
           <div className="flex items-center gap-3 mb-5">
-            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">Home</Link>
+            <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Начало' : 'Home'}</Link>
             <span className="text-white/20">/</span>
-            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">Blog</Link>
+            <Link to="/blog" className="text-white/40 hover:text-white/70 text-sm transition-colors">{lang === 'bg' ? 'Блог' : 'Blog'}</Link>
             <span className="text-white/20">/</span>
             <span className="text-gold-400 text-sm">{t.crumb}</span>
           </div>
@@ -189,7 +189,7 @@ export default function BlogIndustryBriefing20261102({ lang }) {
                 <li key={s.n} id={`quelle-${s.n}`}>
                   [{s.n}]{' '}
                   <a href={s.url} target="_blank" rel="noopener noreferrer" className="text-navy-700 hover:text-gold-500 break-words">
-                    {s.label}
+                    {(lang === 'bg' && s.bg) || s.label}
                   </a>
                 </li>
               ))}
