@@ -9,6 +9,19 @@ import { useLang } from '../context/LanguageContext'
 const CAL = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care-ai'
 
 const POSTS = [
+  { to: '/blog/branchenbriefing-2026-12-07', lang: 'DE', date: '2026-12-07',
+    title: 'Branchenbriefing 7. Dezember 2026',
+    de: 'Direkte Hotelanbieter in Googles KI-Suche, Klicks und CTR für KI-Suche in Search Console, Ende einer KI-Übergangsfrist: drei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
+    en: 'Direct hotel providers in Google’s AI search, AI-search clicks in Search Console, the end of an AI transition period: three checks. Also in English and Bulgarian.' },
+  { to: '/blog/industry-briefing-2026-12-07', lang: 'EN', date: '2026-12-07',
+    title: 'Industry Briefing 7 December 2026',
+    de: 'Englische Fassung des Branchenbriefings vom 7. Dezember.',
+    en: 'Direct hotel providers in Google’s AI search, AI-search clicks and CTR in Search Console and an expired AI transition period: three sourced checks.' },
+  { to: '/blog/branshov-obzor-2026-12-07', lang: 'BG', date: '2026-12-07',
+    title: 'Браншов обзор, 7 декември 2026 г.',
+    de: 'Bulgarische Fassung des Branchenbriefings vom 7. Dezember.',
+    en: 'Bulgarian edition of the 7 December industry briefing.',
+    bg: 'Проверете откриваемостта в търсенето с ИИ, пътя към резервация и ясното информиране на гостите. Три проверки за седмицата.' },
   { to: '/blog/branchenbriefing-2026-11-30', lang: 'DE', date: '2026-11-30',
     title: 'Branchenbriefing 30. November 2026',
     de: 'Google-Core-Update abgeschlossen, Hotelanzeigen wechseln zu Search campaigns for Travel: zwei Prüfungen für Hotelteams. Auch auf Englisch und Bulgarisch.',
