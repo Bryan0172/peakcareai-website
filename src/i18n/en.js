@@ -11,7 +11,7 @@ const en = {
     readinessCheck: 'Hotel AI Assessment',
     about: 'About',
     contact: 'Contact',
-    cta: 'Request a Conversation',
+    cta: 'Free Initial Call',
   },
 
   footer: {
