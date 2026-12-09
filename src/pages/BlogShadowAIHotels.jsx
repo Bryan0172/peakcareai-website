@@ -6,15 +6,15 @@ export default function BlogShadowAIHotels() {
     <>
       <SEO
         lang="de"
-        title="Shadow AI in Hotels: Was Ihr Team bereits nutzt — und warum Sie es wissen sollten | peakcareai.com"
+        title="Schatten-KI im Hotel: Was Ihr Team bereits nutzt — und warum Sie es wissen sollten | peakcareai.com"
         description="Hotelmitarbeiter nutzen KI-Tools eigenständig — oft ohne Wissen der Geschäftsführung. Was Shadow AI im Hotelbetrieb bedeutet, welche Risiken entstehen und wie Sie in drei Schritten Klarheit gewinnen."
-        ogTitle="Shadow AI in Hotels: Was Ihr Team bereits nutzt"
+        ogTitle="Schatten-KI im Hotel: Was Ihr Team bereits nutzt"
         ogDescription="Shadow AI im Hotelbetrieb: Risiken, Datenschutz und drei pragmatische Schritte für Hotel-Manager."
         canonical="https://peakcareai.com/blog/shadow-ai-hotels"
         jsonLd={[{
           "@context": "https://schema.org",
           "@type": "Article",
-          "headline": "Shadow AI in Hotels: Was Ihr Team bereits nutzt — und warum Sie es wissen sollten",
+          "headline": "Schatten-KI im Hotel: Was Ihr Team bereits nutzt — und warum Sie es wissen sollten",
           "inLanguage": "de",
           "author": { "@type": "Person", "name": "Andreas Donner", "url": "https://peakcareai.com/about" },
           "publisher": { "@type": "Organization", "name": "Peak Care AI", "url": "https://peakcareai.com" },
@@ -59,13 +59,13 @@ export default function BlogShadowAIHotels() {
           <div className="flex items-center gap-3 mb-5">
             <Link to="/" className="text-white/40 hover:text-white/70 text-sm transition-colors">Home</Link>
             <span className="text-white/20">/</span>
-            <span className="text-gold-400 text-sm">Shadow AI Guide</span>
+            <span className="text-gold-400 text-sm">Leitfaden Schatten-KI</span>
           </div>
           <div className="inline-flex items-center gap-2 bg-amber-500/20 text-amber-400 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-widest mb-5">
             EU AI Act Artikel 4 · KI-Kompetenz, gilt seit 2. Februar 2025
           </div>
           <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-5">
-            Shadow AI in Hotels:<br />
+            Schatten-KI im Hotel:<br />
             <span className="text-gold-400">Was Ihr Team bereits nutzt</span>
           </h1>
           <p className="text-white/60 text-lg leading-relaxed mb-6">
@@ -100,10 +100,13 @@ export default function BlogShadowAIHotels() {
                 KI-Tools sind nicht mehr teuer, nicht mehr kompliziert und nicht mehr unsichtbar. Sie sind kostenlos,
                 intuitiv und auf jedem Smartphone. Was häufig fehlt, ist nicht die Nutzung — es ist die Struktur darum herum.
               </p>
+              <p className="text-slate-600 leading-relaxed">
+                Dieser Artikel behandelt die alltägliche KI-Nutzung in Ihrem Team; welche rechtlichen Pflichten der EU AI Act Hotels auferlegt, erklärt unser Artikel <Link to="/blog/eu-ai-act-hotels-2026" hrefLang="en" className="text-navy-900 font-semibold underline underline-offset-2">EU AI Act Artikel 50 für Hotels (EN)</Link>.
+              </p>
 
               <h2 className="text-2xl font-bold text-navy-900 mt-10 mb-4">Was Shadow AI im Hotel konkret bedeutet</h2>
               <p className="text-slate-600 leading-relaxed">
-                Shadow AI beschreibt eine einfache Situation: Mitarbeiter nutzen KI-Tools eigenständig,
+                Schatten-KI (englisch: Shadow AI) beschreibt eine einfache Situation: Mitarbeiter nutzen KI-Tools eigenständig,
                 ohne dass Unternehmensleitung oder IT weiß, welche Tools eingesetzt werden, welche Daten
                 dort eingegeben werden und ob diese Nutzung mit internen Richtlinien oder externen
                 Anforderungen vereinbar ist.

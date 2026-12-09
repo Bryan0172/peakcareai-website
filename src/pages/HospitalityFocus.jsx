@@ -98,6 +98,11 @@ export default function HospitalityFocus() {
                 <p className="text-white/65 leading-relaxed mb-4">{h.shadow_p1}</p>
                 <p className="text-white/65 leading-relaxed mb-4">{h.shadow_p2}</p>
                 <p className="text-white/65 leading-relaxed">{h.shadow_p3}</p>
+                {h.shadow_link && (
+                  <Link to="/blog/shadow-ai-hotels" hrefLang="de" className="inline-block mt-4 text-sm font-semibold text-gold-400 hover:text-gold-300 underline underline-offset-2">
+                    {h.shadow_link}
+                  </Link>
+                )}
               </div>
             </div>
           </div>
