@@ -11,7 +11,7 @@ const en = {
     readinessCheck: 'Hotel AI Assessment',
     about: 'About',
     contact: 'Contact',
-    cta: 'Request a Conversation',
+    cta: 'Free Initial Call',
   },
 
   footer: {
@@ -53,11 +53,11 @@ const en = {
       h1_line1: 'Keep more of your own bookings,',
       h1_line2: 'lose fewer guest enquiries.',
       sub: 'The enquiry arrives at 9pm and the reply goes out the next afternoon. By then the guest has often booked through a booking platform. We look with you at where your house gives bookings away: commission paid on guests who were already yours, and enquiries answered too late. Then it is clearly settled which replies an AI assistant may prepare and who on your team is responsible for them.',
-      trust: ['Meliá', 'Aldiana', 'Maritim', 'Thomas Cook', '25 years of international hotel and construction projects'],
-      cta_primary: 'Request a confidential conversation',
+      trust: ['Meliá', 'Aldiana', 'Maritim', 'Thomas Cook', '25 years of international hotel and construction projects', 'Based in Bansko, working across Bulgaria and Europe'],
+      cta_primary: 'Request a free initial call',
       cta_secondary: 'How the conversation works →',
       cta_secondary_to: '/hotel-ai-readiness-check',
-      microtext: '30 minutes, confidential, no pitch deck. Using your own figures, we work out together what a year of platform commission costs your house.',
+      microtext: '30 minutes, free of charge, no pitch deck. The call is in English, German or Bulgarian. Using your own figures, we work out together what a year of platform commission costs your house.',
     },
 
     tasks: {
@@ -130,11 +130,11 @@ const en = {
       sub: 'Practice areas designed around the realities of hotel operations, not around AI categories.',
       cta: 'View All Practice Areas →',
       items: [
-        { title: 'A. Hotel Operations & AI Assessment', text: 'Analysis of operational bottlenecks, existing tools, guest processes, team communication and AI potential — the structured starting point.' },
-        { title: 'B. Guest Communication & AI Concierge', text: 'Practical AI support for recurring guest enquiries, recommendations, upselling and multilingual communication — without losing your service tone.' },
-        { title: 'C. Internal Workflow Automation', text: 'Automation of internal workflows, SOPs, documentation, follow-ups, reviews and team processes — where the operational pressure actually sits.' },
-        { title: 'D. AI Governance for Hotels', text: 'AI inventory, shadow-AI policy, data protection, EU AI Act orientation and safe introduction — the trust layer for everything above.' },
-        { title: 'E. Team AI Literacy & Adoption', text: 'AI literacy, practical training and structured adoption across every department — so your team uses the tools confidently and correctly, not just occasionally.' },
+        { title: '01. Hotel Operations & AI Assessment', text: 'Analysis of operational bottlenecks, existing tools, guest processes, team communication and AI potential — the structured starting point.' },
+        { title: '02. Guest Communication & AI Concierge', text: 'Practical AI support for recurring guest enquiries, recommendations, upselling and multilingual communication — without losing your service tone.' },
+        { title: '03. Internal Workflow Automation', text: 'Automation of internal workflows, SOPs, documentation, follow-ups, reviews and team processes — where the operational pressure actually sits.' },
+        { title: '04. AI Governance for Hotels', text: 'AI inventory, shadow-AI policy, data protection, EU AI Act orientation and safe introduction — the trust layer for everything above.' },
+        { title: '05. Team AI Literacy & Adoption', text: 'AI literacy, practical training and structured adoption across every department — so your team uses the tools confidently and correctly, not just occasionally.' },
       ],
     },
 
@@ -178,11 +178,11 @@ const en = {
     ],
 
     cta_final: {
-      label: 'Start confidentially',
+      label: 'First step, no commitment',
       h2_line1: 'One conversation, 30 minutes:',
       h2_line2: 'where your house gives its own bookings away.',
-      sub: 'Together we work out what a year of platform commission costs, and settle which replies an AI assistant may prepare and which stay with a person. What you do with it is yours to decide. Pricing for implementation on request.',
-      cta_primary: 'Request a confidential conversation',
+      sub: 'Together we work out what a year of platform commission costs, and settle which replies an AI assistant may prepare and which stay with a person. What you do with it is yours to decide. Pricing for implementation on request. The call is in English, German or Bulgarian.',
+      cta_primary: 'Request a free initial call',
       cta_secondary: 'How the conversation works →',
       cta_secondary_to: '/hotel-ai-readiness-check',
     },
@@ -193,7 +193,7 @@ const en = {
     meta_desc: 'Nine practice areas for independent hotels, small hotel groups and hospitality operators, from operations and AI assessment, guest communication, internal workflow automation, AI governance and team enablement to AI search visibility.',
     hero_label: 'Practice Areas',
     hero_h1: 'How we work with hotels.',
-    hero_sub: 'Nine practice areas — designed around the realities of hotel operations, not around AI categories. Most engagements begin with A and select from B–I based on where pressure sits.',
+    hero_sub: 'Nine practice areas — designed around the realities of hotel operations, not around AI categories. Most engagements begin with 01 and select from 02–09 based on where pressure sits.',
     process: {
       label: 'How it works',
       h2: 'Three steps. No overhead.',
@@ -207,13 +207,14 @@ const en = {
     suited_label: 'Suited for',
     offer_more_link: 'More on the AI Offer Assistant →',
     cta_h2: 'Not sure where to start?',
-    cta_sub: 'A 30-minute confidential conversation usually clarifies which practice area is the right entry point for your house.',
-    cta: 'Request a confidential conversation',
+    cta_sub: 'A free 30-minute initial call usually clarifies which practice area is the right entry point for your house.',
+    cta: 'Request a free initial call',
+    shadow_link: 'Article on shadow AI in hotels (DE) →',
     items: [
       {
         id: 'operations-assessment',
         number: '01',
-        title: 'A. Hotel Operations & AI Assessment',
+        title: 'Hotel Operations & AI Assessment',
         subtitle: 'The structured starting point for any AI work',
         description: 'Most AI conversations start with tools. We start with your operation. We map where pressure sits — front office, housekeeping, guest communication, revenue — and identify existing tools, the AI exposure already in place and the realistic AI potential. Every later step builds on this.',
         deliverables: [
@@ -228,7 +229,7 @@ const en = {
       {
         id: 'guest-communication',
         number: '02',
-        title: 'B. Guest Communication & AI Concierge',
+        title: 'Guest Communication & AI Concierge',
         subtitle: 'Practical AI support for the conversations that recur',
         description: 'Most guest enquiries repeat — restaurant recommendations, transfer requests, check-in clarifications, multilingual handling. AI can carry the load without losing your service tone. We design support that works in your channels (email, WhatsApp, in-property) and respects your brand voice.',
         deliverables: [
@@ -243,7 +244,7 @@ const en = {
       {
         id: 'workflow-automation',
         number: '03',
-        title: 'C. Internal Workflow Automation',
+        title: 'Internal Workflow Automation',
         subtitle: 'Where the operational pressure actually sits',
         description: 'SOPs that take too long to update. Reviews that pile up. Follow-ups that fall through. Documentation that nobody owns. We automate the internal workflows that drain time without adding value — so your team can spend that time on guests.',
         deliverables: [
@@ -258,7 +259,7 @@ const en = {
       {
         id: 'governance',
         number: '04',
-        title: 'D. AI Governance for Hotels',
+        title: 'AI Governance for Hotels',
         subtitle: 'The trust layer that protects everything above',
         description: 'Governance becomes relevant the moment AI touches guest data, staff workflows or communication standards. We build the practical layer that makes AI use safe and defensible — without slowing your operation down.',
         deliverables: [
@@ -273,7 +274,7 @@ const en = {
       {
         id: 'team-enablement',
         number: '05',
-        title: 'E. Team AI Literacy & Adoption',
+        title: 'Team AI Literacy & Adoption',
         subtitle: 'So your team works with AI — not around it.',
         description: 'AI adoption without practical literacy creates shadow AI, workarounds and inconsistent use. We build your team\'s understanding and confidence alongside the workflows — department by department, function by function — so structured AI use becomes part of how the house operates, not an additional layer to manage.',
         deliverables: [
@@ -288,7 +289,7 @@ const en = {
       {
         id: 'ai-offer-assistant',
         number: '06',
-        title: 'F. AI Offer Assistant',
+        title: 'AI Offer Assistant',
         subtitle: 'Faster, more consistent proposals and guest responses',
         description: 'Hotels spend significant time drafting offers, proposals and guest responses individually — often without a consistent structure or tone. The AI Offer Assistant is a practical AI-supported workflow that helps teams prepare responses faster and more consistently, using the property\'s own standards as the basis. Operations first. AI follows.',
         deliverables: [
@@ -303,7 +304,7 @@ const en = {
       {
         id: 'ai-call-intake-assistant',
         number: '07',
-        title: 'G. AI Phone Assistant & Intake',
+        title: 'AI Phone Assistant & Intake',
         subtitle: 'Set up for your hotel and looked after on an ongoing basis',
         description: 'We set up your AI phone assistant for your hotel and look after it on an ongoing basis. When the front desk is busy or nobody picks up, it answers the call, records the request, name and callback number, and hands a summary to your team. Enquiries and service requests are captured in one consistent way and reach the right person with full context. Bookings, rates and availability are always confirmed by your team; the assistant does not confirm bookings automatically.',
         deliverables: [
@@ -318,7 +319,7 @@ const en = {
       {
         id: 'geo-audit',
         number: '08',
-        title: 'H. GEO Audit / AI Search Visibility Audit',
+        title: 'GEO Audit / AI Search Visibility Audit',
         subtitle: 'Understand how AI systems see and describe your brand',
         description: 'AI answer systems — ChatGPT, Gemini, Perplexity, Google AI Overviews, Bing Copilot — increasingly shape how hotels are found and described. A GEO Audit reviews whether your brand is understandable, citeable and accurately represented in these systems, and identifies where structured data, content or entity signals are missing or unclear.',
         deliverables: [
@@ -333,7 +334,7 @@ const en = {
       {
         id: 'robotics',
         number: '09',
-        title: 'I. Robotics in Operations, Housekeeping & Technical Services',
+        title: 'Robotics in Operations, Housekeeping & Technical Services',
         subtitle: 'Robots that actually work in your building, matched to it and arranged through us',
         description: 'Delivery robots, floor-cleaning robots and serving robots are in daily use in European hotels today; full room cleaning by robot is not. Whether a robot helps your house depends less on the device than on your building: lifts, doors, Wi-Fi, floors and routes. We check that first, compare suitable suppliers, organise a measured pilot and train your team. The pilot device is provided by the supplier or manufacturer, not by us. We arrange suitable devices and partners; how we are paid is disclosed in our proposal. Maintenance and repair are carried out by the manufacturer or its certified service partner; we coordinate them and remain your point of contact.',
         deliverables: [
@@ -378,6 +379,7 @@ const en = {
     shadow_p1: 'In most hotel organisations, staff are already using AI tools — ChatGPT, image generators, translation tools — without any framework, approval or governance. This is Shadow AI.',
     shadow_p2: 'Shadow AI creates real risks: confidential guest data processed by external systems, internal documents shared without control, brand communication generated without review, compliance exposure your legal team does not know about.',
     shadow_p3: 'The answer is not prohibition — it is structure. A clear governance framework, approved tools and practical training creates a foundation where AI is used effectively and safely across your organisation.',
+    shadow_link: 'Article on shadow AI in hotels (DE) →',
     faq_label: 'Common Questions',
     faq_h2: 'What hotel teams typically ask us.',
     faqs: [
@@ -386,11 +388,11 @@ const en = {
       { q: 'How do we avoid Shadow AI?', a: 'By creating clear governance, approved tools and usage guidelines before staff begin using consumer AI tools independently.' },
       { q: 'How do we protect internal information?', a: 'Through data classification, system approval processes and usage policies that define what can and cannot be shared with AI tools.' },
       { q: 'How do we train our staff?', a: 'With department-specific, practical training — not generic AI courses but sessions tailored to the actual tasks of each function.' },
-      { q: 'What about voice assistants and robotics?', a: 'We set up the AI phone assistant for your hotel and look after it on an ongoing basis: it answers calls when the front desk is busy or nobody picks up, records the request and passes it to your team; it does not confirm bookings automatically. For robots: delivery, floor cleaning and F&B service robots are in daily use in European hotels; full room cleaning by robot is not. We check your building and processes first, then run a measured pilot with a device provided by the supplier or manufacturer, never as a default recommendation. See practice areas G and I.' },
+      { q: 'What about voice assistants and robotics?', a: 'We set up the AI phone assistant for your hotel and look after it on an ongoing basis: it answers calls when the front desk is busy or nobody picks up, records the request and passes it to your team; it does not confirm bookings automatically. For robots: delivery, floor cleaning and F&B service robots are in daily use in European hotels; full room cleaning by robot is not. We check your building and processes first, then run a measured pilot with a device provided by the supplier or manufacturer, never as a default recommendation. See practice areas 07 and 09.' },
     ],
     cta_h2: "Let's talk about your operation.",
     cta_sub: 'An initial conversation helps clarify the right starting point for AI introduction in your specific context.',
-    cta: 'Request a confidential conversation',
+    cta: 'Request a free initial call',
   },
 
   corporateAI: {
@@ -441,7 +443,7 @@ const en = {
     gdpr_p2: 'Our governance work is designed to ensure that your AI usage meets GDPR/DSGVO requirements: documented legal basis, data minimisation, appropriate processor agreements and clear accountability structures.',
     cta_h2: 'Start with a governance assessment.',
     cta_sub: 'We begin with a structured review of your current AI usage and governance position. From there, we build the framework your organisation needs.',
-    cta: 'Request a confidential conversation',
+    cta: 'Request a free initial call',
   },
 
   about: {
@@ -479,17 +481,17 @@ const en = {
     brand_p2: 'The practice draws on 25 years of international hotel and construction projects, among them Meliá, Aldiana, Maritim and Thomas Cook. Andreas Donner leads every engagement personally.',
     brand_p3: 'This focus ensures clarity for clients: you are engaging with a specialist who understands your operational context — not a general-purpose agency that has added hospitality to its service portfolio.',
     cta_h2: 'Work with us.',
-    cta_sub: 'Start with a 30-minute confidential conversation. We will quickly determine whether and how Peak Care AI Consulting can be useful to your house.',
-    cta_primary: 'Request a confidential conversation',
+    cta_sub: 'Start with a free 30-minute initial call in English, German or Bulgarian. We will quickly determine whether and how Peak Care AI Consulting can be useful to your house.',
+    cta_primary: 'Request a free initial call',
     cta_secondary: 'View Practice Areas',
   },
 
   contact: {
     meta_title: 'Contact | Peak Care AI Consulting',
-    meta_desc: 'Request a confidential conversation with Peak Care AI Consulting. We help independent hotels reduce operational pressure, improve guest communication and implement AI safely.',
+    meta_desc: 'Request a free initial call with Peak Care AI Consulting. We help independent hotels reduce operational pressure, improve guest communication and implement AI safely.',
     hero_label: 'Contact',
-    hero_h1: 'Request a confidential conversation.',
-    hero_sub: 'No commitment, no sales pressure. A focused 30-minute conversation about your operation — and where AI can practically help.',
+    hero_h1: 'Request a free initial call.',
+    hero_sub: 'No commitment, no sales pressure. A focused 30-minute conversation about your operation — and where AI can practically help. The call is in English, German or Bulgarian.',
     what_label: 'What to expect',
     steps: [
       { title: 'Initial response within 48 hours', text: 'We will confirm receipt of your message and propose a time for an initial call.' },

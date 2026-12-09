@@ -11,7 +11,7 @@ const de = {
     readinessCheck: 'KI-Check für Hotels',
     about: 'Über uns',
     contact: 'Kontakt',
-    cta: 'Vertrauliches Gespräch',
+    cta: 'Kostenloses Erstgespräch',
   },
 
   footer: {
@@ -53,11 +53,11 @@ const de = {
       h1_line1: 'Mehr eigene Buchungen behalten,',
       h1_line2: 'weniger Gästeanfragen verlieren.',
       sub: 'Die Anfrage trifft um 21 Uhr ein, die Antwort geht am nächsten Nachmittag raus. Bis dahin hat der Gast oft über eine Buchungsplattform gebucht. Wir sehen uns mit Ihnen an, wo Ihr Haus Buchungen abgibt: Provision für Gäste, die längst Ihre eigenen waren, und Anfragen, die zu spät beantwortet werden. Danach ist klar geregelt, welche Antworten ein KI-Assistent vorbereiten darf und wer in Ihrem Team sie verantwortet.',
-      trust: ['Meliá', 'Aldiana', 'Maritim', 'Thomas Cook', '25 Jahre internationale Hotel- und Bauprojekte'],
-      cta_primary: 'Vertrauliches Gespräch anfragen',
+      trust: ['Meliá', 'Aldiana', 'Maritim', 'Thomas Cook', '25 Jahre internationale Hotel- und Bauprojekte', 'Sitz in Bansko, tätig in ganz Bulgarien und Europa'],
+      cta_primary: 'Kostenloses Erstgespräch anfragen',
       cta_secondary: 'Wie das Gespräch abläuft →',
       cta_secondary_to: '/contact',
-      microtext: '30 Minuten, vertraulich, ohne Verkaufspräsentation. Wir rechnen gemeinsam mit Ihren eigenen Zahlen aus, was ein Jahr Plattform-Provision Ihr Haus kostet.',
+      microtext: '30 Minuten, kostenlos, ohne Verkaufspräsentation. Das Gespräch führen wir auf Deutsch, Englisch oder Bulgarisch. Wir rechnen gemeinsam mit Ihren eigenen Zahlen aus, was ein Jahr Plattform-Provision Ihr Haus kostet.',
     },
 
     tasks: {
@@ -130,11 +130,11 @@ const de = {
       sub: 'Leistungsbereiche, entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien.',
       cta: 'Alle Leistungsbereiche ansehen →',
       items: [
-        { title: 'A. Analyse von Hotelbetrieb und KI', text: 'Analyse von operativen Engpässen, bestehenden Tools, Gästeprozessen, Teamkommunikation und KI-Potenzial — der strukturierte Einstieg.' },
-        { title: 'B. Gästekommunikation und KI-Concierge', text: 'Praktische KI-Unterstützung für wiederkehrende Gästeanfragen, Empfehlungen, Upselling und mehrsprachige Kommunikation — ohne Verlust Ihrer Service-Tonalität.' },
-        { title: 'C. Automatisierung interner Abläufe', text: 'Automatisierung interner Abläufe, SOPs, Dokumentation, Follow-ups, Reviews und Teamprozesse — dort, wo der operative Druck wirklich sitzt.' },
-        { title: 'D. KI-Regeln und Verantwortung im Hotel', text: 'KI-Inventar, Shadow-AI-Policy, Datenschutz, Orientierung am EU AI Act und sichere Einführung — die Schutzschicht für alles darüber.' },
-        { title: 'E. KI-Kompetenz und Einführung im Team', text: 'KI-Kompetenz, praxisnahe Schulung und strukturierte Adoption in jeder Abteilung — damit Ihr Team die Tools sicher und korrekt nutzt, nicht nur gelegentlich.' },
+        { title: '01. Analyse von Hotelbetrieb und KI', text: 'Analyse von operativen Engpässen, bestehenden Tools, Gästeprozessen, Teamkommunikation und KI-Potenzial — der strukturierte Einstieg.' },
+        { title: '02. Gästekommunikation und KI-Concierge', text: 'Praktische KI-Unterstützung für wiederkehrende Gästeanfragen, Empfehlungen, Upselling und mehrsprachige Kommunikation — ohne Verlust Ihrer Service-Tonalität.' },
+        { title: '03. Automatisierung interner Abläufe', text: 'Automatisierung interner Abläufe, SOPs, Dokumentation, Follow-ups, Reviews und Teamprozesse — dort, wo der operative Druck wirklich sitzt.' },
+        { title: '04. KI-Regeln und Verantwortung im Hotel', text: 'KI-Inventar, Shadow-AI-Policy, Datenschutz, Orientierung am EU AI Act und sichere Einführung — die Schutzschicht für alles darüber.' },
+        { title: '05. KI-Kompetenz und Einführung im Team', text: 'KI-Kompetenz, praxisnahe Schulung und strukturierte Adoption in jeder Abteilung — damit Ihr Team die Tools sicher und korrekt nutzt, nicht nur gelegentlich.' },
       ],
     },
 
@@ -178,11 +178,11 @@ const de = {
     ],
 
     cta_final: {
-      label: 'Vertraulich starten',
+      label: 'Erster Schritt, unverbindlich',
       h2_line1: 'Ein Gespräch, 30 Minuten:',
       h2_line2: 'wo Ihr Haus eigene Buchungen abgibt.',
-      sub: 'Wir rechnen mit Ihnen aus, was ein Jahr Plattform-Provision kostet, und klären, welche Antworten ein KI-Assistent vorbereiten darf und welche bei einem Menschen bleiben. Was Sie daraus machen, entscheiden Sie. Preis für die Umsetzung auf Anfrage.',
-      cta_primary: 'Vertrauliches Gespräch anfragen',
+      sub: 'Wir rechnen mit Ihnen aus, was ein Jahr Plattform-Provision kostet, und klären, welche Antworten ein KI-Assistent vorbereiten darf und welche bei einem Menschen bleiben. Was Sie daraus machen, entscheiden Sie. Preis für die Umsetzung auf Anfrage. Das Gespräch führen wir auf Deutsch, Englisch oder Bulgarisch.',
+      cta_primary: 'Kostenloses Erstgespräch anfragen',
       cta_secondary: 'Wie das Gespräch abläuft →',
       cta_secondary_to: '/contact',
     },
@@ -193,7 +193,7 @@ const de = {
     meta_desc: 'Neun Leistungsbereiche für unabhängige Hotels, kleine Hotelgruppen und Hospitality-Betreiber, von Operations & AI Assessment, Gästekommunikation, Workflow-Automatisierung, AI Governance und Team Enablement bis zur KI-Sichtbarkeit.',
     hero_label: 'Leistungsbereiche',
     hero_h1: 'Wie wir mit Hotels arbeiten.',
-    hero_sub: 'Neun Leistungsbereiche — entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien. Die meisten Mandate beginnen mit A und wählen aus B–I je nach Druckpunkt.',
+    hero_sub: 'Neun Leistungsbereiche — entlang der Realität des Hotelbetriebs aufgebaut, nicht entlang von KI-Kategorien. Die meisten Mandate beginnen mit 01 und wählen aus 02–09 je nach Druckpunkt.',
     process: {
       label: 'Ablauf',
       h2: 'Drei Schritte. Ohne Mehraufwand.',
@@ -207,13 +207,14 @@ const de = {
     suited_label: 'Geeignet für',
     offer_more_link: 'Mehr zum KI-Angebotsassistenten →',
     cta_h2: 'Unsicher, wo Sie anfangen sollen?',
-    cta_sub: 'Ein vertrauliches 30-Minuten-Gespräch klärt meist, welcher Leistungsbereich der richtige Einstieg für Ihr Haus ist.',
-    cta: 'Vertrauliches Gespräch anfragen',
+    cta_sub: 'Ein kostenloses 30-minütiges Erstgespräch klärt meist, welcher Leistungsbereich der richtige Einstieg für Ihr Haus ist.',
+    cta: 'Kostenloses Erstgespräch anfragen',
+    shadow_link: 'Artikel: Schatten-KI im Hotel →',
     items: [
       {
         id: 'operations-assessment',
         number: '01',
-        title: 'A. Analyse von Hotelbetrieb und KI',
+        title: 'Analyse von Hotelbetrieb und KI',
         subtitle: 'Der strukturierte Einstieg in jede KI-Arbeit',
         description: 'Die meisten KI-Gespräche beginnen mit Tools. Wir beginnen mit Ihrem Betrieb. Wir kartieren, wo Druck sitzt — Front Office, Housekeeping, Gästekommunikation, Revenue — und identifizieren bestehende Tools, vorhandene KI-Exposition und realistisches KI-Potenzial. Jeder spätere Schritt baut darauf auf.',
         deliverables: [
@@ -228,7 +229,7 @@ const de = {
       {
         id: 'guest-communication',
         number: '02',
-        title: 'B. Gästekommunikation und KI-Concierge',
+        title: 'Gästekommunikation und KI-Concierge',
         subtitle: 'Praktische KI-Unterstützung für die wiederkehrenden Gespräche',
         description: 'Die meisten Gästeanfragen wiederholen sich — Restaurantempfehlungen, Transferanfragen, Check-in-Klärungen, Mehrsprachigkeit. KI kann die Last tragen, ohne Ihre Service-Tonalität zu verlieren. Wir entwerfen Unterstützung, die in Ihren Kanälen funktioniert (E-Mail, WhatsApp, vor Ort) und Ihre Markenstimme respektiert.',
         deliverables: [
@@ -243,7 +244,7 @@ const de = {
       {
         id: 'workflow-automation',
         number: '03',
-        title: 'C. Automatisierung interner Abläufe',
+        title: 'Automatisierung interner Abläufe',
         subtitle: 'Dort, wo der operative Druck wirklich sitzt',
         description: 'SOPs, deren Aktualisierung zu lange dauert. Reviews, die sich stapeln. Follow-ups, die durchrutschen. Dokumentation, die niemand besitzt. Wir automatisieren interne Abläufe, die Zeit kosten ohne Mehrwert zu schaffen — damit Ihr Team diese Zeit für Gäste hat.',
         deliverables: [
@@ -258,7 +259,7 @@ const de = {
       {
         id: 'governance',
         number: '04',
-        title: 'D. KI-Regeln und Verantwortung im Hotel',
+        title: 'KI-Regeln und Verantwortung im Hotel',
         subtitle: 'Die Schutzschicht für alles darüber',
         description: 'Governance wird relevant, sobald KI Gästedaten, Mitarbeiter-Workflows oder Kommunikationsstandards berührt. Wir bauen die praktische Schicht, die KI-Nutzung sicher und verteidigbar macht — ohne Ihren Betrieb zu verlangsamen.',
         deliverables: [
@@ -273,7 +274,7 @@ const de = {
       {
         id: 'team-enablement',
         number: '05',
-        title: 'E. KI-Kompetenz und Einführung im Team',
+        title: 'KI-Kompetenz und Einführung im Team',
         subtitle: 'Damit Ihr Team mit KI arbeitet, nicht um sie herum.',
         description: 'KI-Adoption ohne echte Kompetenz erzeugt Shadow-KI, Umgehungslösungen und inkonsistente Nutzung. Wir bauen das Verständnis und die Sicherheit Ihres Teams entlang der Workflows auf — Abteilung für Abteilung, Funktion für Funktion — damit strukturierte KI-Nutzung Teil des normalen Betriebs wird, keine zusätzliche Schicht.',
         deliverables: [
@@ -288,7 +289,7 @@ const de = {
       {
         id: 'ai-offer-assistant',
         number: '06',
-        title: 'F. KI-Angebotsassistent für Hotels',
+        title: 'KI-Angebotsassistent für Hotels',
         subtitle: 'Schnellere, konsistentere Angebote und Gästeantworten',
         description: 'Hotels investieren erhebliche Zeit darin, Angebote und Gästekorrespondenz individuell zu verfassen — oft ohne konsistente Struktur oder einheitliche Tonalität. Der KI-Angebotsassistent ist ein praxistauglicher KI-gestützter Workflow, der Teams hilft, Angebots-Entwürfe schneller und konsistenter vorzubereiten — auf Basis der eigenen Hausstandards. Gruppenanfragen, Firmenkunden, Events, Long-Stay und individuelle Gästewünsche. Der Hotelbetrieb kommt zuerst. KI folgt.',
         deliverables: [
@@ -303,7 +304,7 @@ const de = {
       {
         id: 'ai-call-intake-assistant',
         number: '07',
-        title: 'G. KI-Telefonassistent und Anfrageerfassung',
+        title: 'KI-Telefonassistent und Anfrageerfassung',
         subtitle: 'Auf Ihr Hotel eingerichtet und laufend betreut',
         description: 'Wir richten Ihren KI-Telefonassistenten auf Ihr Hotel ein und betreuen ihn laufend. Ist die Rezeption besetzt oder nimmt niemand ab, nimmt er den Anruf an, erfasst Anliegen, Name und Rückrufnummer und übergibt eine Zusammenfassung an Ihr Team. Anfragen und Servicewünsche werden einheitlich erfasst und landen mit vollem Kontext beim richtigen Ansprechpartner. Buchungen, Preise und Verfügbarkeit bestätigt immer Ihr Team; der Assistent sagt keine Buchung automatisch zu.',
         deliverables: [
@@ -318,7 +319,7 @@ const de = {
       {
         id: 'geo-audit',
         number: '08',
-        title: 'H. KI-Sichtbarkeits-Audit (GEO)',
+        title: 'KI-Sichtbarkeits-Audit (GEO)',
         subtitle: 'Verstehen, wie KI-Systeme Ihre Marke wahrnehmen und beschreiben',
         description: 'KI-Antwortsysteme — ChatGPT, Gemini, Perplexity, Google AI Overviews, Bing Copilot — prägen zunehmend, wie Hotels gefunden und beschrieben werden. Ein GEO-Audit prüft, ob Ihre Hotelmarke in diesen Systemen verständlich, zitierfähig und korrekt dargestellt ist — und zeigt auf, wo strukturierte Daten, Inhalte oder Entity-Signale fehlen oder unklar sind. Keine Ranking-Garantien. Klare Prioritäten.',
         deliverables: [
@@ -333,7 +334,7 @@ const de = {
       {
         id: 'robotics',
         number: '09',
-        title: 'I. Robotik in Betrieb, Housekeeping und Haustechnik',
+        title: 'Robotik in Betrieb, Housekeeping und Haustechnik',
         subtitle: 'Roboter, die in Ihrem Haus wirklich funktionieren, passend ausgewählt und vermittelt',
         description: 'Lieferroboter, Reinigungsroboter für Böden und Servierroboter sind in europäischen Hotels heute im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter dagegen nicht. Ob ein Roboter Ihrem Haus hilft, hängt weniger vom Gerät ab als vom Gebäude: Aufzüge, Türen, WLAN, Böden und Wege. Das prüfen wir zuerst, vergleichen passende Anbieter, organisieren einen Pilot mit Messung und weisen Ihr Team ein. Das Pilotgerät stellt der Anbieter oder Hersteller, nicht wir. Wir vermitteln passende Geräte und Partner; unsere Vergütung legen wir im Angebot offen. Wartung und Reparatur übernimmt der Hersteller oder sein zertifizierter Servicepartner; wir koordinieren und bleiben Ihr Ansprechpartner.',
         deliverables: [
@@ -378,6 +379,7 @@ const de = {
     shadow_p1: 'In den meisten Hotelunternehmen nutzen Mitarbeitende bereits KI-Tools — ChatGPT, Bildgeneratoren, Übersetzungstools — ohne jeglichen Rahmen, Genehmigung oder Governance. Das ist Shadow-KI.',
     shadow_p2: 'Shadow-KI schafft reale Risiken: vertrauliche Gästedaten in externen Systemen verarbeitet, interne Dokumente unkontrolliert geteilt, Markenkommunikation ohne Prüfung generiert, DSGVO-Risiken, von denen Ihre Rechtsabteilung nichts weiß.',
     shadow_p3: 'Die Antwort ist kein Verbot — es ist Struktur. Ein klarer Governance-Rahmen, freigegebene Tools und praxisnahe Schulung schaffen eine Grundlage, auf der KI effektiv und sicher genutzt wird.',
+    shadow_link: 'Artikel: Schatten-KI im Hotel →',
     faq_label: 'Häufige Fragen',
     faq_h2: 'Was Hotelteams uns typischerweise fragen.',
     faqs: [
@@ -386,11 +388,11 @@ const de = {
       { q: 'Wie vermeiden wir Shadow-KI?', a: 'Indem wir klare Governance, freigegebene Tools und Nutzungsleitlinien schaffen, bevor Mitarbeitende beginnen, Consumer-KI-Tools eigenständig zu nutzen.' },
       { q: 'Wie schützen wir interne Informationen?', a: 'Durch Datenklassifizierung, System-Freigabeprozesse und Nutzungsrichtlinien, die definieren, was mit KI-Tools geteilt werden darf und was nicht.' },
       { q: 'Wie schulen wir unsere Mitarbeitenden?', a: 'Mit abteilungsspezifischen, praxisnahen Schulungen — keine generischen KI-Kurse, sondern auf die tatsächlichen Aufgaben jeder Funktion zugeschnittene Sessions.' },
-      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Den KI-Telefonassistenten richten wir auf Ihr Hotel ein und betreuen ihn laufend: Er nimmt Anrufe an, wenn die Rezeption besetzt ist oder niemand abnimmt, erfasst das Anliegen und gibt es an Ihr Team weiter; Buchungen sagt er nicht automatisch zu. Bei Robotern gilt: Liefer-, Bodenreinigungs- und Servierroboter sind in europäischen Hotels im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter nicht. Wir prüfen zuerst Gebäude und Abläufe, dann folgt ein Pilot mit Messung, für den der Anbieter oder Hersteller das Gerät stellt; nie als Standardempfehlung. Mehr unter Leistungsfeld G und I.' },
+      { q: 'Was ist mit Sprachassistenten und Robotik?', a: 'Den KI-Telefonassistenten richten wir auf Ihr Hotel ein und betreuen ihn laufend: Er nimmt Anrufe an, wenn die Rezeption besetzt ist oder niemand abnimmt, erfasst das Anliegen und gibt es an Ihr Team weiter; Buchungen sagt er nicht automatisch zu. Bei Robotern gilt: Liefer-, Bodenreinigungs- und Servierroboter sind in europäischen Hotels im täglichen Einsatz, die komplette Zimmerreinigung durch Roboter nicht. Wir prüfen zuerst Gebäude und Abläufe, dann folgt ein Pilot mit Messung, für den der Anbieter oder Hersteller das Gerät stellt; nie als Standardempfehlung. Mehr unter Leistungsfeld 07 und 09.' },
     ],
     cta_h2: 'Lassen Sie uns über Ihren Betrieb sprechen.',
     cta_sub: 'Ein erstes Gespräch hilft, den richtigen Einstiegspunkt für die KI-Einführung in Ihrem spezifischen Kontext zu klären.',
-    cta: 'Vertrauliches Gespräch anfragen',
+    cta: 'Kostenloses Erstgespräch anfragen',
   },
 
   corporateAI: {
@@ -441,7 +443,7 @@ const de = {
     gdpr_p2: 'Unsere Governance-Arbeit zielt darauf ab, sicherzustellen, dass Ihre KI-Nutzung die DSGVO-Anforderungen erfüllt: dokumentierte Rechtsgrundlage, Datensparsamkeit, angemessene Auftragsverarbeitungsverträge und klare Verantwortlichkeitsstrukturen.',
     cta_h2: 'Beginnen Sie mit einer Governance-Bewertung.',
     cta_sub: 'Wir beginnen mit einer strukturierten Prüfung Ihrer aktuellen KI-Nutzung und Governance-Position. Darauf aufbauend entwickeln wir den Rahmen, den Ihre Organisation benötigt.',
-    cta: 'Vertrauliches Gespräch anfragen',
+    cta: 'Kostenloses Erstgespräch anfragen',
   },
 
   about: {
@@ -479,17 +481,17 @@ const de = {
     brand_p2: 'Die Praxis stützt sich auf 25 Jahre internationale Hotel- und Bauprojekte, unter anderem für Meliá, Aldiana, Maritim und Thomas Cook. Jede Zusammenarbeit führt Andreas Donner persönlich.',
     brand_p3: 'Diese Fokussierung schafft Klarheit für Kunden: Sie arbeiten mit einem Spezialisten, der Ihren operativen Kontext versteht — nicht mit einer Allzweck-Agentur, die Hotellerie nachträglich in ihr Portfolio aufgenommen hat.',
     cta_h2: 'Arbeiten Sie mit uns.',
-    cta_sub: 'Beginnen Sie mit einem vertraulichen 30-Minuten-Gespräch. Wir werden schnell feststellen, ob und wie Peak Care AI Consulting für Ihr Haus nützlich sein kann.',
-    cta_primary: 'Vertrauliches Gespräch anfragen',
+    cta_sub: 'Beginnen Sie mit einem kostenlosen 30-minütigen Erstgespräch auf Deutsch, Englisch oder Bulgarisch. Wir werden schnell feststellen, ob und wie Peak Care AI Consulting für Ihr Haus nützlich sein kann.',
+    cta_primary: 'Kostenloses Erstgespräch anfragen',
     cta_secondary: 'Leistungsbereiche ansehen',
   },
 
   contact: {
     meta_title: 'Kontakt | Peak Care AI Consulting',
-    meta_desc: 'Vertrauliches Gespräch mit Peak Care AI Consulting anfragen. Wir helfen unabhängigen Hotels, operativen Druck zu reduzieren, Gästekommunikation zu verbessern und KI sicher einzuführen.',
+    meta_desc: 'Kostenloses Erstgespräch mit Peak Care AI Consulting anfragen. Wir helfen unabhängigen Hotels, operativen Druck zu reduzieren, Gästekommunikation zu verbessern und KI sicher einzuführen.',
     hero_label: 'Kontakt',
-    hero_h1: 'Vertrauliches Gespräch anfragen.',
-    hero_sub: 'Keine Verpflichtung, kein Verkaufsdruck. Ein fokussiertes 30-Minuten-Gespräch über Ihren Betrieb — und wo KI praktisch helfen kann.',
+    hero_h1: 'Kostenloses Erstgespräch anfragen.',
+    hero_sub: 'Keine Verpflichtung, kein Verkaufsdruck. Ein fokussiertes 30-Minuten-Gespräch über Ihren Betrieb — und wo KI praktisch helfen kann. Das Gespräch führen wir auf Deutsch, Englisch oder Bulgarisch.',
     what_label: 'Was Sie erwartet',
     steps: [
       { title: 'Erste Antwort innerhalb von 48 Stunden', text: 'Wir bestätigen den Eingang Ihrer Nachricht und schlagen einen Termin für ein erstes Gespräch vor.' },

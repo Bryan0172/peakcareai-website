@@ -106,8 +106,8 @@ const POSTS = [
     en: 'What an independent hotel should document and what counts as sufficient.',
     bg: 'Какво трябва да документира един независим хотел и какво е достатъчно.' },
   { to: '/blog/shadow-ai-hotels', lang: 'DE', date: '2026-05-18',
-    title: 'Shadow AI in Hotels: Was Ihr Team bereits nutzt',
-    title_bg: 'Shadow AI в хотелите: какво вече използва вашият екип',
+    title: 'Schatten-KI im Hotel: Was Ihr Team bereits nutzt',
+    title_bg: 'Скритият ИИ в хотела: какво вече използва вашият екип',
     de: 'Welche KI Ihr Team schon im Alltag einsetzt und wie Sie Datenschutz und Verantwortung regeln.',
     en: 'Which AI your team already uses day to day, and how to settle data protection and responsibility.',
     bg: 'Какъв ИИ вашият екип вече използва в ежедневната работа и как да уредите защитата на данните и отговорността.' },
@@ -130,14 +130,14 @@ export default function BlogIndex() {
   const tx = bg
     ? { title: 'Статии: ИИ в хотела | Peak Care AI Consulting', h1: 'Статии: ИИ в хотела',
         intro: 'Как хотелите отговарят по-бързо на запитвания, как използват ИИ безопасно в екипа и какво всъщност изисква Регламентът за ИИ на ЕС.',
-        upd: 'Актуализация', cta_h2: 'Въпроси за вашия хотел?', cta: 'Заявете поверителен разговор' }
+        upd: 'Актуализация', cta_h2: 'Въпроси за вашия хотел?', cta: 'Заявете безплатен 30-минутен разговор' }
     : de
     ? { title: 'Fachbeiträge: KI im Hotel | Peak Care AI Consulting', h1: 'Fachbeiträge: KI im Hotel',
         intro: 'Wie Hotels Anfragen schneller beantworten, KI im Team sicher einsetzen und was der EU AI Act tatsächlich verlangt.',
-        upd: 'Stand', cta_h2: 'Fragen zu Ihrem Haus?', cta: 'Vertrauliches Gespräch anfragen' }
+        upd: 'Stand', cta_h2: 'Fragen zu Ihrem Haus?', cta: 'Kostenloses Erstgespräch anfragen' }
     : { title: 'Articles: AI in hotels | Peak Care AI Consulting', h1: 'Articles: AI in hotels',
         intro: 'How hotels answer enquiries faster, use AI safely in the team, and what the EU AI Act actually requires.',
-        upd: 'Updated', cta_h2: 'Questions about your hotel?', cta: 'Request a confidential conversation' }
+        upd: 'Updated', cta_h2: 'Questions about your hotel?', cta: 'Request a free initial call' }
   // BG: nur Einträge, die auf Bulgarisch vorliegen (BG-Briefings + Artikel mit BG-Kopie).
   const posts = bg ? POSTS.filter((p) => p.lang === 'BG' || p.title_bg) : POSTS
 

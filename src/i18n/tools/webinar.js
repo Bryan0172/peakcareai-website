@@ -13,7 +13,7 @@ const en = {
     subtitle: 'Understand where your hotel stands before AI becomes unmanaged',
     intro: 'A focused 30-minute conversation for hotel operators and hospitality businesses. We discuss where AI is already reducing operational pressure, how to bring staff tool usage under management control, and how governance protects guest data, service standards and the integrity of your operation.',
     duration: '30 minutes',
-    format: 'Online · One-to-one',
+    format: 'Online · One-to-one · in English, German or Bulgarian',
     audience: 'For hotel owners, GMs and operations leaders',
     ctaPrimary: 'Book an AI Readiness Call →',
     ctaSecondary: 'Discuss Shadow AI in your hotel',
@@ -91,8 +91,8 @@ const en = {
   nextStep: {
     eyebrow: 'Your next step',
     title: 'A one-to-one conversation about your operation',
-    text: 'A confidential 30-minute conversation about your specific operation — where pressure sits, which AI is already in play, and what a sensible first step would look like for your house. No pitch deck. No slides.',
-    cta: 'Request a confidential conversation →',
+    text: 'A free 30-minute initial call about your specific operation — where pressure sits, which AI is already in play, and what a sensible first step would look like for your house. No pitch deck. No slides.',
+    cta: 'Request a free initial call →',
     disclaimer: 'This session provides general business and operational guidance and does not constitute legal advice.',
   },
   faq: {
@@ -138,7 +138,7 @@ const de = {
     subtitle: 'Verstehen Sie, wo Ihr Hotel steht, bevor KI unkontrolliert genutzt wird',
     intro: 'Ein fokussiertes 30-minütiges Gespräch für Hotelbetreiber und Hospitality-Unternehmen. Wir besprechen, wo KI bereits operativen Druck reduziert, wie Sie die Tool-Nutzung Ihrer Mitarbeitenden unter die Kontrolle des Managements bringen und wie Governance Gästedaten, Servicestandards und die Integrität Ihres Betriebs schützt.',
     duration: '30 Minuten',
-    format: 'Online · Persönlich (1:1)',
+    format: 'Online · Persönlich (1:1) · auf Deutsch, Englisch oder Bulgarisch',
     audience: 'Für Hoteleigentümer, General Manager und Betriebsverantwortliche',
     ctaPrimary: 'KI-Readiness-Gespräch buchen →',
     ctaSecondary: 'Shadow-KI in Ihrem Hotel besprechen',
@@ -216,8 +216,8 @@ const de = {
   nextStep: {
     eyebrow: 'Ihr nächster Schritt',
     title: 'Ein persönliches Gespräch über Ihren Betrieb',
-    text: 'Ein vertrauliches 30-minütiges Gespräch über Ihren konkreten Betrieb: wo der Druck liegt, welche KI bereits im Einsatz ist und wie ein sinnvoller erster Schritt für Ihr Haus aussehen würde. Keine Verkaufspräsentation. Keine Folien.',
-    cta: 'Vertrauliches Gespräch anfragen →',
+    text: 'Ein kostenloses 30-minütiges Erstgespräch über Ihren konkreten Betrieb: wo der Druck liegt, welche KI bereits im Einsatz ist und wie ein sinnvoller erster Schritt für Ihr Haus aussehen würde. Keine Verkaufspräsentation. Keine Folien.',
+    cta: 'Kostenloses Erstgespräch anfragen →',
     disclaimer: 'Dieses Gespräch bietet allgemeine betriebswirtschaftliche und operative Orientierung und stellt keine Rechtsberatung dar.',
   },
   faq: {
@@ -263,7 +263,7 @@ const bg = {
     subtitle: 'Разберете къде стои вашият хотел, преди ИИ да излезе извън контрол',
     intro: 'Целенасочен 30-минутен разговор за хотелиери и бизнеси в хотелиерството. Обсъждаме къде ИИ вече намалява оперативния натиск, как да поставите използването на инструменти от служителите под контрола на ръководството и как управлението на ИИ защитава данните на гостите, стандартите на обслужване и целостта на вашата дейност.',
     duration: '30 минути',
-    format: 'Онлайн · Индивидуално',
+    format: 'Онлайн · Индивидуално · на български, английски или немски',
     audience: 'За собственици на хотели, генерални мениджъри и оперативни ръководители',
     ctaPrimary: 'Запазете разговор за готовност за ИИ →',
     ctaSecondary: 'Обсъдете Shadow AI във вашия хотел',
@@ -341,8 +341,8 @@ const bg = {
   nextStep: {
     eyebrow: 'Вашата следваща стъпка',
     title: 'Индивидуален разговор за вашата дейност',
-    text: 'Поверителен 30-минутен разговор за вашата конкретна дейност: къде е натискът, какъв ИИ вече се използва и как би изглеждала разумна първа стъпка за вашия хотел. Без търговска презентация. Без слайдове.',
-    cta: 'Заявете поверителен разговор →',
+    text: 'Безплатен 30-минутен разговор за вашата конкретна дейност: къде е натискът, какъв ИИ вече се използва и как би изглеждала разумна първа стъпка за вашия хотел. Без търговска презентация. Без слайдове.',
+    cta: 'Заявете безплатен 30-минутен разговор →',
     disclaimer: 'Този разговор предоставя общи бизнес и оперативни насоки и не представлява правен съвет.',
   },
   faq: {

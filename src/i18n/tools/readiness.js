@@ -55,7 +55,7 @@ const en = {
       'Small hotel groups (2–10 properties)',
       'DACH, Bulgaria & the Balkans',
     ],
-    ctaPrimary: 'Request a confidential conversation',
+    ctaPrimary: 'Request a free initial call',
     ctaSecondary: 'See what\'s included',
   },
 
@@ -161,7 +161,7 @@ const en = {
         text: 'We walk through the findings, explain the recommendations and define concrete next steps together.',
       },
     ],
-    cta: 'Request a confidential conversation',
+    cta: 'Request a free initial call',
   },
 
   target: {
@@ -185,7 +185,7 @@ const en = {
     ],
     unsureLabel: 'Not sure if this applies to you?',
     unsureText: 'An initial 30-minute conversation is enough to determine whether the check is the right starting point for your hotel.',
-    unsureCta: 'Request a confidential conversation →',
+    unsureCta: 'Request a free initial call →',
   },
 
   whyNow: {
@@ -261,8 +261,8 @@ const en = {
     eyebrow: 'Get Started',
     titleLine1: 'Make your hotel AI-ready —',
     titleHighlight: 'with structure, not guesswork.',
-    text: 'One confidential conversation is enough to determine whether the Hotel Operations & AI Assessment is the right starting point for your house.',
-    ctaPrimary: 'Request a confidential conversation',
+    text: 'One free initial call is enough to determine whether the Hotel Operations & AI Assessment is the right starting point for your house.',
+    ctaPrimary: 'Request a free initial call',
     ctaSecondary: 'Take the 5-min self-assessment →',
   },
 }
@@ -324,7 +324,7 @@ const de = {
       'Kleine Hotelgruppen (2–10 Häuser)',
       'DACH, Bulgarien und Balkan',
     ],
-    ctaPrimary: 'Vertrauliches Gespräch anfragen',
+    ctaPrimary: 'Kostenloses Erstgespräch anfragen',
     ctaSecondary: 'Leistungsumfang ansehen',
   },
 
@@ -430,7 +430,7 @@ const de = {
         text: 'Wir gehen die Ergebnisse gemeinsam durch, erläutern die Empfehlungen und legen konkrete nächste Schritte fest.',
       },
     ],
-    cta: 'Vertrauliches Gespräch anfragen',
+    cta: 'Kostenloses Erstgespräch anfragen',
   },
 
   target: {
@@ -454,7 +454,7 @@ const de = {
     ],
     unsureLabel: 'Unsicher, ob das auf Sie zutrifft?',
     unsureText: 'Ein erstes 30-minütiges Gespräch genügt, um zu klären, ob der Check der richtige Einstieg für Ihr Hotel ist.',
-    unsureCta: 'Vertrauliches Gespräch anfragen →',
+    unsureCta: 'Kostenloses Erstgespräch anfragen →',
   },
 
   whyNow: {
@@ -530,8 +530,8 @@ const de = {
     eyebrow: 'Jetzt starten',
     titleLine1: 'Machen Sie Ihr Hotel bereit für KI —',
     titleHighlight: 'mit Struktur statt Rätselraten.',
-    text: 'Ein vertrauliches Gespräch genügt, um zu klären, ob das Hotel Operations & AI Assessment der richtige Einstieg für Ihr Haus ist.',
-    ctaPrimary: 'Vertrauliches Gespräch anfragen',
+    text: 'Ein kostenloses Erstgespräch genügt, um zu klären, ob das Hotel Operations & AI Assessment der richtige Einstieg für Ihr Haus ist.',
+    ctaPrimary: 'Kostenloses Erstgespräch anfragen',
     ctaSecondary: 'Zur 5-Minuten-Selbsteinschätzung →',
   },
 }
@@ -593,7 +593,7 @@ const bg = {
       'Малки хотелски групи (2–10 обекта)',
       'Германия, Австрия, Швейцария, България и Балканите',
     ],
-    ctaPrimary: 'Заявете поверителен разговор',
+    ctaPrimary: 'Заявете безплатен 30-минутен разговор',
     ctaSecondary: 'Вижте какво включва',
   },
 
@@ -699,7 +699,7 @@ const bg = {
         text: 'Преминаваме заедно през констатациите, обясняваме препоръките и определяме конкретни следващи стъпки.',
       },
     ],
-    cta: 'Заявете поверителен разговор',
+    cta: 'Заявете безплатен 30-минутен разговор',
   },
 
   target: {
@@ -723,7 +723,7 @@ const bg = {
     ],
     unsureLabel: 'Не сте сигурни дали това се отнася за вас?',
     unsureText: 'Един първоначален разговор от 30 минути е достатъчен, за да се прецени дали анализът е правилната отправна точка за вашия хотел.',
-    unsureCta: 'Заявете поверителен разговор →',
+    unsureCta: 'Заявете безплатен 30-минутен разговор →',
   },
 
   whyNow: {
@@ -799,8 +799,8 @@ const bg = {
     eyebrow: 'Започнете',
     titleLine1: 'Подгответе хотела си за ИИ —',
     titleHighlight: 'със структура, а не с догадки.',
-    text: 'Един поверителен разговор е достатъчен, за да се прецени дали Анализът на хотелските операции и ИИ е правилната отправна точка за вашия хотел.',
-    ctaPrimary: 'Заявете поверителен разговор',
+    text: 'Един безплатен разговор е достатъчен, за да се прецени дали Анализът на хотелските операции и ИИ е правилната отправна точка за вашия хотел.',
+    ctaPrimary: 'Заявете безплатен 30-минутен разговор',
     ctaSecondary: 'Направете 5-минутната самооценка →',
   },
 }
