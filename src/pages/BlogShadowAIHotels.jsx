@@ -19,7 +19,7 @@ export default function BlogShadowAIHotels() {
           "author": { "@type": "Person", "name": "Andreas Donner", "url": "https://peakcareai.com/about" },
           "publisher": { "@type": "Organization", "name": "Peak Care AI", "url": "https://peakcareai.com" },
           "datePublished": "2026-05-18",
-          "dateModified": "2026-10-16",
+          "dateModified": "2026-12-09",
           "description": "Shadow AI im Hotelbetrieb: Was Mitarbeiter eigenständig nutzen, welche Risiken entstehen und drei pragmatische erste Schritte für Hotel-Manager."
         }, {
           "@context": "https://schema.org",
@@ -74,7 +74,7 @@ export default function BlogShadowAIHotels() {
           <div className="flex flex-wrap items-center gap-4 text-sm text-white/40">
             <span>Von <strong className="text-white/70">Andreas Donner</strong></span>
             <span>·</span>
-            <span>Veröffentlicht Mai 2026 · aktualisiert Oktober 2026</span>
+            <span>Veröffentlicht Mai 2026 · aktualisiert Dezember 2026</span>
             <span>·</span>
             <span>7 Min. Lesezeit</span>
           </div>
@@ -104,7 +104,7 @@ export default function BlogShadowAIHotels() {
                 Dieser Artikel behandelt die alltägliche KI-Nutzung in Ihrem Team; welche rechtlichen Pflichten der EU AI Act Hotels auferlegt, erklärt unser Artikel <Link to="/blog/eu-ai-act-hotels-2026" hrefLang="en" className="text-navy-900 font-semibold underline underline-offset-2">EU AI Act Artikel 50 für Hotels (EN)</Link>.
               </p>
 
-              <h2 className="text-2xl font-bold text-navy-900 mt-10 mb-4">Was Shadow AI im Hotel konkret bedeutet</h2>
+              <h2 className="text-2xl font-bold text-navy-900 mt-10 mb-4">Was Schatten-KI im Hotel konkret bedeutet</h2>
               <p className="text-slate-600 leading-relaxed">
                 Schatten-KI (englisch: Shadow AI) beschreibt eine einfache Situation: Mitarbeiter nutzen KI-Tools eigenständig,
                 ohne dass Unternehmensleitung oder IT weiß, welche Tools eingesetzt werden, welche Daten
