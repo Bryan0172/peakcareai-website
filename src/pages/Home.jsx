@@ -81,7 +81,7 @@ export default function Home() {
             alt=""
             width="1600"
             height="1067"
-            decoding="async"
+            fetchpriority="high"
             className="absolute inset-0 w-full h-full object-cover"
             style={{ objectPosition: 'center 40%' }}
           />
