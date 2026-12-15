@@ -64,6 +64,7 @@ function getRoutes() {
     '/blog/branchenbriefing-2026-11-09', '/blog/industry-briefing-2026-11-09', '/blog/branshov-obzor-2026-11-09',
     '/blog/branchenbriefing-2026-11-30', '/blog/industry-briefing-2026-11-30', '/blog/branshov-obzor-2026-11-30',
     '/blog/branchenbriefing-2026-12-07', '/blog/industry-briefing-2026-12-07', '/blog/branshov-obzor-2026-12-07',
+    '/blog/branchenbriefing-2026-12-14', '/blog/industry-briefing-2026-12-14', '/blog/branshov-obzor-2026-12-14',
     '/briefing-anmeldung', '/briefing-signup', '/briefing-zapisvane',
     // NICHT: /blog/hotel-staffing-crisis-ai-solutions + /blog/hotel-tech-stack-ai-integration
     // — Komponenten existieren, sind aber NICHT im Router verdrahtet → würden Home-Duplikate

@@ -9,6 +9,19 @@ import { useLang } from '../context/LanguageContext'
 const CAL = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care-ai'
 
 const POSTS = [
+  { to: '/blog/branchenbriefing-2026-12-14', lang: 'DE', date: '2026-12-14',
+    title: 'Branchenbriefing 14. Dezember 2026',
+    de: 'dailypoints Datenassistent, HotelRunners Booking.com-Status und Googles Frist für Aggregator-Feeds: drei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
+    en: 'dailypoint’s data assistant, HotelRunner’s Booking.com status and Google’s aggregator-feed deadline: three checks. Also in English and Bulgarian.' },
+  { to: '/blog/industry-briefing-2026-12-14', lang: 'EN', date: '2026-12-14',
+    title: 'Industry Briefing 14 December 2026',
+    de: 'Englische Fassung des Branchenbriefings vom 14. Dezember.',
+    en: 'dailypoint’s data assistant, HotelRunner’s Booking.com partner status and Google’s aggregator-feed deadline: three sourced checks.' },
+  { to: '/blog/branshov-obzor-2026-12-14', lang: 'BG', date: '2026-12-14',
+    title: 'Браншов обзор, 14 декември 2026 г.',
+    de: 'Bulgarische Fassung des Branchenbriefings vom 14. Dezember.',
+    en: 'Bulgarian edition of the 14 December industry briefing.',
+    bg: 'Използвайте данните целенасочено, проверете прехвърлянето към OTA и уточнете ролята си в Google. Три проверки за хотела.' },
   { to: '/blog/branchenbriefing-2026-12-07', lang: 'DE', date: '2026-12-07',
     title: 'Branchenbriefing 7. Dezember 2026',
     de: 'Direkte Hotelanbieter in Googles KI-Suche, Klicks und CTR für KI-Suche in Search Console, Ende einer KI-Übergangsfrist: drei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
