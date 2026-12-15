@@ -11,8 +11,8 @@ const CAL = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care
 const POSTS = [
   { to: '/blog/branchenbriefing-2026-12-14', lang: 'DE', date: '2026-12-14',
     title: 'Branchenbriefing 14. Dezember 2026',
-    de: 'dailypoints Datenassistent, HotelRunners Booking.com-Status und Googles Feed-Frist: drei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
-    en: 'dailypoint’s data assistant, HotelRunner’s Booking.com status and Google’s feed deadline: three checks. Also in English and Bulgarian.' },
+    de: 'dailypoints Datenassistent, HotelRunners Booking.com-Status und Googles Frist für Aggregator-Feeds: drei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
+    en: 'dailypoint’s data assistant, HotelRunner’s Booking.com status and Google’s aggregator-feed deadline: three checks. Also in English and Bulgarian.' },
   { to: '/blog/industry-briefing-2026-12-14', lang: 'EN', date: '2026-12-14',
     title: 'Industry Briefing 14 December 2026',
     de: 'Englische Fassung des Branchenbriefings vom 14. Dezember.',

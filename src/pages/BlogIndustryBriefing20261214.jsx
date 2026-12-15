@@ -27,7 +27,7 @@ const SOURCES = [
 // Textteile: String oder [Linktext, URL]
 const T = {
   de: {
-    seoTitle: 'Branchenbriefing 14. Dezember 2026: dailypoint AI Agent, HotelRunner und Booking.com, Googles Feed-Frist | Peak Care AI Consulting',
+    seoTitle: 'Branchenbriefing 14. Dezember 2026: dailypoint AI Agent, HotelRunner und Booking.com, Googles Frist für Aggregator-Feeds | Peak Care AI Consulting',
     desc: 'dailypoints Datenassistent, HotelRunners Booking.com-Partnerstatus und Googles Frist für Aggregator-Feeds: drei Prüfpunkte für Hotelteams, mit Quellen.',
     crumb: 'Branchenbriefing', badge: 'Branchenbriefing', date: '14. Dezember 2026',
     h1: 'Hotel-Tech-Briefing', h1b: '14. Dezember 2026',
@@ -54,7 +54,7 @@ const T = {
     cta: 'Gespräch anfragen', cta2: 'AI-Readiness-Assessment',
   },
   en: {
-    seoTitle: 'Industry Briefing 14 December 2026: dailypoint AI Agent, HotelRunner and Booking.com, Google’s feed deadline | Peak Care AI Consulting',
+    seoTitle: 'Industry Briefing 14 December 2026: dailypoint AI Agent, HotelRunner and Booking.com, Google’s aggregator-feed deadline | Peak Care AI Consulting',
     desc: 'dailypoint’s data assistant, HotelRunner’s Booking.com partner status and Google’s aggregator-feed deadline: three sourced checks for hotel teams.',
     crumb: 'Industry Briefing', badge: 'Industry Briefing', date: '14 December 2026',
     h1: 'Hotel Technology Briefing', h1b: '14 December 2026',
@@ -81,7 +81,7 @@ const T = {
     cta: 'Request a conversation', cta2: 'AI readiness assessment',
   },
   bg: {
-    seoTitle: 'Браншов обзор 14 декември 2026 г.: AI Agent на dailypoint, HotelRunner и Booking.com, срокът за емисиите на Google | Peak Care AI Consulting',
+    seoTitle: 'Браншов обзор 14 декември 2026 г.: AI Agent на dailypoint, HotelRunner и Booking.com, срокът за агрегаторните емисии на Google | Peak Care AI Consulting',
     desc: 'Асистентът за данни на dailypoint, партньорският статус на HotelRunner с Booking.com и срокът за агрегаторните емисии на Google: три проверки с източници за хотелските екипи.',
     crumb: 'Браншов обзор', badge: 'Браншов обзор', date: '14 декември 2026 г.',
     h1: 'Хотелски технологии: седмичен обзор', h1b: '14 декември 2026 г.',
