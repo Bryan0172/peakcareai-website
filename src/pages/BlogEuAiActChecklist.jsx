@@ -57,8 +57,8 @@ export default function BlogEuAiActChecklist() {
     <>
       <SEO
         lang="en"
-        title="EU AI Act Hotel Checklist: 8 Things to Document (Article 4 and Article 50) | peakcareai.com"
-        description="What an independent hotel should document under the EU AI Act: staff AI literacy (Article 4), guest-facing assistants (Article 50) and a simple tool inventory. Without a lawyer, in one afternoon."
+        title="EU AI Act Hotel Checklist 2026: 8 Points to Document"
+        description="Does your hotel use a chatbot or other AI tools? Eight points to document under the EU AI Act, from a tool inventory to guest notices and vendor questions."
         ogTitle="EU AI Act Hotel Checklist: 8 Things to Document (Article 4 and Article 50)"
         ogDescription="Practical EU AI Act compliance for independent hotels. What to document, how to do it, and what counts as sufficient."
         type="article"

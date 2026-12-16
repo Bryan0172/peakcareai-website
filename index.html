@@ -50,7 +50,9 @@
     <script>document.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a[href*="calendly.com"]'):null;if(a&&typeof gtag==='function'){gtag('event','calendly_click',{link_url:a.getAttribute('href')||'',page_path:location.pathname});}},true);</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Schrift per Skript laden: blockiert den ersten Seitenaufbau nicht. Beim Prerender (webdriver) auslassen, sonst steht der Link doch fest im HTML. (15.12.2026) -->
+    <script>if(!navigator.webdriver){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap';document.head.appendChild(l);}</script>
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

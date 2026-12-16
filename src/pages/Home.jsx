@@ -71,15 +71,25 @@ export default function Home() {
       {/* ─── HERO ─── */}
       <section
         className="relative min-h-[88vh] flex items-center overflow-hidden"
-        style={{
-          backgroundImage: `
-            linear-gradient(105deg, rgba(7,22,40,0.96) 0%, rgba(11,33,55,0.88) 45%, rgba(11,33,55,0.65) 100%),
-            url('https://images.unsplash.com/photo-1566073771259-6a8506099945?q=85&w=1920&auto=format&fit=crop')
-          `,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 40%',
-        }}
+        style={{ backgroundColor: '#0B2137' }}
       >
+        {/* Titelbild selbst gehostet und im HTML auffindbar (Ladezeit mobil, 15.12.2026) */}
+        <picture>
+          <source media="(max-width: 767px)" srcSet="/images/hero-home-mobile.webp" type="image/webp" />
+          <img
+            src="/images/hero-home.webp"
+            alt=""
+            width="1600"
+            height="1067"
+            fetchpriority="high"
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ objectPosition: 'center 40%' }}
+          />
+        </picture>
+        <div
+          className="absolute inset-0"
+          style={{ backgroundImage: 'linear-gradient(105deg, rgba(7,22,40,0.96) 0%, rgba(11,33,55,0.88) 45%, rgba(11,33,55,0.65) 100%)' }}
+        />
         <div
           className="absolute inset-0 opacity-5"
           style={{
