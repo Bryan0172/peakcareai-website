@@ -9,6 +9,19 @@ import { useLang } from '../context/LanguageContext'
 const CAL = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care-ai'
 
 const POSTS = [
+  { to: '/blog/branchenbriefing-2026-12-21', lang: 'DE', date: '2026-12-21',
+    title: 'Branchenbriefing 21. Dezember 2026',
+    de: 'Mehrsprachige Nachrichten in Gastfreund und ein neuer Test der Google-KI-Suche: zwei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
+    en: 'Gastfreund’s multilingual messages and a new test of Google’s AI search: two checks. Also in English and Bulgarian.' },
+  { to: '/blog/industry-briefing-2026-12-21', lang: 'EN', date: '2026-12-21',
+    title: 'Industry Briefing 21 December 2026',
+    de: 'Englische Fassung des Branchenbriefings vom 21. Dezember.',
+    en: 'Gastfreund’s recurring multilingual messages and a new test of Google’s AI search: two sourced checks.' },
+  { to: '/blog/branshov-obzor-2026-12-21', lang: 'BG', date: '2026-12-21',
+    title: 'Браншов обзор, 21 декември 2026 г.',
+    de: 'Bulgarische Fassung des Branchenbriefings vom 21. Dezember.',
+    en: 'Bulgarian edition of the 21 December industry briefing.',
+    bg: 'Верни ли са езикът, срокът и сравнението на хотела? Две практически проверки.' },
   { to: '/blog/branchenbriefing-2026-12-14', lang: 'DE', date: '2026-12-14',
     title: 'Branchenbriefing 14. Dezember 2026',
     de: 'dailypoints Datenassistent, HotelRunners Booking.com-Status und Googles Frist für Aggregator-Feeds: drei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
