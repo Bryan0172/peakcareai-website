@@ -9,6 +9,19 @@ import { useLang } from '../context/LanguageContext'
 const CAL = 'https://calendly.com/peakcare-peak-care/ai-readiness-call-peak-care-ai'
 
 const POSTS = [
+  { to: '/blog/branchenbriefing-2026-12-28', lang: 'DE', date: '2026-12-28',
+    title: 'Branchenbriefing 28. Dezember 2026',
+    de: 'Canary und Clock verbinden Gästeprozesse mit dem PMS, Googles Dezember-Update lässt sich jetzt auswerten: zwei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
+    en: 'The Canary–Clock connection and assessing Google’s December update: two checks. Also in English and Bulgarian.' },
+  { to: '/blog/industry-briefing-2026-12-28', lang: 'EN', date: '2026-12-28',
+    title: 'Industry Briefing 28 December 2026',
+    de: 'Englische Fassung des Branchenbriefings vom 28. Dezember.',
+    en: 'The new Canary–Clock connection and Google’s December update, now ready for assessment: two sourced checks.' },
+  { to: '/blog/branshov-obzor-2026-12-28', lang: 'BG', date: '2026-12-28',
+    title: 'Браншов обзор, 28 декември 2026 г.',
+    de: 'Bulgarische Fassung des Branchenbriefings vom 28. Dezember.',
+    en: 'Bulgarian edition of the 28 December industry briefing.',
+    bg: 'Работи ли обменът на данни? Какво показват данните след актуализацията на Google? Две проверки.' },
   { to: '/blog/branchenbriefing-2026-12-21', lang: 'DE', date: '2026-12-21',
     title: 'Branchenbriefing 21. Dezember 2026',
     de: 'Mehrsprachige Nachrichten in Gastfreund und ein neuer Test der Google-KI-Suche: zwei Prüfpunkte. Auch auf Englisch und Bulgarisch.',
