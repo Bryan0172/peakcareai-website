@@ -28,6 +28,7 @@ import BlogIndustryBriefing20261130 from './pages/BlogIndustryBriefing20261130'
 import BlogIndustryBriefing20261207 from './pages/BlogIndustryBriefing20261207'
 import BlogIndustryBriefing20261214 from './pages/BlogIndustryBriefing20261214'
 import BlogIndustryBriefing20261221 from './pages/BlogIndustryBriefing20261221'
+import BlogIndustryBriefing20261228 from './pages/BlogIndustryBriefing20261228'
 import BriefingSignup from './pages/BriefingSignup'
 // 03.12.2026 (dot-Freigabe PR #6): Die BG-Fassungen der fuenf Fachartikel sind bis zur fachlichen Pruefung
 // herausgenommen; bei Sprache BG erscheint wie bisher die Originalfassung (EN bzw. DE).
@@ -111,6 +112,9 @@ export default function App() {
               <Route path="/blog/branchenbriefing-2026-12-21" element={<BlogIndustryBriefing20261221 lang="de" />} />
               <Route path="/blog/industry-briefing-2026-12-21" element={<BlogIndustryBriefing20261221 lang="en" />} />
               <Route path="/blog/branshov-obzor-2026-12-21" element={<BlogIndustryBriefing20261221 lang="bg" />} />
+              <Route path="/blog/branchenbriefing-2026-12-28" element={<BlogIndustryBriefing20261228 lang="de" />} />
+              <Route path="/blog/industry-briefing-2026-12-28" element={<BlogIndustryBriefing20261228 lang="en" />} />
+              <Route path="/blog/branshov-obzor-2026-12-28" element={<BlogIndustryBriefing20261228 lang="bg" />} />
               <Route path="/briefing-anmeldung" element={<BriefingSignup lang="de" />} />
               <Route path="/briefing-signup" element={<BriefingSignup lang="en" />} />
               <Route path="/briefing-zapisvane" element={<BriefingSignup lang="bg" />} />
