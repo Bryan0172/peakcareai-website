@@ -198,7 +198,7 @@ export default function BlogIndustryBriefing20261228({ lang }) {
             <Link to="/contact" className="inline-flex items-center justify-center gap-2 bg-gold-400 hover:bg-gold-500 text-navy-900 font-bold px-8 py-4 rounded-xl transition-colors">
               {t.cta} →
             </Link>
-            <Link to="/assessment" className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-xl border border-white/20 transition-colors">
+            <Link to="/hotel-ai-readiness-check" className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-semibold px-8 py-4 rounded-xl border border-white/20 transition-colors">
               {t.cta2}
             </Link>
           </div>
